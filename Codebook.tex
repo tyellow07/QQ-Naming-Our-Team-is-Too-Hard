@@ -1,0 +1,21 @@
+\documentclass[a4paper,10pt,oneside]{article}
+
+\input{Codebook-setup}
+
+\begin{document}
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyhead[R]{\UniversityName{} - \TeamName{} \quad \thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\contentsname}{Contents}
+
+  \begin{multicols*}{\NumberOfColumn}
+    \begin{center}
+      \Large\textbf{ICPC Team Reference - \TeamName}
+    \end{center}
+    \scriptsize
+    \tableofcontents
+    \footnotesize
+    \input{list.tex}
+  \end{multicols*}
+\end{document}

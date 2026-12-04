@@ -1,0 +1,12 @@
+fonts/
+list.tex
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+Codebook.pdf
+.DS_Store

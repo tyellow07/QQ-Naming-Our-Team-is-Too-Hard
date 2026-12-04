@@ -1,0 +1,48 @@
+name: Build Codebook
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-codebook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get codebook source
+        uses: actions/checkout@v4
+
+      - name: Generate list.tex and download fonts
+        run: python3 build.py --no-compile
+
+      - name: Build
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: Codebook.tex
+          latexmk_use_xelatex: true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Codebook
+          path: Codebook.pdf
+
+      - name: Push Codebook.pdf to codebook branch
+        run: |
+          cp Codebook.pdf /tmp/Codebook.pdf
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          if git fetch origin codebook; then
+            git checkout -B codebook origin/codebook
+          else
+            git checkout --orphan codebook
+            git rm -rf --cached . > /dev/null
+          fi
+          git clean -fdxq
+          cp /tmp/Codebook.pdf Codebook.pdf
+          git add Codebook.pdf
+          git commit -m "Auto build, $(date +'%Y-%m-%d_%H:%M:%S') (${GITHUB_SHA::7})" || exit 0
+          git push origin codebook

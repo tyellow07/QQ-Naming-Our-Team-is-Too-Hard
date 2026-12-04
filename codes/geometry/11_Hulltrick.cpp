@@ -9,7 +9,8 @@ struct Convex {
             V.push_back(A[(i + 1) % n] - A[i]);
         }
     }
-    int inside(Pt p, const vector<Pt> &h, auto f) {
+    template<class F>
+    int inside(Pt p, const vector<Pt> &h, F f) {
         auto it = lower_bound(h.begin(), h.end(), p, f);
         if (it == h.end()) return 0;
         if (it == h.begin()) return p == *it;
@@ -47,10 +48,12 @@ struct Convex {
     int find(int l, int r, Line L) {
         if (r < l) r += n;
         int s = PtSide(A[l % n], L);
-        return *ranges::partition_point(views::iota(l, r),
-            [&](int m) {
-                return PtSide(A[m % n], L) == s;
-            }) - 1;
+        while (l < r) { // 第一個 PtSide != s 的位置
+            int m = (l + r) / 2;
+            if (PtSide(A[m % n], L) == s) l = m + 1;
+            else r = m;
+        }
+        return l - 1;
     };
     // Line A_x A_x+1 interset with L
     vector<int> intersect(Line L) {

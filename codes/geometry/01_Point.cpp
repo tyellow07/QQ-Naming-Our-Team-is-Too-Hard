@@ -5,20 +5,20 @@ struct pt{
 	pt(T _x,T _y):x(_x),y(_y){}
 	pt():x(0),y(0){}
 	
-	pt operator * (T  c){ return pt(x*c,y*c);}
-	pt operator / (T  c){ return pt(x/c,y/c);}
-	pt operator + (pt a){ return pt(x+a.x,y+a.y);}
-	pt operator - (pt a){ return pt(x-a.x,y-a.y);}
-	T  operator * (pt a){ return x*a.x + y*a.y;}
-	T  operator ^ (pt a){ return x*a.y - y*a.x;}
+	pt operator * (T  c) const { return pt(x*c,y*c);}
+	pt operator / (T  c) const { return pt(x/c,y/c);}
+	pt operator + (pt a) const { return pt(x+a.x,y+a.y);}
+	pt operator - (pt a) const { return pt(x-a.x,y-a.y);}
+	T  operator * (pt a) const { return x*a.x + y*a.y;}
+	T  operator ^ (pt a) const { return x*a.y - y*a.x;}
 
-	auto operator<=>(pt o) const { return (x != o.x) ? x <=> o.x : y <=> o.y; } // c++20
 	bool operator < (pt a) const { return x < a.x || (x == a.x && y < a.y);};
 	bool operator== (pt a) const { return x == a.x and y == a.y;};
+	bool operator > (pt a) const { return a < *this; }
+	bool operator!= (pt a) const { return !(*this == a); }
 	friend T ori(pt a, pt b, pt c) { return (b - a) ^ (c - a); }
 	friend T abs2(pt a) { return a * a; }
 };
-using numbers::pi; // c++20
 const ld pi = acos(-1);
 const ld eps = 1e-8L;
 using Pt = pt<ld>;

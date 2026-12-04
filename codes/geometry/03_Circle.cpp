@@ -1,6 +1,7 @@
 struct Cir { 
     Pt o;
     ld r; 
+    bool inside(Pt p) { return sgn(abs(p - o) - r) <= 0; }
 };
 bool disjunct(const Cir &a, const Cir &b) {
     return sgn(abs(a.o - b.o) - a.r - b.r) >= 0; 

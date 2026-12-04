@@ -1,5 +1,5 @@
 double PtSegDist(Pt p, Line l) {
-    double ans = min(abs(p - l.a), abs(p - l.b));
+    ld ans = min(abs(p - l.a), abs(p - l.b));
     if (sgn(abs(l.a - l.b)) == 0)  return ans;
     if (sgn((l.a - l.b) * (p - l.b)) < 0) return ans;
     if (sgn((l.b - l.a) * (p - l.a)) < 0) return ans;

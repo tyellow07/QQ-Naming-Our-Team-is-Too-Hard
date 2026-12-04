@@ -13,10 +13,10 @@ struct fenwick{
 		return ret;
 	}
 	int qry(int l,int r) { return qry(r) - qry(l-1); }
-	int kth(int k){ // lower_bound(k)
+	int kth(int k){ // 最小的 p 使 qry(p) >= k (值要非負)
 		int x = 0; --k;
 		for(int i = (1<<__lg(n)); i;i >>= 1){
-			if(x + i <= n and k >= v[x + i]) x += i; k -= v[x];
+			if(x + i < n and k >= v[x + i]) x += i, k -= v[x];
 		}
 		return x;
 	}

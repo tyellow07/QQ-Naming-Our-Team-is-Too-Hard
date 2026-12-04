@@ -1,3 +1,4 @@
+// SPFA 找最短路, 費用可以是負的 (不能有負環)
 struct MinCostMaxFlow{
 typedef int Tcost;
   static const int MAXV = 20010;

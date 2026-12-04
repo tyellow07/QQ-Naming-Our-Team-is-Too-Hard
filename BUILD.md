@@ -1,3 +1,7 @@
+# 自動編譯
+
+每次 push 到 `main`，GitHub Action 會自動編譯並把 `Codebook.pdf` 推到 `codebook` branch。每次 workflow run 的 artifact 也可以下載 PDF，或在 Actions 頁面手動 Run workflow。
+
 # 本地編譯
 
 需要 `python3` 和 `xelatex`（TeX Live / MacTeX / MiKTeX）。

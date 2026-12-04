@@ -20,6 +20,7 @@ python3 build.py
 | `Codebook.tex` | 主文件 |
 | `build.py` | `SECTION_ORDER` 設定大章節排序，產生 `list.tex` 並編譯 |
 | `codes/<章節>/` | 所有程式碼 |
+| `.gitignore` | 白名單：只追蹤列出的檔案，新增頂層檔案要加進去 |
 
 - 支援 `.cpp`、`.py`、`.tex`、`.sh`、`.bat` 和沒有副檔名的純文字檔（例如 `vimrc`）
 - 檔名開頭的 `01_` 這種數字前綴用來排序，標題會自動拿掉

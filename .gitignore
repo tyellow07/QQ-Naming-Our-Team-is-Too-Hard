@@ -1,12 +1,25 @@
-fonts/
-list.tex
-*.aux
-*.log
-*.toc
-*.out
-*.synctex.gz
-*.fls
-*.fdb_latexmk
-*.xdv
-Codebook.pdf
+# 只有自己在改，所以用白名單：預設全部忽略，只追蹤下面列出的檔案
+# 新增頂層檔案或資料夾要在這裡加一行 !/名稱 (codes/ 裡新增的檔案不用)
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/BUILD.md
+!/build.py
+!/Codebook.tex
+!/Codebook-setup.tex
+!/codes/
+
+# codes/ 裡本機編譯、測試、編輯器產生的檔案
 .DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+*.exe
+*.o
+*.out
+a
+input.txt
+output.txt
+__pycache__/

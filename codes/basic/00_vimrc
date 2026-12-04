@@ -1,0 +1,5 @@
+se is nu ru hls tgc sc cin et cino+=j1 re=1 sw=4 sts=4 bs=2 ls=2 mouse=a
+let c_no_curly_error=1 | sy on | colo desert | filetype indent on
+inoremap {<CR> {<CR>}<ESC>O
+map <F9> <ESC>:w<CR>:!clear && g++-15 -std=c++23 -DLOCAL -O2 -Wall -Wextra "%" -o a<CR>
+map <F10> <ESC>:!./a<CR>

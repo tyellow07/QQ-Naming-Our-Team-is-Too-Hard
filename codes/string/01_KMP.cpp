@@ -14,11 +14,11 @@ vector<int> prefunc(const string& s){
 vector<int> kmp(string str, string s) {
     vector<int> nxt = prefunc(s);
     vector<int> ans;
-    for (int i = 0, j = 0; i < SZ(str); i++) {
+    for (int i = 0, j = 0; i < (int)str.size(); i++) {
         while (j && str[i] != s[j]) j = nxt[j - 1];
         if (str[i] == s[j]) j++;
-        if (j == SZ(s)) {
-            ans.push_back(i - SZ(s) + 1);
+        if (j == (int)s.size()) {
+            ans.push_back(i - (int)s.size() + 1);
             j = nxt[j - 1];
         }
     }

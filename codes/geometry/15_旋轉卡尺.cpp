@@ -8,8 +8,8 @@ auto RotatingCalipers(const vector<Pt> &hull) { // 最遠點對 回傳距離平�
         while(ori(hull[j], a, b) <
              (ori(hull[(j + 1) % n], a, b)))
             j = (j + 1) % n;
-        chmax(ret, abs2(a - hull[j]));
-        chmax(ret, abs2(b - hull[j]));
+        ret = max(ret, abs2(a - hull[j]));
+        ret = max(ret, abs2(b - hull[j]));
     }
     return ret;
 }

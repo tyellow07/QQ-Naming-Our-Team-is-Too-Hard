@@ -1,6 +1,6 @@
 vector<Pt> Hull(vector<Pt> P) {
-    sort(all(P));
-    P.erase(unique(all(P)), P.end());
+    sort(P.begin(), P.end());
+    P.erase(unique(P.begin(), P.end()), P.end());
     P.insert(P.end(), P.rbegin() + 1, P.rend());
     vector<Pt> stk;
     for (auto p : P) {

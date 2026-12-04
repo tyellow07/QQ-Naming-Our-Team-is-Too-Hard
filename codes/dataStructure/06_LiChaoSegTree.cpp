@@ -1,8 +1,8 @@
-const int inf = numeric_limits<i64>::max()/2;
+const long long inf = numeric_limits<long long>::max()/2;
 struct Line {
     // y = ax + b
-    i64 a{0}, b{-inf};
-    i64 operator()(i64 x) {
+    long long a{0}, b{-inf};
+    long long operator()(long long x) {
         return a * x + b;
     }
 };
@@ -24,9 +24,9 @@ struct Seg{
             rs->add(g);
         }
     }
-    i64 qry(i64 x){
+    long long qry(long long x){
         int m = (l+r) / 2;  
-        i64 y = f(x);
+        long long y = f(x);
         if(x <  m && ls) y = max({y,ls->qry(x)});
         if(x >= m && rs) y = max({y,rs->qry(x)});
         return y;

@@ -31,7 +31,7 @@ vector<double> CircleUnion(const vector<Cir> &C) {
             Area[cov] += pi * C[i].r * C[i].r;
             continue;
         }
-        sort(all(event));
+        sort(event.begin(), event.end());
         event.push_back(event[0]);
         for (int j = 0; j + 1 < event.size(); j++) {
             cov += event[j].add;

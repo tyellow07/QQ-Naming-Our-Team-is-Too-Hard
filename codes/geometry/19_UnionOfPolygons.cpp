@@ -12,7 +12,7 @@ vector<double> PolyUnion(const vector<vector<Pt>> &P) {
         if (argcmp(v, u)) return false;
         return PtSide(l.a, r) < 0;
     };
-    sort(all(Ls), cmp);
+    sort(Ls.begin(), Ls.end(), cmp);
     for (int l = 0, r = 0; l < Ls.size(); l = r) {
         while (r < Ls.size() and !cmp(Ls[l], Ls[r])) r++;
         Line L = Ls[l];
@@ -27,8 +27,8 @@ vector<double> PolyUnion(const vector<vector<Pt>> &P) {
                 event.emplace_back(d, -2);
             }
         }
-        sort(all(event), [&](auto i, auto j) {
-            return (L.a - i.ff) * (L.a - L.b) < (L.a - j.ff) * (L.a - L.b);
+        sort(event.begin(), event.end(), [&](auto i, auto j) {
+            return (L.a - i.first) * (L.a - L.b) < (L.a - j.first) * (L.a - L.b);
         });
         int cov = 0, tag = 0;
         Pt lst{0, 0};

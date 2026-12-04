@@ -1,5 +1,3 @@
-#define REP(i, s, e) for (int i = (s); i <= (e); i++)
-#define REPD(i, s, e) for (int i = (s); i >= (e); i--)
 struct DominatorTree {  // O(N) 1-base
     int n, s;
     vector<int> g[MAXN], pred[MAXN];
@@ -19,7 +17,7 @@ struct DominatorTree {  // O(N) 1-base
         ts = 0;
         n = _n;
         s = _s;
-        REP(i, 1, n) g[i].clear(), pred[i].clear();
+        for (int i = 1; i <= n; i++) g[i].clear(), pred[i].clear();
     }
     void addEdge(int u, int v) {
         g[u].push_back(v);
@@ -36,13 +34,13 @@ struct DominatorTree {  // O(N) 1-base
             }
     }
     void build() {
-        REP(i, 1, n) {
+        for (int i = 1; i <= n; i++) {
             idom[i] = par[i] = dfn[i] = nfd[i] = 0;
             cov[i].clear();
             mom[i] = mn[i] = sdom[i] = i;
         }
         dfs(s);
-        REPD(i, n, 2) {
+        for (int i = n; i >= 2; i--) {
             int u = nfd[i];
             if (u == 0) continue;
             for (int v : pred[u])
@@ -61,7 +59,7 @@ struct DominatorTree {  // O(N) 1-base
             }
             cov[par[u]].clear();
         }
-        REP(i, 2, n) {
+        for (int i = 2; i <= n; i++) {
             int u = nfd[i];
             if (u == 0) continue;
             if (idom[u] != sdom[u]) idom[u] = idom[idom[u]];

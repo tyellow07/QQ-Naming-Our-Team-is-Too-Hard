@@ -19,7 +19,7 @@ struct pSeg{
     }
     void init(int _n){
         n = _n+2;
-        ver.PB(build(0,n-1));
+        ver.push_back(build(0,n-1));
     }
     int qry(node* now,int l,int r,int ql,int qr){
         if(ql <= l && r <= qr){
@@ -48,7 +48,7 @@ struct pSeg{
         return x;
     }
     void addver(int p,int v){
-        ver.PB(upd(ver.back(),0,n-1,p,v));
+        ver.push_back(upd(ver.back(),0,n-1,p,v));
     }
     //(a,b] kth //用segTree統計出現次數 //版本當區間 //第 i 個版本為前 區間 [0,i] 有統計
     int qurey(node* a,node* b,int l,int r,int k){

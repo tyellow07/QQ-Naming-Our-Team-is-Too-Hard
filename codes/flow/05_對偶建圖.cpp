@@ -1,12 +1,12 @@
 auto add = [&](int u,int v,int w){
-    E[u].EB(v,w);
-    E[v].EB(u,w);
+    E[u].emplace_back(v,w);
+    E[v].emplace_back(u,w);
 };
 //A : 橫槓(n*(m-1)); B : 直槓((n-1)*m); C : 斜槓((n-1)*(m-1));
 //n 列 m 行平面圖 (1-base) S起點 (左上) T 終點 (右下)
-forr(s,(n-1)){
+for (int s = 1; s <= n-1; s++){
     int M = (m-1)*2;
-    forr(i,M){
+    for (int i = 1; i <= M; i++){
         int id = i + (s-1)*M;
         if(i&1){
             int u = (s < n-1) ? ((i+1) + s*M) : T;

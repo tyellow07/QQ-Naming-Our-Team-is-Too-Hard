@@ -5,6 +5,6 @@ void sieve() {
     isprime[1] = 1;
     for (int i = 2; i <= SQRTMXN; i++) {
         if (!isprime[i]) 
-            for (i64 j = i * i; j < MXN; j += i) isprime[j] = 1;
+            for (long long j = i * i; j < MXN; j += i) isprime[j] = 1;
     }
 }

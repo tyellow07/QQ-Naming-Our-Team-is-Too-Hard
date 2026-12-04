@@ -1,8 +1,10 @@
-// 最小生成樹 O(ElogV), 點 1..n, G[u] = {v, w}, 不連通回傳 -1
+// 最小生成樹 O(ElogV), 點 1..n, G[u] = {v, w}
+// 不連通回傳 -1
 vector<pair<int, int>> G[MXN];
 long long prim(int n) {
   vector<bool> vis(n + 1, false);
-  priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+  priority_queue<pair<int, int>,
+    vector<pair<int, int>>, greater<>> pq; // 小根堆
   pq.push({0, 1});
   long long res = 0; int cnt = 0;
   while (!pq.empty()) {

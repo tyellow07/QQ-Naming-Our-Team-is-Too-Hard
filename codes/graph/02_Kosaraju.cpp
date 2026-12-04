@@ -1,4 +1,5 @@
-// SCC: 點 0..n, bln[u] = u 所在 SCC 的編號 (拓撲序, 小的在前)
+// SCC: 點 0..n, bln[u] = u 所在 SCC 的編號
+// bln 是拓撲序 (編號小的在前)
 struct Scc{
   int n, nScc, vst[MXN], bln[MXN];
   vector<int> E[MXN], rE[MXN], vec;

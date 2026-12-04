@@ -5,13 +5,16 @@
 \begin{document}
   \pagestyle{fancy}
   \fancyhf{}
-  \fancyhead[R]{\UniversityName{} - \TeamName{} \quad \thepage}
+  \fancyhead[L]{\UniversityName{} - \TeamName{}}
+  \fancyhead[R]{\thepage}
   \renewcommand{\headrulewidth}{0.4pt}
   \renewcommand{\contentsname}{Contents}
 
   \begin{multicols*}{\NumberOfColumn}
-    \scriptsize
-    \tableofcontents
+    \begin{multicols}{2} % 目錄排兩欄 (同 8BQube)
+      \scriptsize
+      \tableofcontents
+    \end{multicols}
     \footnotesize
     \input{list.tex}
   \end{multicols*}

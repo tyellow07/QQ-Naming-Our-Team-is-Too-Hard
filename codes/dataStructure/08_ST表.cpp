@@ -1,4 +1,4 @@
-// Sparse Table 區間最小值, 建表 O(nlogn), 查詢 O(1), 0-base
+// 區間最小值, 建表 O(nlogn), 查詢 O(1), 0-base
 struct SparseTable {
   vector<vector<int>> st;
   void build(const vector<int> &a) { // a 不能是空的
@@ -7,7 +7,8 @@ struct SparseTable {
     st[0] = a;
     for (int k = 1; k < K; k++)
       for (int i = 0; i + (1 << k) <= n; i++)
-        st[k][i] = min(st[k - 1][i], st[k - 1][i + (1 << (k - 1))]);
+        st[k][i] = min(st[k - 1][i],
+                       st[k - 1][i + (1 << (k - 1))]);
   }
   int query(int l, int r) { // [l, r]
     int k = __lg(r - l + 1);

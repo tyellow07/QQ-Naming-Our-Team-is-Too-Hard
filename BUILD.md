@@ -20,9 +20,29 @@ python3 build.py
 | `Codebook.tex` | 主文件 |
 | `build.py` | `SECTION_ORDER` 設定大章節排序，產生 `list.tex` 並編譯 |
 | `codes/<章節>/` | 所有程式碼 |
+| `tests/` | 模板的對拍測試，見下面 |
 | `.gitignore` | 白名單：只追蹤列出的檔案，新增頂層檔案要加進去 |
 
 - 支援 `.cpp`、`.py`、`.tex`、`.sh`、`.bat` 和沒有副檔名的純文字檔（例如 `vimrc`）
 - 檔名開頭的 `01_` 這種數字前綴用來排序，標題會自動拿掉
+- 檔名 = 英文 (可以縮寫) + 中文，例如 `05_HLD輕重鏈剖分.cpp` 的標題是「HLD 輕重鏈剖分」(中英之間的空格 xeCJK 會自動加)
 - 新增章節：在 `codes/` 開新資料夾，並把名稱加進 `build.py` 的 `SECTION_ORDER`
 - 程式碼後面不足 `\TotalPages` 頁的部分會自動補方格紙
+
+# 測試
+
+每個模板都和暴力解（或另一種寫法）比對大量隨機資料，需要 GCC（macOS：`brew install gcc`）。
+
+```bash
+python3 tests/run.py             # 全部，g++ 加 -D_GLIBCXX_DEBUG
+python3 tests/run.py hpi string  # 只跑指定的
+python3 tests/run.py --asan      # 另外用 clang 的 ASan/UBSan 再跑一次
+python3 tests/run.py --list      # 列出所有測試
+```
+
+- 一個測試 = 前置宣告 + 模板 + `tests/<名稱>.main`，對應關係寫在 `tests/run.py` 的 `TESTS`
+- 模板用「章節/編號」找（例如 `dp/03`），改標題不用改測試；改了編號要改 `TESTS`
+- 片段型的模板（要貼在 main 裡的 lambda 之類）由 `run.py` 包成函式再測
+- 輸出的 `bad=` 全部是 0 才算通過，編譯結果在 `tests/build/`（不會被 git 追蹤）
+- 幾何測試加 `-ffp-contract=off`：ARM（Apple Silicon）會把 `a*b - c*d` 合成 FMA，比賽用的 x86 不會
+- 沒有自動測的：`vimrc`、對拍腳本、最小字典序（只是觀念）、`.tex` 筆記

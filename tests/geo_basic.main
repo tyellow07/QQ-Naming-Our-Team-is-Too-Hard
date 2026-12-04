@@ -1,0 +1,91 @@
+typedef long long ll;
+int sgnll(ll x) { return (x > 0) - (x < 0); }
+ll crs(ll ax, ll ay, ll bx, ll by) { return ax * by - ay * bx; }
+bool onSegI(ll px, ll py, ll ax, ll ay, ll bx, ll by) { return crs(bx - ax, by - ay, px - ax, py - ay) == 0 && min(ax, bx) <= px && px <= max(ax, bx) && min(ay, by) <= py && py <= max(ay, by); }
+bool segInterI(array<ll, 4> s, array<ll, 4> t) {
+  auto o = [&](ll ax, ll ay, ll bx, ll by, ll cx, ll cy) { return sgnll(crs(bx - ax, by - ay, cx - ax, cy - ay)); };
+  int d1 = o(s[0], s[1], s[2], s[3], t[0], t[1]), d2 = o(s[0], s[1], s[2], s[3], t[2], t[3]);
+  int d3 = o(t[0], t[1], t[2], t[3], s[0], s[1]), d4 = o(t[0], t[1], t[2], t[3], s[2], s[3]);
+  if (d1 * d2 < 0 && d3 * d4 < 0) return true;
+  return onSegI(t[0], t[1], s[0], s[1], s[2], s[3]) || onSegI(t[2], t[3], s[0], s[1], s[2], s[3]) || onSegI(s[0], s[1], t[0], t[1], t[2], t[3]) || onSegI(s[2], s[3], t[0], t[1], t[2], t[3]);
+}
+int main() {
+  mt19937 R(17); auto ri = [&](int lo, int hi) { return lo + (int)(R() % (hi - lo + 1)); };
+  auto rd = [&](ld lo, ld hi) { return lo + (hi - lo) * (R() / (ld)4294967295.0); };
+  map<string, int> bad, cnt;
+  auto chk = [&](const string &k, bool ok) { cnt[k]++; if (!ok) bad[k]++; };
+  for (int it = 0; it < 20000; it++) {
+    // rotate
+    Pt u{rd(-10, 10), rd(-10, 10)}; ld a = rd(-7, 7); Pt v = rotate(u, a);
+    chk("rotate", fabsl(v.x - (u.x * cosl(a) - u.y * sinl(a))) < 1e-9 && fabsl(v.y - (u.x * sinl(a) + u.y * cosl(a))) < 1e-9);
+    // argcmp vs 精確角度順序
+    Pt p{(ld)ri(-3, 3), (ld)ri(-3, 3)}, q{(ld)ri(-3, 3), (ld)ri(-3, 3)};
+    if (p != Pt{} && q != Pt{}) {
+      ld ap = atan2l(p.y, p.x), aq = atan2l(q.y, q.x);
+      bool same = (p ^ q) == 0 && p * q > 0;
+      chk("argcmp", argcmp(p, q) == (!same && ap < aq));
+    }
+    // proj / PtSide / PtOnSeg
+    array<ll, 4> s{ri(-5, 5), ri(-5, 5), ri(-5, 5), ri(-5, 5)}, t{ri(-5, 5), ri(-5, 5), ri(-5, 5), ri(-5, 5)};
+    Line L{{(ld)s[0], (ld)s[1]}, {(ld)s[2], (ld)s[3]}}, M{{(ld)t[0], (ld)t[1]}, {(ld)t[2], (ld)t[3]}};
+    ll px = ri(-5, 5), py = ri(-5, 5); Pt P{(ld)px, (ld)py};
+    if (L.a != L.b) {
+      Pt H = proj(P, L); chk("proj", fabsl((P - H) * (L.b - L.a)) < 1e-9 && fabsl(ori(L.a, L.b, H)) < 1e-9);
+      chk("PtSide", PtSide(P, L) == sgnll(crs(s[2] - s[0], s[3] - s[1], px - s[0], py - s[1])));
+      chk("PtOnSeg", PtOnSeg(P, L) == onSegI(px, py, s[0], s[1], s[2], s[3]));
+      if (M.a != M.b) chk("isInter", isInter(L, M) == segInterI(s, t));
+      ll den = crs(s[2] - s[0], s[3] - s[1], t[2] - t[0], t[3] - t[1]);
+      if (M.a != M.b && den != 0) { Pt X = LineInter(L, M); chk("LineInter", fabsl(ori(L.a, L.b, X)) < 1e-6 && fabsl(ori(M.a, M.b, X)) < 1e-6); }
+      // 點到線段距離 vs 取樣
+      ld best = 1e18; for (int k = 0; k <= 20000; k++) best = min(best, abs(P - (L.a + (L.b - L.a) * (k / (ld)20000))));
+      chk("PtSegDist", fabsl(PtSegDist(P, L) - best) < 1e-3);
+    }
+    if (M.a != M.b && L.a != L.b) { // 線段距離: 真正的兩線段距離 vs SegDist
+      ld lo = 0, hi = 1; auto F = [&](ld s0) { Pt X = L.a + (L.b - L.a) * s0; Pt Y = M.a + (M.b - M.a) * max((ld)0, min((ld)1, ((X - M.a) * (M.b - M.a)) / abs2(M.b - M.a))); return abs(X - Y); };
+      for (int k = 0; k < 200; k++) { ld m1 = (2 * lo + hi) / 3, m2 = (lo + 2 * hi) / 3; if (F(m1) < F(m2)) hi = m2; else lo = m1; } ld best = F(lo);
+      chk("SegDist (segment-segment)", fabsl(SegDist(L, M) - best) < 1e-6);
+      ld mv = 1e18; for (int k = 0; k <= 20000; k++) { ld tt = k / (ld)20000; mv = min(mv, abs((L.a + (L.b - L.a) * tt) - (M.a + (M.b - M.a) * tt))); }
+      chk("MovingDist (two moving points)", fabsl(MovingDist(L, M) - mv) < 1e-3);
+    }
+    // 圓線交
+    Cir c{{rd(-5, 5), rd(-5, 5)}, rd(0.5, 5)};
+    Line l{{rd(-8, 8), rd(-8, 8)}, {rd(-8, 8), rd(-8, 8)}};
+    if (abs(l.a - l.b) > 1e-3) {
+      auto I = CircleLineInter(c, l); ld h = abs(c.o - proj(c.o, l));
+      bool ok = (int)I.size() == (h > c.r + 1e-9 ? 0 : (h < c.r - 1e-9 ? 2 : (int)I.size()));
+      for (auto &x : I) ok &= fabsl(abs(x - c.o) - c.r) < 1e-6 && fabsl(ori(l.a, l.b, x)) < 1e-6 * abs(l.b - l.a);
+      if (I.size() == 2) ok &= (I[1] - I[0]) * (l.b - l.a) > 0; // 沿著 a->b 的順序
+      chk("CircleLineInter", ok);
+    }
+    // 圓圓交
+    Cir c2{{rd(-5, 5), rd(-5, 5)}, rd(0.5, 5)};
+    { ld d = abs(c.o - c2.o); auto I = CircleInter(c, c2);
+      int want = (d > c.r + c2.r + 1e-9 || d < fabsl(c.r - c2.r) - 1e-9) ? 0 : 2;
+      bool ok = d < 1e-9 || fabsl(d - c.r - c2.r) < 1e-9 || fabsl(d - fabsl(c.r - c2.r)) < 1e-9 || (int)I.size() == want;
+      for (auto &x : I) ok &= fabsl(abs(x - c.o) - c.r) < 1e-6 && fabsl(abs(x - c2.o) - c2.r) < 1e-6;
+      if (I.size() == 2) { // c 上從 I[0] 逆時針到 I[1] 的弧在 c2 裡面
+        ld a0 = arg(I[0] - c.o), a1 = arg(I[1] - c.o); if (a1 < a0) a1 += 2 * pi;
+        Pt mid = c.o + Pt{cosl((a0 + a1) / 2), sinl((a0 + a1) / 2)} * c.r; ok &= abs(mid - c2.o) < c2.r + 1e-9;
+      }
+      chk("CircleInter", ok); }
+    // 圓公切線
+    for (int sg : {1, -1}) {
+      auto T = CircleTangent(c, c2, sg); ld d = abs(c.o - c2.o);
+      int want = sg == 1 ? (d > fabsl(c.r - c2.r) + 1e-9 ? 2 : 0) : (d > c.r + c2.r + 1e-9 ? 2 : 0);
+      bool border = fabsl(d - fabsl(c.r - c2.r)) < 1e-6 || fabsl(d - c.r - c2.r) < 1e-6;
+      bool ok = border || (int)T.size() == want;
+      for (auto &ln : T) {
+        ld d1 = fabsl(ori(ln.a, ln.b, c.o)) / abs(ln.b - ln.a), d2 = fabsl(ori(ln.a, ln.b, c2.o)) / abs(ln.b - ln.a);
+        ok &= fabsl(d1 - c.r) < 1e-6 && fabsl(d2 - c2.r) < 1e-6;
+        ok &= PtSide(c.o, ln) * PtSide(c2.o, ln) == (sg == 1 ? 1 : -1) || border;
+      }
+      chk(sg == 1 ? "CircleTangent outer" : "CircleTangent inner", ok);
+    }
+    // 點圓切線
+    { Pt p0{rd(-10, 10), rd(-10, 10)}; auto T = CircleTangent(c, p0); ld d = abs(p0 - c.o);
+      bool ok = (int)T.size() == (d > c.r + 1e-9 ? 2 : (d < c.r - 1e-9 ? 0 : (int)T.size()));
+      for (auto &ln : T) if (d > c.r + 1e-9) ok &= fabsl(abs(ln.a - c.o) - c.r) < 1e-6 && fabsl((ln.a - c.o) * (p0 - ln.a)) < 1e-6 && abs(ln.b - p0) < 1e-9;
+      chk("CircleTangent point", ok); }
+  }
+  for (auto &[k, v] : cnt) printf("%-38s bad=%d / %d\n", k.c_str(), bad[k], v);
+}

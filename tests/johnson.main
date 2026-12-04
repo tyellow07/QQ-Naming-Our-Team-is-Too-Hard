@@ -1,0 +1,14 @@
+int main() {
+  mt19937 R(16); int bad = 0, neg = 0;
+  for (int it = 0; it < 20000; it++) {
+    int n = 1 + R() % 8, m = R() % 20; Johnson J; J.init(n);
+    const long long INF = Johnson::INF; vector<vector<long long>> f(n, vector<long long>(n, INF));
+    for (int i = 0; i < n; i++) f[i][i] = 0;
+    for (int e = 0; e < m; e++) { int u = R() % n, v = R() % n; long long w = (long long)(R() % 21) - 4; J.addEdge(u, v, w); f[u][v] = min(f[u][v], w); }
+    for (int k = 0; k < n; k++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (f[i][k] < INF && f[k][j] < INF) f[i][j] = min(f[i][j], f[i][k] + f[k][j]);
+    bool cyc = false; for (int i = 0; i < n; i++) cyc |= f[i][i] < 0;
+    bool ok = J.solve(); neg += cyc;
+    bad += ok != !cyc || (ok && J.d != f);
+  }
+  printf("Johnson bad=%d / 20000 (negative cycles: %d)\n", bad, neg);
+}

@@ -1,0 +1,59 @@
+ld asr(const function<ld(ld)> &f, ld a, ld b, ld fa, ld fm, ld fb, ld whole, ld eps, int dep) {
+  ld m = (a + b) / 2, lm = (a + m) / 2, rm = (m + b) / 2, flm = f(lm), frm = f(rm);
+  ld L = (m - a) / 6 * (fa + 4 * flm + fm), Rr = (b - m) / 6 * (fm + 4 * frm + fb);
+  if (dep > 50 || fabsl(L + Rr - whole) < 15 * eps) return L + Rr + (L + Rr - whole) / 15;
+  return asr(f, a, m, fa, flm, fm, L, eps / 2, dep + 1) + asr(f, m, b, fm, frm, fb, Rr, eps / 2, dep + 1);
+}
+ld adaptive(const function<ld(ld)> &f, ld a, ld b) { ld fa = f(a), fb = f(b), fm = f((a + b) / 2); return asr(f, a, b, fa, fm, fb, (b - a) / 6 * (fa + 4 * fm + fb), 1e-13, 0); }
+ld simpson(function<ld(ld)> f, ld a, ld b, int N) { if (b - a < 1e-15) return 0; ld h = (b - a) / N, s = f(a) + f(b); for (int i = 1; i < N; i++) s += f(a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; }
+ld sliceArea(const vector<Pt> &P, Cir C) { // 多邊形 (簡單多邊形) 和圓交集面積, x 切片積分
+  int k = P.size();
+  auto slice = [&](ld x) {
+    vector<ld> ys; for (int i = 0; i < k; i++) { Pt p = P[i], q = P[(i + 1) % k]; if (p.x > q.x) swap(p, q); if (p.x <= x && x < q.x) ys.push_back(p.y + (q.y - p.y) * (x - p.x) / (q.x - p.x)); }
+    sort(ys.begin(), ys.end()); ld dx = x - C.o.x; if (fabsl(dx) >= C.r) return (ld)0; ld h = sqrtl(C.r * C.r - dx * dx), lo = C.o.y - h, hi = C.o.y + h, s = 0;
+    for (int i = 0; i + 1 < (int)ys.size(); i += 2) s += max((ld)0, min(hi, ys[i + 1]) - max(lo, ys[i]));
+    return s;
+  };
+  vector<ld> br{C.o.x - C.r, C.o.x + C.r}; for (auto &p : P) br.push_back(p.x);
+  for (int i = 0; i < k; i++) if (abs(P[i] - P[(i + 1) % k]) > 1e-12) for (auto &x : CircleLineInter(C, {P[i], P[(i + 1) % k]})) br.push_back(x.x);
+  sort(br.begin(), br.end()); ld res = 0;
+  for (int i = 0; i + 1 < (int)br.size(); i++) res += simpson(slice, br[i] + 1e-12, br[i + 1] - 1e-12, 4000);
+  return res;
+}
+int main() {
+  mt19937 R(18); auto rd = [&](ld lo, ld hi) { return lo + (hi - lo) * (R() / (ld)4294967295.0); };
+  int badT = 0, nT = 0, badP = 0, nP = 0; ld worstT = 0, worstP = 0;
+  for (int it = 0; it < 3000; it++) { // CircleTriangle vs 極角積分
+    Pt a{rd(-6, 6), rd(-6, 6)}, b{rd(-6, 6), rd(-6, 6)}; ld r = rd(0.3, 6);
+    if (abs(a) < 1e-3 || abs(b) < 1e-3 || fabsl(a ^ b) < 1e-3) continue;
+    ld t0 = arg(a), t1 = t0 + atan2l(a ^ b, a * b); if (t1 < t0) swap(t0, t1);
+    auto f = [&](ld th) { Pt u{cosl(th), sinl(th)}; ld t = ((b - a) ^ a) / ((b - a) ^ u); ld m = min(r, t); return m * m / 2; };
+    ld want = sliceArea({Pt{0, 0}, a, b}, Cir{{0, 0}, r}), got = CircleTriangle(a, b, r); (void)f;
+    nT++; worstT = max(worstT, fabsl(got - want)); badT += fabsl(got - want) > 1e-5;
+    if (fabsl(got - want) > 1e-5 && badT <= 4) { auto I = CircleLineInter({{}, r}, {a, b}); printf("  tri case: a=(%.4Lf,%.4Lf)|%.4Lf| b=(%.4Lf,%.4Lf)|%.4Lf| r=%.4Lf got=%.8Lf want=%.8Lf line-inter=%d\n", a.x, a.y, abs(a), b.x, b.y, abs(b), r, got, want, (int)I.size()); }
+  }
+  for (int it = 0; it < 300; it++) { // CirclePoly vs x 切片積分 (星形多邊形, 逆時針)
+    int k = 3 + R() % 6; Pt cen{rd(-3, 3), rd(-3, 3)}; vector<ld> ang(k); for (auto &x : ang) x = rd(-pi, pi); sort(ang.begin(), ang.end());
+    { ld gap = ang[0] + 2 * pi - ang[k - 1]; for (int i = 0; i + 1 < k; i++) gap = max(gap, ang[i + 1] - ang[i]); if (gap > pi - 0.05) { it--; continue; } }
+    vector<Pt> P(k); for (int i = 0; i < k; i++) { ld rr = rd(0.5, 5); P[i] = cen + Pt{cosl(ang[i]), sinl(ang[i])} * rr; }
+    Cir C{{rd(-4, 4), rd(-4, 4)}, rd(0.5, 5)};
+    auto slice = [&](ld x) {
+      vector<ld> ys; for (int i = 0; i < k; i++) { Pt p = P[i], q = P[(i + 1) % k]; if (p.x > q.x) swap(p, q); if (p.x <= x && x < q.x) ys.push_back(p.y + (q.y - p.y) * (x - p.x) / (q.x - p.x)); }
+      sort(ys.begin(), ys.end()); ld dx = x - C.o.x; if (fabsl(dx) >= C.r) return (ld)0; ld h = sqrtl(C.r * C.r - dx * dx), lo = C.o.y - h, hi = C.o.y + h, s = 0;
+      for (int i = 0; i + 1 < (int)ys.size(); i += 2) s += max((ld)0, min(hi, ys[i + 1]) - max(lo, ys[i]));
+      return s;
+    };
+    vector<ld> br{C.o.x - C.r, C.o.x + C.r}; for (auto &p : P) br.push_back(p.x);
+    for (int i = 0; i < k; i++) for (auto &x : CircleLineInter(C, {P[i], P[(i + 1) % k]})) br.push_back(x.x);
+    sort(br.begin(), br.end()); ld want = 0;
+    for (int i = 0; i + 1 < (int)br.size(); i++) want += simpson(slice, br[i] + 1e-12, br[i + 1] - 1e-12, 4000);
+    ld got = CirclePoly(C, P); nP++; worstP = max(worstP, fabsl(got - want)); badP += fabsl(got - want) > 1e-4;
+    if (fabsl(got - want) > 1e-4 && badP <= 3) {
+      ld alt = 0; for (int i = 0; i < k; i++) { Pt p = P[i] - C.o, q = P[(i + 1) % k] - C.o; alt += CircleTriangle(p, q, C.r) * sgn(p ^ q); }
+      ld area = 0; for (int i = 0; i < k; i++) area += P[i] ^ P[(i + 1) % k];
+      printf("  case: k=%d C=(%.3Lf,%.3Lf) r=%.3Lf | CirclePoly=%.6Lf slice=%.6Lf sumCircleTriangle=%.6Lf polyArea=%.4Lf\n", k, C.o.x, C.o.y, C.r, got, want, alt, area / 2);
+      for (auto &p : P) printf("    (%.4Lf, %.4Lf) |p-o|=%.4Lf\n", p.x, p.y, abs(p - C.o));
+    }
+  }
+  printf("CircleTriangle bad=%d / %d (max err %.2Le)\nCirclePoly bad=%d / %d (max err %.2Le)\n", badT, nT, worstT, badP, nP, worstP);
+}

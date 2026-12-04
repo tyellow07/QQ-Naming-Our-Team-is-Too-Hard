@@ -1,0 +1,32 @@
+int main() {
+  mt19937 R(11); long long bad = 0, ops = 0;
+  for (int it = 0; it < 300; it++) { // 平衡樹 vs multiset
+    tr.init(); multiset<long long> ms;
+    for (int q = 0; q < 400; q++, ops++) {
+      int t = R() % 6; long long k = (long long)(R() % 41) - 20;
+      if (t <= 1) { tr.insert(k); ms.insert(k); }
+      else if (t == 2) { tr.erase(k); auto f = ms.find(k); if (f != ms.end()) ms.erase(f); }
+      else if (t == 3) { bad += tr.rnk(k) != (int)distance(ms.begin(), ms.lower_bound(k)); }
+      else if (t == 4 && !ms.empty()) { int kk = 1 + R() % ms.size(); bad += tr.kth(kk) != *next(ms.begin(), kk - 1); }
+      else if (t == 5) {
+        auto lo = ms.lower_bound(k); if (lo != ms.begin()) bad += tr.prv(k) != *prev(lo);
+        auto up = ms.upper_bound(k); if (up != ms.end()) bad += tr.nxt(k) != *up;
+      }
+      bad += tr.sz[tr.root] != (int)ms.size();
+    }
+  }
+  printf("Treap balanced-tree: %lld ops, mismatches=%lld\n", ops, bad); bad = ops = 0;
+  for (int it = 0; it < 300; it++) { // 序列 vs vector
+    tr.init(); vector<long long> v;
+    for (int q = 0; q < 300; q++, ops++) {
+      int t = R() % 5;
+      if (t == 0 || v.empty()) { long long x = (long long)(R() % 100) - 50; tr.pushBack(x); v.push_back(x); continue; }
+      int l = 1 + R() % v.size(), r = 1 + R() % v.size(); if (l > r) swap(l, r);
+      if (t == 1) { tr.reverse(l, r); std::reverse(v.begin() + l - 1, v.begin() + r); }
+      else if (t == 2) { long long d = (long long)(R() % 21) - 10; tr.rangeAdd(l, r, d); for (int i = l - 1; i < r; i++) v[i] += d; }
+      else if (t == 3) { bad += tr.rangeSum(l, r) != accumulate(v.begin() + l - 1, v.begin() + r, 0LL); }
+      else { vector<long long> out; tr.dfs(tr.root, out); bad += out != v; }
+    }
+  }
+  printf("Treap sequence: %lld ops, mismatches=%lld\n", ops, bad);
+}

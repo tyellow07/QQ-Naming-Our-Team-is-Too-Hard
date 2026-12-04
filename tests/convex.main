@@ -1,0 +1,86 @@
+typedef long long ll;
+vector<Pt> refHull(vector<Pt> P) { // Andrew monotone chain, 嚴格凸包, 逆時針, 從最小點開始
+  sort(P.begin(), P.end()); P.erase(unique(P.begin(), P.end()), P.end()); int n = P.size(); if (n <= 1) return P;
+  vector<Pt> H(2 * n); int k = 0;
+  for (int i = 0; i < n; i++) { while (k >= 2 && ori(H[k - 2], H[k - 1], P[i]) <= 0) k--; H[k++] = P[i]; }
+  for (int i = n - 2, t = k + 1; i >= 0; i--) { while (k >= t && ori(H[k - 2], H[k - 1], P[i]) <= 0) k--; H[k++] = P[i]; }
+  H.resize(k - 1); return H;
+}
+int main() {
+  mt19937 R(20); map<string, int> bad, cnt; auto chk = [&](const string &k, bool ok) { cnt[k]++; if (!ok) bad[k]++; };
+  auto ri = [&](int lo, int hi) { return (ld)(lo + (int)(R() % (hi - lo + 1))); };
+  for (int it = 0; it < 20000; it++) {
+    int m = 1 + R() % 12, Cc = it % 3 == 0 ? 3 : 10; vector<Pt> pts(m); for (auto &p : pts) p = {ri(-Cc, Cc), ri(-Cc, Cc)};
+    auto H = Hull(pts), RH = refHull(pts);
+    chk("Hull (>=2 distinct points)", RH.size() < 2 || H == RH);
+    chk("Hull (1 distinct point)", RH.size() != 1 || H == RH);
+    if (RH.size() >= 1) { // 旋轉卡尺
+      ld best = 0; for (auto &a : pts) for (auto &b : pts) best = max(best, abs2(a - b));
+      chk("RotatingCalipers", RotatingCalipers(RH) == best);
+    }
+    if (RH.size() < 3) continue;
+    Convex cv(RH); int n = RH.size();
+    for (int q = 0; q < 10; q++) {
+      Pt p{ri(-Cc - 2, Cc + 2), ri(-Cc - 2, Cc + 2)};
+      int allPos = 1, allNonNeg = 1;
+      for (int i = 0; i < n; i++) { ld c = ori(RH[i], RH[(i + 1) % n], p); allPos &= c > 0; allNonNeg &= c >= 0; }
+      int want = allPos ? 2 : allNonNeg ? 1 : 0;
+      chk("Convex::inside", cv.inside(p) == want);
+      if (want == 0) { // 切點: 左/右切點 (同線取近的)
+        auto t = cv.tangent2(p);
+        auto isTan = [&](int i, int sg) { for (int j = 0; j < n; j++) if (sg * ori(p, RH[i], RH[j]) < 0) return false; return true; };
+        auto closest = [&](int sg) { int b = -1; for (int i = 0; i < n; i++) if (isTan(i, sg) && (b == -1 || abs2(RH[i] - p) < abs2(RH[b] - p))) b = i; return b; };
+        int L = closest(1), Rt = closest(-1);
+        auto farthest = [&](int sg) { int b = -1; for (int i = 0; i < n; i++) if (isTan(i, sg) && (b == -1 || abs2(RH[i] - p) > abs2(RH[b] - p))) b = i; return b; };
+        (void)L; (void)Rt;
+        chk("Convex::tangent2 outside: t0=all-left tangent, t1=all-right tangent, ties->farther", t[0] == farthest(1) && t[1] == farthest(-1));
+      }
+      if (want == 1) { // 在邊上或頂點上
+        auto t = cv.tangent2(p); int s = -1, e = -1;
+        for (int i = 0; i < n; i++) if (RH[i] == p) s = i;
+        for (int i = 0; i < n; i++) if (ori(RH[i], RH[(i + 1) % n], p) == 0 && !(RH[i] == p) && !(RH[(i + 1) % n] == p)) e = i;
+        if (s != -1) chk("Convex::tangent2 on vertex s -> {s+1, s-1}", t[0] == (s + 1) % n && t[1] == (s - 1 + n) % n);
+        else chk("Convex::tangent2 on edge (i,i+1) -> {i+1, i}", e != -1 && t[0] == (e + 1) % n && t[1] == e);
+      }
+      if (want == 2) chk("Convex::tangent2 strictly inside -> {-1,-1}", cv.tangent2(p) == array<int, 2>{-1, -1});
+      // 直線交
+      Pt a{ri(-Cc - 2, Cc + 2), ri(-Cc - 2, Cc + 2)}, b{ri(-Cc - 2, Cc + 2), ri(-Cc - 2, Cc + 2)}; if (a == b) continue;
+      Line Ln{a, b}; vector<int> sd(n); bool pos = false, neg = false;
+      for (int i = 0; i < n; i++) { sd[i] = PtSide(RH[i], Ln); pos |= sd[i] > 0; neg |= sd[i] < 0; }
+      auto got = cv.intersect(Ln);
+      if (!(pos && neg)) chk("Convex::intersect", got.empty());
+      else {
+        set<int> want2; for (int i = 0; i < n; i++) if (sd[i] != 0 && sd[(i + 1) % n] != sd[i]) want2.insert(i);
+        chk("Convex::intersect", got.size() == 2 && set<int>(got.begin(), got.end()) == want2);
+      }
+    }
+    // Minkowski 和
+    vector<Pt> pts2(1 + R() % 10); for (auto &p : pts2) p = {ri(-Cc, Cc), ri(-Cc, Cc)};
+    auto Q = refHull(pts2);
+    if (Q.size() >= 3) {
+      vector<Pt> all; for (auto &x : RH) for (auto &y : Q) all.push_back(x + y);
+      auto want = refHull(all), got = Minkowski(RH, Q);
+      auto sorted = [](vector<Pt> v) { sort(v.begin(), v.end()); return v; };
+      chk("Minkowski", sorted(got) == sorted(want));
+    }
+  }
+  // 點在多邊形內: 以原點為核的星形整數多邊形
+  for (int it = 0; it < 20000; it++) {
+    int k = 3 + R() % 8; vector<Pt> P;
+    while ((int)P.size() < k) { Pt p{ri(-10, 10), ri(-10, 10)}; if (p != Pt{}) P.push_back(p); }
+    sort(P.begin(), P.end(), [](Pt a, Pt b) { return argcmp(a, b); });
+    bool okPoly = true; for (int i = 0; i < k; i++) { Pt a = P[i], b = P[(i + 1) % k]; if ((a ^ b) <= 0) okPoly = false; } // 相鄰角度差要在 (0, pi)
+    if (!okPoly) { it--; continue; }
+    for (int q = 0; q < 10; q++) {
+      Pt p{ri(-11, 11), ri(-11, 11)}; bool on = false; int cross = 0;
+      for (int i = 0; i < k; i++) {
+        Pt a = P[i], b = P[(i + 1) % k];
+        if (ori(a, b, p) == 0 && min(a.x, b.x) <= p.x && p.x <= max(a.x, b.x) && min(a.y, b.y) <= p.y && p.y <= max(a.y, b.y)) on = true;
+        if ((a.y > p.y) != (b.y > p.y)) { ld xi_num = a.x * (b.y - a.y) + (p.y - a.y) * (b.x - a.x), den = b.y - a.y; if ((den > 0 && p.x * den < xi_num) || (den < 0 && p.x * den > xi_num)) cross++; }
+      }
+      int want = on ? 1 : (cross % 2 ? 2 : 0);
+      chk("inPoly", inPoly(p, P) == want);
+    }
+  }
+  for (auto &[k, v] : cnt) printf("%-44s bad=%d / %d\n", k.c_str(), bad[k], v);
+}

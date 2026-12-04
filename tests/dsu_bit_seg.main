@@ -1,0 +1,61 @@
+int main() {
+  mt19937 R(1); long long bad = 0;
+  // DSU vs 暴力標號
+  for (int it = 0; it < 3000; it++) {
+    int n = 1 + R() % 12; STRUCT_DSU d; d.init(n); vector<int> c(n); iota(c.begin(), c.end(), 0);
+    for (int q = 0; q < 30; q++) {
+      int a = R() % n, b = R() % n;
+      if (R() % 2) { d.merge(a, b); int ca = c[a], cb = c[b]; for (auto &x : c) if (x == cb) x = ca; }
+      else bad += d.same(a, b) != (c[a] == c[b]);
+    }
+    for (int i = 0; i < n; i++) bad += d.sz[d.find(i)] != (int)count(c.begin(), c.end(), c[i]);
+  }
+  printf("DSU bad=%lld\n", bad); bad = 0;
+  // fenwick: add / qry
+  for (int it = 0; it < 3000; it++) {
+    int n = 1 + R() % 20; fenwick f(n); vector<int> a(n);
+    for (int q = 0; q < 40; q++) {
+      int x = R() % n, y = R() % n; if (x > y) swap(x, y);
+      if (R() % 2) { int v = R() % 21 - 10; f.add(x, v); a[x] += v; }
+      else bad += f.qry(x, y) != accumulate(a.begin() + x, a.begin() + y + 1, 0);
+    }
+  }
+  printf("fenwick add/qry bad=%lld\n", bad); bad = 0; long long tot = 0;
+  // fenwick kth: 非負值, 回傳最小的 p 使得 a[0..p] 總和 >= k
+  for (int it = 0; it < 3000; it++) {
+    int n = 1 + R() % 20; fenwick f(n); vector<int> a(n);
+    for (int i = 0; i < n; i++) { a[i] = R() % 3; f.add(i, a[i]); }
+    int s = accumulate(a.begin(), a.end(), 0);
+    for (int k = 1; k <= s; k++) {
+      int p = 0, pre = a[0]; while (pre < k) pre += a[++p];
+      tot++; bad += f.kth(k) != p;
+    }
+  }
+  printf("fenwick kth bad=%lld / %lld\n", bad, tot); bad = 0;
+  // segTree 區間加, 區間和 (1-base)
+  for (int it = 0; it < 3000; it++) {
+    int n = 1 + R() % 20; segTree st(n); vector<long long> a(n + 1);
+    for (int i = 1; i <= n; i++) st.arr[i] = a[i] = (int)(R() % 21) - 10;
+    st.build();
+    for (int q = 0; q < 40; q++) {
+      int l = 1 + R() % n, r = 1 + R() % n; if (l > r) swap(l, r);
+      if (R() % 2) { int v = R() % 21 - 10; st.update(l, r, v); for (int i = l; i <= r; i++) a[i] += v; }
+      else bad += st.query(l, r) != accumulate(a.begin() + l, a.begin() + r + 1, 0LL);
+    }
+  }
+  printf("segTree bad=%lld\n", bad); bad = 0;
+  // 持久化線段樹: 區間第 k 小
+  for (int it = 0; it < 2000; it++) {
+    int n = 1 + R() % 15, V = 1 + R() % 15; pSeg ps; ps.init(V); vector<int> a(n);
+    for (int i = 0; i < n; i++) { a[i] = R() % (V + 1); ps.addver(a[i], 1); }
+    for (int q = 0; q < 20; q++) {
+      int l = R() % n, r = R() % n; if (l > r) swap(l, r);
+      vector<int> b(a.begin() + l, a.begin() + r + 1); sort(b.begin(), b.end());
+      int k = 1 + R() % b.size();
+      bad += ps.qurey(ps.ver[l], ps.ver[r + 1], 0, ps.n - 1, k) != b[k - 1];
+      int ql = R() % (V + 2), qr = R() % (V + 2); if (ql > qr) swap(ql, qr); // 版本 r+1 的值域區間和
+      bad += ps.qry(ps.ver[r + 1], 0, ps.n - 1, ql, qr) != (int)count_if(a.begin(), a.begin() + r + 1, [&](int x) { return ql <= x && x <= qr; });
+    }
+  }
+  printf("pSeg bad=%lld\n", bad);
+}

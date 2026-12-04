@@ -1,0 +1,31 @@
+pair<int, long long> ref(int n, int s, int t, vector<array<long long, 4>> es) { // Bellman-Ford 逐次最短路
+  struct E { int v, cap; long long w; int rev; }; vector<vector<E>> g(n);
+  for (auto [u, v, c, w] : es) { g[u].push_back({(int)v, (int)c, w, (int)g[v].size()}); g[v].push_back({(int)u, 0, -w, (int)g[u].size() - 1}); }
+  int f = 0; long long cost = 0;
+  while (true) {
+    vector<long long> d(n, LLONG_MAX); vector<int> pv(n, -1), pe(n, -1); d[s] = 0;
+    for (int k = 0; k < n; k++) for (int u = 0; u < n; u++) if (d[u] != LLONG_MAX) for (int i = 0; i < (int)g[u].size(); i++) { auto &e = g[u][i]; if (e.cap > 0 && d[u] + e.w < d[e.v]) d[e.v] = d[u] + e.w, pv[e.v] = u, pe[e.v] = i; }
+    if (d[t] == LLONG_MAX) break;
+    int df = INT_MAX; for (int v = t; v != s; v = pv[v]) df = min(df, g[pv[v]][pe[v]].cap);
+    for (int v = t; v != s; v = pv[v]) { auto &e = g[pv[v]][pe[v]]; e.cap -= df; g[v][e.rev].cap += df; }
+    f += df; cost += df * d[t];
+  }
+  return {f, cost};
+}
+int main() {
+  mt19937 R(14); int bad = 0, negTests = 0;
+  for (int it = 0; it < 5000; it++) {
+    int n = 2 + R() % 7, m = R() % 20, s = 0, t = n - 1; bool neg = it % 2; negTests += neg;
+    vector<array<long long, 4>> es;
+    for (int e = 0; e < m; e++) {
+      int u = R() % n, v = R() % n; if (u == v) continue;
+      if (neg && u > v) swap(u, v); // 有負費用時只建 u < v 的邊, 保證沒有負環
+      long long w = neg ? (long long)(R() % 21) - 10 : R() % 11;
+      es.push_back({u, v, (long long)(R() % 6), w});
+    }
+    auto want = ref(n, s, t, es);
+    TEST_INIT; for (auto [u, v, c, w] : es) flow.addEdge(u, v, c, w);
+    auto got = TEST_SOLVE; bad += got.first != want.first || got.second != want.second;
+  }
+  printf("%s bad=%d / 5000 (negative-cost tests: %d)\n", NAME, bad, negTests);
+}

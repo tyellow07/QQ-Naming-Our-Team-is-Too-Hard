@@ -7,7 +7,7 @@ vector<Line> CircleTangent(Cir c1, Cir c2, int sign1) {
     Pt v = (c2.o - c1.o) / d;
     ld c = (c1.r - sign1 * c2.r) / d;
     if (c * c > 1) return ret;
-    ld h = sqrt(max(0.0, 1.0 - c * c));
+    ld h = sqrt(max((ld)0, 1 - c * c));
     for (int sign2 = 1; sign2 >= -1; sign2 -= 2) {
         Pt n = Pt(v.x * c - sign2 * h * v.y, v.y * c + sign2 * h * v.x);
         Pt p1 = c1.o + n * c1.r;

@@ -2,16 +2,16 @@
 struct segTree{
     #define cl (i<<1)
     #define cr ((i<<1)+1)
-    pp seg[MXN*4];
+    pair<int, int> seg[MXN*4];
     int tag[MXN*4];
-    pp comb(pp a,pp b){
-        if(a.ff < b.ff) return a;
-        if(a.ff > b.ff) return b;
-        return pp{a.ff,a.ss+b.ss};
+    pair<int, int> comb(pair<int, int> a,pair<int, int> b){
+        if(a.first < b.first) return a;
+        if(a.first > b.first) return b;
+        return pair<int, int>{a.first,a.second+b.second};
     }
     void push(int i,int l,int r){
         if(tag[i]){
-            seg[i].ff += tag[i];
+            seg[i].first += tag[i];
             if(r - l > 1){
                 tag[cl] += tag[i];
                 tag[cr] += tag[i];
@@ -27,7 +27,7 @@ struct segTree{
     }
     void build(int i,int l,int r){
         if(r - l <= 1){
-            seg[i] = pp{0,1};
+            seg[i] = pair<int, int>{0,1};
             return;
         }
         int m = (r-l)/2 + l;
@@ -48,7 +48,7 @@ struct segTree{
     }
     int qry(){
         //count zero
-        if(seg[1].ff == 0) return seg[1].ss;
+        if(seg[1].first == 0) return seg[1].second;
         return 0;
     }
     void upd(int l,int r,int x){

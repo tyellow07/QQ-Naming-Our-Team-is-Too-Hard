@@ -1,13 +1,13 @@
 struct zkwflow{
   static const int maxN=10000;
-  struct Edge{ int v,f,re; ll w;};
-  int n,s,t,ptr[maxN]; bool vis[maxN]; ll dis[maxN];
+  struct Edge{ int v,f,re; long long w;};
+  int n,s,t,ptr[maxN]; bool vis[maxN]; long long dis[maxN];
   vector<Edge> E[maxN];
   void init(int _n,int _s,int _t){
     n=_n,s=_s,t=_t;
     for(int i=0;i<n;i++) E[i].clear();
   }
-  void addEdge(int u,int v,int f,ll w){
+  void addEdge(int u,int v,int f,long long w){
     E[u].push_back({v,f,(int)E[v].size(),w});
     E[v].push_back({u,0,(int)E[u].size()-1,-w});
   }
@@ -38,8 +38,8 @@ struct zkwflow{
     }
     return res;
   }
-  pair<int,ll> flow(){
-    int flow=0; ll cost=0;
+  pair<int,long long> flow(){
+    int flow=0; long long cost=0;
     while (SPFA()){
       fill_n(ptr,n,0);
       int f=DFS(s,INT_MAX);

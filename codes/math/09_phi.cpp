@@ -1,6 +1,6 @@
-ll phi(ll n){   // 計算小於n的數中與n互質的有幾個
-    ll res = n, a=n;    // O(sqrtN)
-    for(ll i=2;i*i<=a;i++){
+long long phi(long long n){   // 計算小於n的數中與n互質的有幾個
+    long long res = n, a=n;    // O(sqrtN)
+    for(long long i=2;i*i<=a;i++){
         if(a%i==0){
             res = res/i*(i-1);
             while(a%i==0) a/=i;

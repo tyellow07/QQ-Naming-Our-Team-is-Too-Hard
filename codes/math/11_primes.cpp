@@ -27,11 +27,11 @@ void sieve() {
 vector<int> factor( int x ){
   vector<int> fac{ 1 };
   while( x > 1 ){
-    int fn = SZ(fac), p = p_tbl[ x ], pos = 0;
+    int fn = (int)fac.size(), p = p_tbl[ x ], pos = 0;
     while( x % p == 0 ){
       x /= p;
       for( int i = 0 ; i < fn ; i ++ )
-        fac.PB( fac[ pos ++ ] * p );
+        fac.push_back( fac[ pos ++ ] * p );
   } }
   return fac;
 }

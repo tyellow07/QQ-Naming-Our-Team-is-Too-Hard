@@ -38,19 +38,19 @@ struct MMC{
       }
       if (avg < mmc) tie(mmc, st) = tie(avg, i);
     }
-    fill(vst,0); edgeID.clear(); cycle.clear(); rho.clear();
+    memset(vst, 0, sizeof(vst)); edgeID.clear(); cycle.clear(); rho.clear();
     for (int i=n; !vst[st]; st=prv[i--][st]) {
       vst[st]++;
-      edgeID.PB(prve[i][st]);
-      rho.PB(st);
+      edgeID.push_back(prve[i][st]);
+      rho.push_back(st);
     }
     while (vst[st] != 2) {
       if(rho.empty())	return inf;
       int v = rho.back(); rho.pop_back();
-      cycle.PB(v);
+      cycle.push_back(v);
       vst[v]++;
     }
-    reverse(ALL(edgeID));
-    edgeID.resize(SZ(cycle));
+    reverse(edgeID.begin(), edgeID.end());
+    edgeID.resize((int)cycle.size());
     return mmc;
 } }mmc;

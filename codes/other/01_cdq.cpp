@@ -20,7 +20,7 @@ void cdq(int ll,int rr){
     while(i <= m) temp[t++] = arr[i++];
     while(j <= rr) work();
     BIT.reset(); //操作復原
-    rep(k,0,t) arr[k+ll] = temp[k];
+    for (int k = 0; k < t; k++) arr[k+ll] = temp[k];
 }
 //[l,r)
 auto cdq = [&](auto&& self,auto l,auto r){
@@ -43,4 +43,4 @@ auto cdq = [&](auto&& self,auto l,auto r){
         return arr[a][1] < arr[b][1];
     });
 };
-cdq(cdq,all(ord));//排ord
+cdq(cdq,ord.begin(), ord.end());//排ord

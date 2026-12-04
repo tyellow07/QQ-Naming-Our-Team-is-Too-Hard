@@ -2,7 +2,7 @@ struct Convex {
     int n; 
     vector<Pt> A, V, L, U;
     Convex(const vector<Pt> &_A) : A(_A), n(_A.size()) { // n >= 3
-        auto it = max_element(all(A));
+        auto it = max_element(A.begin(), A.end());
         L.assign(A.begin(), it + 1);
         U.assign(it, A.end()), U.push_back(A[0]);
         for (int i = 0; i < n; i++) {
@@ -10,7 +10,7 @@ struct Convex {
         }
     }
     int inside(Pt p, const vector<Pt> &h, auto f) {
-        auto it = lower_bound(all(h), p, f);
+        auto it = lower_bound(h.begin(), h.end(), p, f);
         if (it == h.end()) return 0;
         if (it == h.begin()) return p == *it;
         return 1 - sgn(ori(*prev(it), p, *it));
@@ -32,11 +32,11 @@ struct Convex {
     array<int, 2> tangent2(Pt p) {
         array<int, 2> t{-1, -1};
         if (inside(p) == 2) return t;
-        if (auto it = lower_bound(all(L), p); it != L.end() and p == *it) {
+        if (auto it = lower_bound(L.begin(), L.end(), p); it != L.end() and p == *it) {
             int s = it - L.begin();
             return {(s + 1) % n, (s - 1 + n) % n};
         }
-        if (auto it = lower_bound(all(U), p, greater{}); it != U.end() and p == *it) {
+        if (auto it = lower_bound(U.begin(), U.end(), p, greater{}); it != U.end() and p == *it) {
             int s = it - U.begin() + L.size() - 1;
             return {(s + 1) % n, (s - 1 + n) % n};
         }

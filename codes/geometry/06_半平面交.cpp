@@ -1,14 +1,14 @@
 bool cover(Line L, Line P, Line Q) {
     // PtSide(LineInter(P, Q), L) <= 0 or P, Q parallel
-    i128 u = (Q.a - P.a) ^ Q.dir();
-    i128 v = P.dir() ^ Q.dir();
-    i128 x = P.dir().x * u + (P.a - L.a).x * v;
-    i128 y = P.dir().y * u + (P.a - L.a).y * v;
+    __int128 u = (Q.a - P.a) ^ Q.dir();
+    __int128 v = P.dir() ^ Q.dir();
+    __int128 x = P.dir().x * u + (P.a - L.a).x * v;
+    __int128 y = P.dir().y * u + (P.a - L.a).y * v;
     return sgn(x * L.dir().y - y * L.dir().x) * sgn(v) >= 0;
 }
 vector<Line> HPI(vector<Line> P) {
     // line P.a -> P.b 的逆時針是半平面
-    sort(all(P), [&](Line l, Line m) {
+    sort(P.begin(), P.end(), [&](Line l, Line m) {
         if (argcmp(l.dir(), m.dir())) return true;
         if (argcmp(m.dir(), l.dir())) return false;
         return ori(m.a, m.b, l.a) > 0;

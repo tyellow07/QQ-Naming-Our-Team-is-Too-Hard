@@ -18,4 +18,8 @@
     \footnotesize
     \input{list.tex}
   \end{multicols*}
+  \clearpage
+  \loop\ifnum\value{page}<\numexpr\TotalPages+1\relax % 補方格紙到 \TotalPages 頁
+    \gridpage
+  \repeat
 \end{document}

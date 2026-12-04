@@ -16,8 +16,9 @@ double checkx(double x) {
         else
             yl = ml;
     }
+    return checky(x, yl);
 }
-signed main() {
+int main() {
     double xl = -1e9, xr = 1e9;
     while (xr - xl > EPS) {
         double ml = (xl + xl + xr) / 3, mr = (xl + xr + xr) / 3;

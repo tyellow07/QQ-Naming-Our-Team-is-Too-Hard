@@ -2,6 +2,34 @@
 #pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
 編譯指令: g++ -std=c++20 -w -Wfatal-errors -Wall -Wshadow -fsanitize=undefined
 
+// Pragma Optimization (8BQube)
+#pragma GCC optimize("Ofast,no-stack-protector")
+#pragma GCC optimize("no-math-errno,unroll-loops")
+#pragma GCC target("sse,sse2,sse3,ssse3,sse4")
+#pragma GCC target("popcnt,abm,mmx,avx,arch=skylake")
+__builtin_ia32_ldmxcsr(__builtin_ia32_stmxcsr()|0x8040)
+
+// 快速IO (沒有 fread_unlocked 就改 fread)
+ios::sync_with_stdio(false), cin.tie(nullptr);
+inline char readchar() {
+  static const size_t bufsize = 65536;
+  static char buf[bufsize];
+  static char *p = buf, *end = buf;
+  if (p == end) end = buf + fread_unlocked(buf, 1, bufsize, stdin), p = buf;
+  return *p++;
+}
+inline int readint() {
+  int x = 0, neg = 0; char c = readchar();
+  while (c != '-' && (c < '0' || c > '9')) c = readchar();
+  if (c == '-') neg = 1, c = readchar();
+  while (c >= '0' && c <= '9') x = x * 10 + (c - '0'), c = readchar();
+  return neg ? -x : x;
+}
+
+// 開檔
+freopen("input.txt", "r", stdin);
+freopen("output.txt", "w", stdout);
+
 mt19937 gen(chrono::steady_clock::now().time_since_epoch().count());
 int randint(int lb, int ub)
 { return uniform_int_distribution<int>(lb, ub)(gen); }

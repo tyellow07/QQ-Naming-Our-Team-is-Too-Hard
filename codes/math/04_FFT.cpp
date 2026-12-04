@@ -35,7 +35,7 @@ void fft(int n, cplx a[], bool inv=false){
   if(inv) for (i = 0; i < n; i++) a[i] /= n;
 }
 cplx arr[MAXN+1];
-inline void mul(int _n,i64 a[],int _m,i64 b[],i64 ans[]){
+inline void mul(int _n,long long a[],int _m,long long b[],long long ans[]){
   int n=1,sum=_n+_m-1;
   while(n<sum)
     n<<=1;
@@ -48,5 +48,5 @@ inline void mul(int _n,i64 a[],int _m,i64 b[],i64 ans[]){
     arr[i]=arr[i]*arr[i];
   fft(n,arr,true);
   for(int i=0;i<sum;i++)
-    ans[i]=(i64)(arr[i].real()/4+0.5);
+    ans[i]=(long long)(arr[i].real()/4+0.5);
 }

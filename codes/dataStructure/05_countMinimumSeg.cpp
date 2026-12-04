@@ -48,6 +48,7 @@ struct segTree{
     }
     int qry(){
         //count zero
+        push(1, 0, MXN); // 根的 tag 要先推掉
         if(seg[1].first == 0) return seg[1].second;
         return 0;
     }

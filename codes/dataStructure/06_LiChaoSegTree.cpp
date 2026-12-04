@@ -6,18 +6,18 @@ struct Line {
         return a * x + b;
     }
 };
- 
+
 struct Seg{
     int l, r;
     Seg *ls{},*rs{};
     Line f{};
-    Seg(int l, int r) : l(l), r(r) {}
+    Seg(int _l, int _r) : l(_l), r(_r) {}
     void add(Line g){
-        int m = (l+r)/2;
+        int m = l + (r - l) / 2; // 負數也要往下取整
         if (g(m) > f(m)) swap(g, f);
         if(g.b == -inf || r - l == 1) return;
         if(g.a < f.a){
-            if(!ls) ls = new Seg(l,m); 
+            if(!ls) ls = new Seg(l,m);
             ls->add(g);
         }else{
             if(!rs) rs = new Seg(m,r);
@@ -25,7 +25,7 @@ struct Seg{
         }
     }
     long long qry(long long x){
-        int m = (l+r) / 2;  
+        int m = l + (r - l) / 2;
         long long y = f(x);
         if(x <  m && ls) y = max({y,ls->qry(x)});
         if(x >= m && rs) y = max({y,rs->qry(x)});
@@ -38,7 +38,7 @@ auto add = [&](Line g,int ql,int qr){ //新增線段 [ql,qr)
             now->add(g);
             return;
         }
-        int m = (l+r) / 2;
+        int m = l + (r - l) / 2;
         if(ql < m) {
             if(!now->ls) now->ls = new Seg(l,m);
             self(self,now->ls,l,m);

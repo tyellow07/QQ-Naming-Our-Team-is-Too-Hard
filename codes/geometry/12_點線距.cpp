@@ -5,6 +5,12 @@ double PtSegDist(Pt p, Line l) {
     if (sgn((l.b - l.a) * (p - l.a)) < 0) return ans;
     return min(ans, abs(ori(p, l.a, l.b)) / abs(l.a - l.b));
 }
-double SegDist(Line l, Line m) {
+double SegDist(Line l, Line m) { // 兩線段距離, 要線線交
+    if (isInter(l, m)) return 0;
+    return min({PtSegDist(l.a, m), PtSegDist(l.b, m),
+                PtSegDist(m.a, l), PtSegDist(m.b, l)});
+}
+// 兩點同時等速從 l.a 走到 l.b, m.a 走到 m.b 的最近距離
+double MovingDist(Line l, Line m) {
     return PtSegDist({0, 0}, {l.a - m.a, l.b - m.b});
 }

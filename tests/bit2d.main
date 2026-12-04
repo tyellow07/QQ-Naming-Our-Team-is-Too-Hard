@@ -1,0 +1,20 @@
+int main() {
+  mt19937 R(4); long long bad1 = 0, bad2 = 0;
+  for (int it = 0; it < 2000; it++) {
+    int n = 1 + R() % 8, m = 1 + R() % 8;
+    fenwick A(n, m), B(n, m); vector<vector<int>> a(n, vector<int>(m)), b(n, vector<int>(m));
+    for (int q = 0; q < 40; q++) {
+      int l = R() % n, r = R() % n, u = R() % m, d = R() % m; if (l > r) swap(l, r); if (u > d) swap(u, d);
+      int v = (int)(R() % 21) - 10;
+      if (R() % 2) { // 用法1: 單點加 + 矩形和
+        A.add(l, u, v); a[l][u] += v;
+        int s = 0; for (int i = l; i <= r; i++) for (int j = u; j <= d; j++) s += a[i][j];
+        bad1 += A.qry(l, u, r, d) != s;
+      } else {      // 用法2: 矩形加 + 單點查
+        B.add(l, u, r, d, v); for (int i = l; i <= r; i++) for (int j = u; j <= d; j++) b[i][j] += v;
+        int x = R() % n, y = R() % m; bad2 += B.qry(x, y) != b[x][y];
+      }
+    }
+  }
+  printf("2Dbit point-add/rect-sum bad=%lld, rect-add/point-query bad=%lld\n", bad1, bad2);
+}

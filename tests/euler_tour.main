@@ -1,0 +1,12 @@
+#include "treegen.h"
+int main() { // Euler tour
+  mt19937 R(32); int bad = 0, tests = 0;
+  for (int it = 0; it < 3000; it++) {
+    int n = 1 + R() % 60; auto par = randTree(n, R, it % 4); int root = 0;
+    for (int i = 1; i <= n; i++) g[i].clear(); for (int i = 1; i <= n; i++) if (par[i]) g[par[i]].push_back(i); else root = i;
+    timing = 0; dfs(root); tests++; bool ok = true; vector<int> seen(n + 1, 0);
+    for (int u = 1; u <= n; u++) { ok &= in[u] >= 1 && in[u] <= n && !seen[in[u]]++; for (int v = 1; v <= n; v++) { bool anc = false; for (int w = v; w; w = par[w]) anc |= w == u; ok &= anc == (in[u] <= in[v] && in[v] <= out[u]); } }
+    bad += !ok;
+  }
+  printf("EulerTour (subtree = [in, out]) bad=%d / %d\n", bad, tests);
+}

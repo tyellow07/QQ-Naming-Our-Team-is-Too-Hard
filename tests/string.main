@@ -1,0 +1,80 @@
+int main() {
+  mt19937_64 R(29); map<string, pair<int, int>> res; auto chk = [&](const string &k, bool ok) { res[k].second++; if (!ok) res[k].first++; };
+  auto rs = [&](int n, int a) { string s(n, 'a'); for (auto &c : s) c = 'a' + R() % a; return s; };
+  for (int it = 0; it < 20000; it++) { // KMP, Z, minRotation
+    int a = 1 + R() % 3; string s = rs(1 + R() % 30, a), p = rs(1 + R() % 4, a);
+    vector<int> want; for (int i = 0; i + p.size() <= s.size(); i++) if (s.compare(i, p.size(), p) == 0) want.push_back(i);
+    chk("KMP matches", kmp(s, p) == want);
+    auto pi = prefunc(s); bool ok = true;
+    for (int i = 0; i < (int)s.size(); i++) { int b = 0; for (int k = 1; k <= i; k++) if (s.compare(0, k, s, i - k + 1, k) == 0) b = k; ok &= pi[i] == b; }
+    chk("KMP prefix function", ok);
+    auto z = zfunc(s); ok = z[0] == 0;
+    for (int i = 1; i < (int)s.size(); i++) { int k = 0; while (i + k < (int)s.size() && s[k] == s[i + k]) k++; ok &= z[i] == k; }
+    chk("Z-algorithm", ok);
+    string best = s; for (int i = 0; i < (int)s.size(); i++) best = min(best, s.substr(i) + s.substr(0, i));
+    int r = minRotation(s); chk("minRotation", r >= 0 && r < (int)s.size() && s.substr(r) + s.substr(0, r) == best);
+  }
+  static char buf[200], mb[500]; static int mz[500];
+  for (int it = 0; it < 5000; it++) { // Manacher
+    string s = rs(1 + R() % 40, 1 + R() % 3); int n = s.size(); strcpy(mb, s.c_str());
+    z_value_pal(mb, n, mz); bool ok = true;
+    for (int c = 0; c < 2 * n + 1; c++) { // 原字串中以 c 為中心 (c 奇數 = 字元, 偶數 = 間隔)
+      int best = 0; for (int L = 0; L <= n; L++) for (int l = 0; l + L <= n; l++) { if (2 * l + L != c) continue; string t = s.substr(l, L); if (string(t.rbegin(), t.rend()) == t) best = max(best, L); }
+      ok &= mz[c] - 1 == best;
+    }
+    chk("Manacher (z[i] - 1 = palindrome length)", ok);
+  }
+  for (int it = 0; it < 3000; it++) { // 回文樹
+    string s = rs(1 + R() % 40, 1 + R() % 3); int n = s.size(); strcpy(buf, s.c_str());
+    palt.init(buf);
+    map<string, int> occ; for (int l = 0; l < n; l++) for (int r = l; r < n; r++) { string t = s.substr(l, r - l + 1); if (string(t.rbegin(), t.rend()) == t) occ[t]++; }
+    map<int, string> nodeStr; for (int i = 0; i < n; i++) { int v = palt.state[i]; nodeStr[v] = s.substr(i - palt.len[v] + 1, palt.len[v]); }
+    bool ok = palt.tot - 2 == (int)occ.size() && (int)nodeStr.size() == palt.tot - 2;
+    for (auto &[v, t] : nodeStr) ok &= occ.count(t) && occ[t] == palt.cnt[v];
+    chk("PalindromeTree distinct palindromes + cnt", ok);
+    ok = true;
+    for (int i = 0; i < n; i++) { int c = 0; for (int l = 0; l <= i; l++) { string t = s.substr(l, i - l + 1); c += string(t.rbegin(), t.rend()) == t; } ok &= palt.num[palt.state[i]] == c; }
+    chk("PalindromeTree num (palindromic suffixes)", ok);
+    vector<int> dp(n + 1, 1e9); dp[0] = 0;
+    for (int i = 1; i <= n; i++) for (int j = 0; j < i; j++) { string t = s.substr(j, i - j); if (string(t.rbegin(), t.rend()) == t) dp[i] = min(dp[i], dp[j] + 1); }
+    ok = true; for (int i = 1; i <= n; i++) ok &= palt.fac[i] == dp[i];
+    chk("PalindromeTree fac (min palindrome partition)", ok);
+  }
+  for (int it = 0; it < 3000; it++) { // RollingHash
+    string s = rs(1 + R() % 60, 1 + R() % 2); int n = s.size(); Hash.init(s); bool ok = true;
+    for (int q = 0; q < 200; q++) { int l1 = R() % n, l2 = R() % n, L = 1 + R() % (n - max(l1, l2)); ok &= (Hash.getHash(l1, l1 + L - 1) == Hash.getHash(l2, l2 + L - 1)) == (s.compare(l1, L, s, l2, L) == 0); }
+    chk("RollingHash equal <=> substrings equal", ok);
+  }
+  { set<array<long long, 2>> hs; set<string> ss; string s = rs(200000, 26); Hash.init(s); int L = 4;
+    for (int i = 0; i + L <= (int)s.size(); i++) hs.insert(Hash.getHash(i, i + L - 1)), ss.insert(s.substr(i, L));
+    chk("RollingHash distinct length-4 substrings (birthday test)", hs.size() == ss.size()); }
+  static int ip[300010];
+  for (int it = 0; it < 3000; it++) { // SuffixArray (SA-IS)
+    string s = rs(1 + R() % (it < 2000 ? 30 : 1000), 1 + R() % (it % 2 ? 2 : 26)); int n = s.size();
+    for (int i = 0; i < n; i++) ip[i] = s[i];
+    suffix_array(ip, n);
+    vector<int> want(n); iota(want.begin(), want.end(), 0); sort(want.begin(), want.end(), [&](int a, int b) { return s.compare(a, string::npos, s, b, string::npos) < 0; });
+    bool ok = true; for (int i = 0; i < n; i++) ok &= SA[i] == want[i];
+    for (int i = 1; i < n; i++) { int k = 0; while (want[i - 1] + k < n && want[i] + k < n && s[want[i - 1] + k] == s[want[i] + k]) k++; ok &= H[i] == k; }
+    ok &= H[0] == 0; chk("SuffixArray SA + height", ok);
+  }
+  for (int it = 0; it < 4; it++) { // 大的: n = 300000 跟倍增法比
+    int n = 300000; string s = rs(n, it % 2 ? 2 : 26); for (int i = 0; i < n; i++) ip[i] = s[i];
+    suffix_array(ip, n);
+    vector<int> sa2(n), rk(n), tmp(n); iota(sa2.begin(), sa2.end(), 0); for (int i = 0; i < n; i++) rk[i] = s[i];
+    for (int k = 1;; k <<= 1) { auto cmp = [&](int a, int b) { if (rk[a] != rk[b]) return rk[a] < rk[b]; int ra = a + k < n ? rk[a + k] : -1, rb = b + k < n ? rk[b + k] : -1; return ra < rb; };
+      sort(sa2.begin(), sa2.end(), cmp); tmp[sa2[0]] = 0; for (int i = 1; i < n; i++) tmp[sa2[i]] = tmp[sa2[i - 1]] + cmp(sa2[i - 1], sa2[i]); rk = tmp; if (rk[sa2[n - 1]] == n - 1) break; }
+    bool ok = true; for (int i = 0; i < n; i++) ok &= SA[i] == sa2[i];
+    for (int q = 0; q < 2000; q++) { int i = 1 + R() % (n - 1); int k = 0; while (sa2[i - 1] + k < n && sa2[i] + k < n && s[sa2[i - 1] + k] == s[sa2[i] + k]) k++; ok &= H[i] == k; }
+    chk("SuffixArray n = 300000 vs doubling", ok);
+  }
+  for (int it = 0; it < 300; it++) { // 01 trie
+    root = new trie(); vector<int> v; bool ok = true;
+    for (int q = 0; q < 300; q++) {
+      int x = R() % (1 << (it % 2 ? 23 : 5)); if (v.empty() || R() % 2) { insert(x); v.push_back(x); continue; }
+      int want = 0; for (int y : v) want = max(want, x ^ y); ok &= maxXor(x) == want;
+    }
+    ok &= root->sz == (int)v.size(); chk("trie maxXor + sz", ok);
+  }
+  for (auto &[k, v] : res) printf("%-56s bad=%d / %d\n", k.c_str(), v.first, v.second);
+}

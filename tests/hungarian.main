@@ -1,0 +1,15 @@
+int main() {
+  mt19937 R(13); int bad = 0;
+  for (int it = 0; it < 5000; it++) {
+    lhs = 1 + R() % 7; int rhs = 1 + R() % 7; for (int i = 0; i < 20; i++) edge[i].clear();
+    vector<int> adj(lhs + 1);
+    for (int u = 1; u <= lhs; u++) for (int j = 0; j < rhs; j++) if (R() % 3 == 0) { edge[u].push_back(lhs + 1 + j); adj[u] |= 1 << j; }
+    vector<int> dp(1 << rhs, -1); dp[0] = 0; int best = 0; // 依序處理左邊點的 bitmask DP
+    for (int u = 1; u <= lhs; u++) { vector<int> nd = dp; for (int S = 0; S < (1 << rhs); S++) if (dp[S] >= 0) for (int j = 0; j < rhs; j++) if ((adj[u] >> j & 1) && !(S >> j & 1)) nd[S | 1 << j] = max(nd[S | 1 << j], dp[S] + 1); dp = nd; }
+    for (int S = 0; S < (1 << rhs); S++) best = max(best, dp[S]);
+    int got = hungarian(); bad += got != best;
+    int cnt = 0; for (int u = 1; u <= lhs; u++) if (match[u] != -1) { cnt++; bad += match[match[u]] != u || !(adj[u] >> (match[u] - lhs - 1) & 1); }
+    bad += cnt != got;
+  }
+  printf("Hungarian bad=%d / 5000\n", bad);
+}

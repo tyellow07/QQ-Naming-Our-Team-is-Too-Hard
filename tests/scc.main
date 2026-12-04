@@ -1,0 +1,14 @@
+int main() {
+  mt19937 R(26); int bad = 0, tests = 0;
+  for (int it = 0; it < 5000; it++) {
+    int n = 1 + R() % 8, m = R() % 16; Scc s; s.init(n); vector<vector<int>> reach(n, vector<int>(n, 0));
+    for (int i = 0; i < n; i++) reach[i][i] = 1;
+    vector<pair<int, int>> es; for (int e = 0; e < m; e++) { int u = R() % n, v = R() % n; s.addEdge(u, v); reach[u][v] = 1; es.push_back({u, v}); }
+    for (int k = 0; k < n; k++) for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) reach[i][j] |= reach[i][k] & reach[k][j];
+    s.solve(); tests++; bool ok = true;
+    for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) ok &= (s.bln[i] == s.bln[j]) == (reach[i][j] && reach[j][i]);
+    for (auto [u, v] : es) if (s.bln[u] != s.bln[v]) ok &= s.bln[u] < s.bln[v]; // 拓撲序
+    bad += !ok;
+  }
+  printf("Kosaraju (SCC partition + topological numbering) bad=%d / %d\n", bad, tests);
+}

@@ -1,0 +1,7 @@
+int main() {
+  sieve(); int bad = 0, cnt = 0;
+  for (int i = 0; i <= 100000000; i++) cnt += !notPrime[i];
+  for (int i = 0; i < 300000; i++) { bool p = i >= 2; for (int d = 2; d * d <= i && p; d++) p = i % d != 0; bad += p == notPrime[i]; }
+  for (int i = MXN - 1; i > MXN - 2000; i--) { bool p = true; for (int d = 2; d * d <= i && p; d++) p = i % d != 0; bad += p == notPrime[i]; }
+  printf("sieve: pi(1e8) = %d (want 5761455), bad=%d\n", cnt, bad + (cnt != 5761455));
+}

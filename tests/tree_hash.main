@@ -1,0 +1,20 @@
+#include "treegen.h"
+string canon(int x, int f) { vector<string> s; for (int u : E[x]) if (u != f) s.push_back(canon(u, x)); sort(s.begin(), s.end()); string r = "("; for (auto &t : s) r += t; return r + ")"; }
+int main() { // 有根樹同構
+  mt19937 R(34); map<string, pair<int, int>> res; auto chk = [&](const string &k, bool ok) { res[k].second++; if (!ok) res[k].first++; };
+  for (int it = 0; it < 20000; it++) {
+    int n = 1 + R() % 10; auto p1 = randTree(n, R, it % 4); vector<int> p2;
+    if (it % 2) { vector<int> mp(n + 1); iota(mp.begin(), mp.end(), 0); shuffle(mp.begin() + 1, mp.end(), R); p2.assign(n + 1, 0); for (int i = 1; i <= n; i++) if (p1[i]) p2[mp[i]] = mp[p1[i]]; }
+    else p2 = randTree(n, R, R() % 4);
+    int a[2]; unsigned long long h[2]; string c[2];
+    for (int t = 0; t < 2; t++) {
+      auto &p = t ? p2 : p1; int root = 0; for (int i = 1; i <= n; i++) E[i].clear();
+      for (int i = 1; i <= n; i++) { if (p[i]) E[i].push_back(p[i]), E[p[i]].push_back(i); else root = i; }
+      for (int i = 1; i <= n; i++) shuffle(E[i].begin(), E[i].end(), R);
+      a[t] = dfs(root, 0); h[t] = hashDfs(root, 0); c[t] = canon(root, 0);
+    }
+    chk(it % 2 ? "AHU id, isomorphic copies equal" : "AHU id, random pairs (equal <=> isomorphic)", (a[0] == a[1]) == (c[0] == c[1]));
+    chk(it % 2 ? "hash, isomorphic copies equal" : "hash, random pairs (equal <=> isomorphic)", (h[0] == h[1]) == (c[0] == c[1]));
+  }
+  for (auto &[k, v] : res) printf("%-56s bad=%d / %d\n", k.c_str(), v.first, v.second);
+}

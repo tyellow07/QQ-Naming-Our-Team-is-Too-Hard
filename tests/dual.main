@@ -1,0 +1,30 @@
+long long primalCut() { // 原圖最小割 (Edmonds-Karp, 無向邊)
+  int V = n * m; vector<vector<long long>> cap(V, vector<long long>(V, 0));
+  auto link = [&](int a, int b, long long w) { cap[a][b] += w; cap[b][a] += w; };
+  for (int r = 0; r < n; r++) for (int c = 0; c + 1 < m; c++) link(r * m + c, r * m + c + 1, A[r][c]);
+  for (int r = 0; r + 1 < n; r++) for (int c = 0; c < m; c++) link(r * m + c, (r + 1) * m + c, B[r][c]);
+  for (int r = 0; r + 1 < n; r++) for (int c = 0; c + 1 < m; c++) link(r * m + c, (r + 1) * m + c + 1, C[r][c]);
+  int s = 0, t = V - 1; long long f = 0;
+  while (true) {
+    vector<int> pre(V, -1); pre[s] = s; queue<int> q; q.push(s);
+    while (!q.empty()) { int u = q.front(); q.pop(); for (int v = 0; v < V; v++) if (pre[v] == -1 && cap[u][v] > 0) pre[v] = u, q.push(v); }
+    if (pre[t] == -1) return f;
+    long long d = LLONG_MAX; for (int v = t; v != s; v = pre[v]) d = min(d, cap[pre[v]][v]);
+    for (int v = t; v != s; v = pre[v]) cap[pre[v]][v] -= d, cap[v][pre[v]] += d;
+    f += d;
+  }
+}
+int main() {
+  mt19937 R(15); int bad = 0;
+  for (int it = 0; it < 3000; it++) {
+    n = 2 + R() % 5; m = 2 + R() % 5; int M = (m - 1) * 2; S = (n - 1) * M + 1; T = S + 1;
+    auto rnd = [&](int rows, int cols) { vector<vector<int>> X(rows, vector<int>(cols)); for (auto &row : X) for (auto &x : row) x = 1 + R() % 20; return X; };
+    A = rnd(n, m - 1); B = rnd(n - 1, m); C = rnd(n - 1, m - 1);
+    for (int i = 0; i <= T; i++) E[i].clear();
+    buildDual();
+    vector<long long> d(T + 1, LLONG_MAX); priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq; d[S] = 0; pq.push({0, S});
+    while (!pq.empty()) { auto [du, u] = pq.top(); pq.pop(); if (du != d[u]) continue; for (auto [v, w] : E[u]) if (du + w < d[v]) d[v] = du + w, pq.push({d[v], v}); }
+    bad += d[T] != primalCut();
+  }
+  printf("dual graph shortest path vs primal min cut: bad=%d / 3000\n", bad);
+}

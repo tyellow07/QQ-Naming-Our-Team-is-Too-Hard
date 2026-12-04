@@ -1,0 +1,11 @@
+int main() {
+  mt19937 rng(4); int bad = 0;
+  for (int it = 0; it < 5000; it++) {
+    int n = 1 + rng() % 40, q = 1 + rng() % 40; for (int i = 0; i < n; i++) a[i] = rng() % 6;
+    memset(cnt, 0, sizeof(cnt));
+    vector<Query> Q(q); for (int i = 0; i < q; i++) { int l = rng() % n, r = rng() % n; if (l > r) swap(l, r); Q[i] = {l, r, i}; }
+    auto ans = mo(n, Q);
+    for (int i = 0; i < q; i++) { set<int> s(a + Q[i].l, a + Q[i].r + 1); bad += (int)s.size() != ans[i]; }
+  }
+  printf("Mo: 5000 tests, mismatches=%d\n", bad);
+}

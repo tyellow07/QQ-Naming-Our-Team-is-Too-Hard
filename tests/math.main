@@ -1,0 +1,122 @@
+typedef unsigned long long ull;
+ull rpow(ull a, ull b, ull m) { ull r = 1 % m; a %= m; for (; b; b >>= 1, a = (unsigned __int128)a * a % m) if (b & 1) r = (unsigned __int128)r * a % m; return r; }
+bool refPrime(ull n) { // 前 12 個質數當底, n < 3.3e24 都確定
+  if (n < 2) return false;
+  for (ull p : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}) if (n % p == 0) return n == p;
+  ull d = n - 1; int s = 0; while (!(d & 1)) d >>= 1, s++;
+  for (ull a : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}) {
+    ull x = rpow(a, d, n); if (x == 1 || x == n - 1) continue;
+    bool ok = false; for (int i = 1; i < s && !ok; i++) { x = (unsigned __int128)x * x % n; ok = x == n - 1; }
+    if (!ok) return false;
+  }
+  return true;
+}
+mt19937_64 R(27);
+long long rnd(long long lo, long long hi) { return lo + (long long)(R() % (ull)(hi - lo + 1)); }
+long long randPrime(long long lo, long long hi) { while (true) { long long p = rnd(lo, hi); if (refPrime(p)) return p; } }
+int main() {
+  map<string, pair<int, int>> res; auto chk = [&](const string &k, bool ok) { res[k].second++; if (!ok) res[k].first++; };
+  // Miller-Rabin
+  { const int L = 2000000; vector<bool> comp(L + 1); comp[0] = comp[1] = true;
+    for (int i = 2; (long long)i * i <= L; i++) if (!comp[i]) for (int j = i * i; j <= L; j += i) comp[j] = true;
+    for (int i = 0; i <= L; i++) chk("MillerRabin n <= 2e6 (all)", miller_rabin(i) == !comp[i]); }
+  for (int it = 0; it < 200000; it++) { long long v = (long long)(R() >> (1 + R() % 40)); chk("MillerRabin random < 2^63", miller_rabin(v) == refPrime(v)); }
+  for (int it = 0; it < 20000; it++) { int b = 2 + R() % 30; long long p = randPrime(2, 1LL << b), q = randPrime(2, (1LL << 62) / p); chk("MillerRabin p*q, p^2", !miller_rabin(p * q)); if ((__int128)p * p < ((__int128)1 << 62)) chk("MillerRabin p*q, p^2", !miller_rabin(p * p)); chk("MillerRabin large primes", miller_rabin(q) && miller_rabin(p)); }
+  for (long long v : {2047LL, 1373653LL, 25326001LL, 3215031751LL, 2152302898747LL, 3474749660383LL, 341550071728321LL, 3825123056546413051LL, 561LL, 1105LL, 1729LL, 2465LL, 2821LL, 6601LL, 8911LL, 9746347772161LL, 4759123141LL, 1122004669633LL, 1795265022LL * 3, 9780504LL * 5})
+    chk("MillerRabin strong pseudoprimes / Carmichael", !miller_rabin(v));
+  for (long long v : {9223372036854775783LL, 4611686018427387847LL, 2305843009213693951LL, 1000000000000000003LL, 999999999999999989LL, 1000000007LL, 998244353LL}) chk("MillerRabin known primes", miller_rabin(v));
+  // Pollard rho + factor
+  for (int it = 0; it < 3000; it++) {
+    long long v; int ty = it % 5;
+    if (ty == 0) v = rnd(2, 1000000000000000000LL);
+    else if (ty == 1) { long long p = randPrime(1 << 29, 1LL << 31), q = randPrime(1 << 29, 1LL << 31); v = p * q; }
+    else if (ty == 2) { long long p = randPrime(2, 1000000000); v = p * p; if (p < 1000000) v *= p; }
+    else if (ty == 3) { v = 1; while (true) { long long p = randPrime(2, 1000); if ((__int128)v * p > 1000000000000000000LL) break; v *= p; } }
+    else v = 1LL << (1 + R() % 62);
+    vector<long long> f; factor(v, f); __int128 prod = 1; bool ok = true;
+    for (long long p : f) { prod *= p; ok &= refPrime(p); }
+    chk("PollardRho factor (product + all prime)", ok && prod == v);
+  }
+  // DiscreteSqrt
+  srand(5);
+  for (int p = 2; p < 1000; p++) if (refPrime(p)) for (int a = 1; a < p; a++) {
+    long long x = -1, y = -1; bool qr = false; for (int z = 1; z < p; z++) qr |= z * z % p == a;
+    bool got = solve(a, p, x, y);
+    chk("DiscreteSqrt p < 1000 (all a)", got == qr && (!got || (x * x % p == a && y * y % p == a && x + y == p)));
+  }
+  for (int it = 0; it < 20000; it++) {
+    long long p = randPrime(3, it % 2 ? 1000000000000000000LL : 2000000000LL), a = rnd(1, p - 1);
+    long long x = -1, y = -1; bool qr = rpow(a, (p - 1) / 2, p) == 1; bool got = solve(a, p, x, y);
+    chk("DiscreteSqrt large p", got == qr && (!got || (mul(x, x, p) == a && x + y == p && x > 0 && x < p)));
+  }
+  // excrt
+  for (int it = 0; it < 3000; it++) {
+    int k = 1 + R() % 4; n = k; long long L = 1;
+    for (int i = 0; i < k; i++) { ns[i] = 1 + R() % 12; as[i] = R() % ns[i]; L = lcm(L, ns[i]); }
+    long long want = -1; for (long long x = 0; x < L && want < 0; x++) { bool ok = true; for (int i = 0; i < k; i++) ok &= x % ns[i] == as[i]; if (ok) want = x; }
+    flag = false; chk("excrt small (brute force)", (long long)realchina() == want);
+  }
+  for (int it = 0; it < 30000; it++) { // 大的: 模數是同一個 L 的因數, 一半保證有解
+    vector<long long> pr = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47}, fs; long long Lb = 1;
+    while (true) { long long p = pr[R() % pr.size()]; if ((__int128)Lb * p > 1000000000000000000LL) break; Lb *= p; fs.push_back(p); }
+    int k = 1 + R() % 5; n = k; long long x = rnd(0, Lb - 1);
+    for (int i = 0; i < k; i++) { ns[i] = 1; for (long long p : fs) if (R() % 2) ns[i] *= p; as[i] = x % ns[i]; }
+    if (it % 2) { int i = R() % k; as[i] = R() % ns[i]; }
+    bool cons = true; for (int i = 0; i < k; i++) for (int j = 0; j < k; j++) cons &= (as[i] - as[j]) % std::gcd(ns[i], ns[j]) == 0;
+    __int128 lc = 1; for (int i = 0; i < k; i++) lc = lc / std::gcd((long long)(lc % ns[i]), ns[i]) * ns[i];
+    flag = false; long long got = (long long)realchina(); bool ok;
+    if (!cons) ok = got == -1;
+    else { ok = got >= 0 && got < lc; for (int i = 0; i < k; i++) ok &= got % ns[i] == as[i]; }
+    chk(cons ? "excrt large, solvable" : "excrt large, no solution", ok);
+  }
+  // exgcd
+  for (int it = 0; it < 100000; it++) {
+    int a = R() % 1000000001, b = R() % 1000000001; if (it % 10 == 0) b = 0; if (it % 10 == 1) a = 0; if (a == 0 && b == 0) a = 1;
+    int x, y; int d = exgcd(a, b, x, y); chk("exgcd", d == std::gcd(a, b) && (long long)a * x + (long long)b * y == d);
+  }
+  // FFT
+  pre_fft();
+  static long long A[MAXN], B[MAXN], C[MAXN];
+  for (int it = 0; it < 300; it++) {
+    int na = 1 + R() % (it < 200 ? 50 : 2000), nb = 1 + R() % (it < 200 ? 50 : 2000); long long V = it % 3 ? 1000 : 1;
+    for (int i = 0; i < na; i++) A[i] = rnd(it % 2 ? -V : 0, V); for (int i = 0; i < nb; i++) B[i] = rnd(it % 2 ? -V : 0, V);
+    mul(na, A, nb, B, C); bool ok = true;
+    for (int i = 0; i < na + nb - 1; i++) { long long s = 0; for (int j = max(0, i - nb + 1); j <= min(i, na - 1); j++) s += A[j] * B[i - j]; ok &= s == C[i]; }
+    chk("FFT (incl. negative coefficients)", ok);
+  }
+  for (int it = 0; it < 3; it++) {
+    int na = 131072, nb = 131071; long long V = it == 2 ? 10000 : 100;
+    for (int i = 0; i < na; i++) A[i] = rnd(0, V); for (int i = 0; i < nb; i++) B[i] = rnd(0, V);
+    mul(na, A, nb, B, C); bool ok = true;
+    for (int q = 0; q < 300; q++) { int i = R() % (na + nb - 1); long long s = 0; for (int j = max(0, i - nb + 1); j <= min(i, na - 1); j++) s += A[j] * B[i - j]; ok &= s == C[i]; }
+    chk(it == 2 ? "FFT size 2^18, values <= 1e4" : "FFT size 2^18, values <= 100", ok);
+  }
+  // josephus
+  for (int nn = 1; nn <= 200; nn++) for (int m = 1; m <= 60; m++) {
+    vector<int> v(nn); iota(v.begin(), v.end(), 0); int pos = 0;
+    while (v.size() > 1) { pos = (pos + m - 1) % v.size(); v.erase(v.begin() + pos); }
+    chk("josephus", josephus(nn, m) == v[0]);
+  }
+  // phi + 線性篩
+  phiSieve(MXN);
+  { vector<int> ref(MXN + 1); iota(ref.begin(), ref.end(), 0); // 對照: 埃氏篩算 phi
+    for (int p = 2; p <= MXN; p++) if (ref[p] == p) for (int j = p; j <= MXN; j += p) ref[j] -= ref[j] / p;
+    for (int i = 1; i <= MXN; i++) chk("phiSieve vs Eratosthenes phi, n <= 1e6", ph[i] == ref[i]);
+    for (int i = 1; i <= 200000; i++) chk("phi(n) vs table, n <= 2e5", phi(i) == ref[i]); }
+  for (int i = 1; i <= 3000; i++) { int c = 0; for (int j = 1; j <= i; j++) c += std::gcd(i, j) == 1; chk("phi(n) brute force, n <= 3000", phi(i) == c); }
+  for (int it = 0; it < 300; it++) { long long v = rnd(1, 1000000000000LL); vector<long long> f; factor(v, f); sort(f.begin(), f.end()); f.erase(unique(f.begin(), f.end()), f.end()); long long want = v; for (long long p : f) want = want / p * (p - 1); chk("phi(n) n <= 1e12 vs factorization", phi(v) == want); }
+  { bool ok = pri.size() == 78498; for (int p : pri) ok &= refPrime(p); chk("phiSieve primes", ok); }
+  // 11_primes: mu, p_tbl, factor (所有因數)
+  sieve();
+  { bool ok = primes.size() == 78498; for (int p : primes) ok &= refPrime(p); chk("linear sieve primes (< 1e6)", ok); }
+  { vector<int> spf(N, 0), m(N, 1); // 對照: 埃氏篩求最小質因數, 再用它算 mu
+    for (int i = 2; i < N; i++) if (!spf[i]) for (int j = i; j < N; j += i) if (!spf[j]) spf[j] = i;
+    spf[1] = 1; for (int x = 2; x < N; x++) { int y = x / spf[x]; m[x] = y % spf[x] == 0 ? 0 : -m[y]; }
+    for (int x = 1; x < N; x++) { chk("mu", mu[x] == m[x]); chk("p_tbl (smallest prime factor)", p_tbl[x] == spf[x]); } }
+  for (int it = 0; it < 20000; it++) {
+    int x = 1 + R() % (N - 1); vector<int> f = factor(x), want; sort(f.begin(), f.end());
+    for (int d = 1; d * d <= x; d++) if (x % d == 0) { want.push_back(d); if (d * d != x) want.push_back(x / d); } sort(want.begin(), want.end());
+    chk("factor (all divisors)", f == want);
+  }
+  for (auto &[k, v] : res) printf("%-46s bad=%d / %d\n", k.c_str(), v.first, v.second);
+}

@@ -1,3 +1,5 @@
+// 圓 C 和多邊形 P 的交集面積
+// P 逆時針 (可以不是凸的), 順時針會變負的
 double CirclePoly(Cir C, const vector<Pt> &P) {
     auto arg = [&](Pt p, Pt q) { return atan2(p ^ q, p * q); };
     double r2 = C.r * C.r / 2;

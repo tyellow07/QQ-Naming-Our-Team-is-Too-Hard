@@ -1,4 +1,4 @@
-// P, Q, R(return) are counterclockwise order convex polygon
+// 閔可夫斯基和 {p + q}: P, Q 和回傳值都是逆時針凸包
 vector<Pt> Minkowski(vector<Pt> P, vector<Pt> Q) {
     auto cmp = [&](Pt a, Pt b) {
         return Pt{a.y, a.x} < Pt{b.y, b.x};

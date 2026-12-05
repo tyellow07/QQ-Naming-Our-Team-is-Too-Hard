@@ -1,3 +1,4 @@
+// 點 p 到線段 l 的距離
 double PtSegDist(Pt p, Line l) {
     ld ans = min(abs(p - l.a), abs(p - l.b));
     if (sgn(abs(l.a - l.b)) == 0)  return ans;

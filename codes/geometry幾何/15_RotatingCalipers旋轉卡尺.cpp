@@ -1,4 +1,5 @@
-auto RotatingCalipers(const vector<Pt> &hull) { // 最遠點對 回傳距離平方
+// 最遠點對的距離平方, hull 要是 Hull() 的結果
+auto RotatingCalipers(const vector<Pt> &hull) {
     int n = hull.size();
     auto ret = abs2(hull[0]);
     ret = 0;

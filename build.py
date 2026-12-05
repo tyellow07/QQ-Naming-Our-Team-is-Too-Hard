@@ -22,18 +22,18 @@ FONTS = os.path.join(ROOT, "fonts")
 
 # 大章節排序
 SECTION_ORDER = [
-    "basic",
-    "binarysearch",
-    "dataStructure",
-    "dp",
-    "flow",
-    "geometry",
-    "graph",
-    "math",
-    "other",
-    "random",
-    "string",
-    "tree",
+    "basic基本",
+    "binarysearch二分搜",
+    "dataStructure資料結構",
+    "dp動態規劃",
+    "flow網路流",
+    "geometry幾何",
+    "graph圖論",
+    "math數學",
+    "other其他",
+    "random隨機",
+    "string字串",
+    "tree樹",
 ]
 
 # 副檔名 -> Codebook-setup.tex 裡的指令

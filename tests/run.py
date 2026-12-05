@@ -7,7 +7,8 @@
     python3 tests/run.py --list        # 列出所有測試
 
 一個測試 = 前置宣告 + 模板 + tests/<main>.main, 編譯在 tests/build/
-模板用「章節/編號」找 (例如 "dp/03" 是 codes/dp/03_*.cpp), 改標題不影響
+模板用「章節/編號」找 (例如 "dp/03" 是 codes/dp動態規劃/03_*.cpp, 章節只看開頭的英文),
+改標題不影響
 輸出裡的 bad=N / mismatches=N 全部是 0 才算通過
 """
 import concurrent.futures
@@ -25,9 +26,11 @@ BUILD = os.path.join(TESTS_DIR, "build")
 
 
 def T(ref):
-    """'dp/03' -> codes/dp/03_*.* 的內容"""
+    """'dp/03' -> codes/dp動態規劃/03_*.* 的內容 (章節只看資料夾名稱開頭的英文)"""
     sec, num = ref.split("/")
-    files = glob.glob(os.path.join(ROOT, "codes", sec, num + "_*"))
+    codes = os.path.join(ROOT, "codes")
+    files = [f for d in os.listdir(codes) if re.match(r"[A-Za-z0-9]*", d).group() == sec
+             for f in glob.glob(os.path.join(codes, d, num + "_*"))]
     if len(files) != 1:
         raise RuntimeError("找不到唯一的模板 %s: %s" % (ref, files))
     with open(files[0], encoding="utf-8") as f:
@@ -100,6 +103,12 @@ def godcode():
     return s[s.index("mt19937 gen"):s.index("__builtin_popcountll")] + s[s.index("// pbds"):]
 
 
+def random_part():  # godcode 裡的亂數 (gen + randint), 不含 pbds 所以 clang 也能測
+    s = T("basic/02")
+    i = s.index("mt19937 gen")
+    return s[i:s.index("\n}\n", i) + 3]
+
+
 def pbds():
     s = T("basic/02")
     return s[s.index("// pbds"):]
@@ -143,7 +152,7 @@ TESTS = {
     "fastio": ("", ["basic/01"], {}),
     "godcode": ("", [godcode], {"clang": False}),
     "pbds": ("", [pbds], {"clang": False}),
-    "random": ("", ["basic/03"], {}),
+    "random": ("", [random_part], {}),
     "dsu_bit_seg": ("", ["dataStructure/01", "dataStructure/02", "dataStructure/03", "dataStructure/04"], {}),
     "min_count_seg": ("const int MXN = 40;", ["dataStructure/05"], {}),
     "lichao": ("", [lambda: lichao()[0]], {"sub": {"/*LICHAO_LOCAL*/": lambda: lichao()[1]}}),

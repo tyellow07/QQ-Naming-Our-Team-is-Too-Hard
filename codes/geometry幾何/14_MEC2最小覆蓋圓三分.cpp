@@ -1,5 +1,7 @@
+// 點在 arr[0..n-1], 對圓心的 x, y 巢狀三分搜
 Pt arr[MXN];
 int n = 10;
+// 圓心 (x, y) 要蓋住所有點的半徑平方
 double checky(double x, double y) {
     ld cmax = 0;
     for (int i = 0; i < n; i++) {  // 過程中回傳距離^2 避免不必要的根號運算
@@ -7,6 +9,7 @@ double checky(double x, double y) {
     }
     return cmax;
 }
+// 固定 x, 三分 y 找最小的半徑平方
 double checkx(double x) {
     double yl = -1e9, yr = 1e9;
     while (yr - yl > EPS) {

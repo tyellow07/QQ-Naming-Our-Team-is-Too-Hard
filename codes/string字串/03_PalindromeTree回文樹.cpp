@@ -21,9 +21,9 @@ struct PalT{
     return x;
   }
   int getmin(int v){
-  	dp[v]=fac[n-len[sfail[v]]-diff[v]];
-  	if(diff[v]==diff[fail[v]])
-        dp[v]=min(dp[v],dp[fail[v]]);
+    dp[v]=fac[n-len[sfail[v]]-diff[v]];
+    if(diff[v]==diff[fail[v]])
+      dp[v]=min(dp[v],dp[fail[v]]);
     return dp[v]+1;
   }
   int push(){
@@ -34,7 +34,7 @@ struct PalT{
     }
     fac[n]=n;
     for(int v=lst;len[v]>0;v=sfail[v])
-        fac[n]=min(fac[n],getmin(v));
+      fac[n]=min(fac[n],getmin(v));
     return ++cnt[lst],lst;
   }
   void init(const char *_s){

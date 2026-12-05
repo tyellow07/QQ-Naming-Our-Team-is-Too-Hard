@@ -55,7 +55,7 @@ def lichao():
 def sos(superset):
     s = T("dp/03")
     if superset:
-        s = sub1(s, "\tif (s & (1 << i))", "\tif (!(s & (1 << i)))")
+        s = sub1(s, "if (s & (1 << i))", "if (!(s & (1 << i)))")
     return ("int N, mask; long long A[1 << 12], F[1 << 12]; vector<int> subs;\n"
             "void sos() {\n" + s + "\n  subs.push_back(s);\n}\n")
 
@@ -80,6 +80,13 @@ def mec2():
     if n != 1:
         raise RuntimeError("MEC2 wrapper: 找不到 // 半徑 那行")
     return s
+
+
+def rot_sweep():  # 把 "// 在這裡做事" 那行換成呼叫 HOOK, 檢查每個事件
+    s, n = re.subn(r"\n[ \t]*// 在這裡做事[^\n]*", "\n    HOOK(P, i, j, id, pos);", T("geometry/27"))
+    if n != 1:
+        raise RuntimeError("RotatingSweep wrapper: 找不到 // 在這裡做事 那行")
+    return "void HOOK(const vector<Pt> &, int, int, vector<int> &, vector<int> &);\n" + s
 
 
 def excrt():
@@ -145,7 +152,7 @@ def hld_vtree():
 # 名稱: (前置宣告, [模板 "章節/編號" 或 wrapper 函式], 選項)
 # 選項: main=用哪個 .main (預設同名), fp=關掉 FMA 合併 (幾何),
 #       clang=False (用到 pbds 之類 libstdc++ 才有的東西, --asan 時跳過)
-G = ["geometry/%02d" % i for i in range(23)]
+G = ["geometry/%02d" % i for i in range(31)]
 FP = ["-ffp-contract=off"]  # ARM 會把 a*b-c*d 合成 FMA, x86 比賽機不會
 MCMF = '#define TEST_INIT flow.init(n, s, t)\n#define TEST_SOLVE flow.%s\n#define NAME "%s"'
 TESTS = {
@@ -179,9 +186,14 @@ TESTS = {
     "hpi": ("#define MODES 5", [G[1], G[2], G[9], G[6]], {"fp": True}),
     "hpi_ld": ("#define MODES 3", [G[1], G[2], G[9], hpi_ld], {"fp": True, "main": "hpi"}),
     "convex": ("", [G[1], G[2], G[10], G[11], G[15], G[16], G[17]], {"fp": True}),
-    "mec": ("const int MXN = 20; const double EPS = 1e-9;", [G[1], G[2], G[3], G[9], G[13], mec2], {"fp": True}),
+    "mec": ("const int MXN = 20; const double EPS = 1e-9;", [G[1], G[2], G[3], G[9], G[23], G[13], mec2],
+            {"fp": True}),
     "union_area": ("", [G[1], G[2], G[3], G[8], G[9], G[10], G[18], G[19]], {"fp": True}),
     "closest_pair": ("", [G[1], G[22]], {"fp": True}),
+    "geo_more": ("", [G[1], G[2], G[9], G[10], G[12], G[16], G[17], G[23], G[24], G[25], G[26], rot_sweep],
+                 {"fp": True}),
+    "delaunay": ("", [G[1], G[2], G[9], hpi_ld, G[28]], {"fp": True}),
+    "hull3d": ("", [G[1], G[2], G[10], G[29], G[30]], {"fp": True}),
     "scc": ("const int MXN = 20;", ["graph/02"], {}),
     "2sat": ("const int MXN = 2005;", ["graph/02", "graph/03"], {}),
     "graph_misc": ("const int MXN = 64, MAXN = 64;", ["graph/01", "graph/04", "graph/05", "graph/06", ksp],

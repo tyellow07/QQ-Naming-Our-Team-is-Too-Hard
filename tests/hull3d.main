@@ -1,0 +1,87 @@
+// 29 Point3D, 30 ConvexHull3D (和暴力比: 每個支撐平面上的點做二維凸包算面積, 再算體積)
+map<string, int> bad, cnt;
+void chk(const string &k, bool ok) { cnt[k]++; if (!ok) bad[k]++; }
+typedef long long ll;
+typedef array<ll, 3> V3;
+bool near(ld a, ld b, ld tol) { return fabsl(a - b) <= tol * max((ld)1, fabsl(b)); }
+V3 sub(V3 u, V3 v) { return {u[0] - v[0], u[1] - v[1], u[2] - v[2]}; }
+V3 crs(V3 u, V3 v) { return {u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]}; }
+ll dot(V3 u, V3 v) { return u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; }
+int main() {
+  mt19937 R(5);
+  auto rd = [&](int lo, int hi) { return lo + (int)(R() % (hi - lo + 1)); };
+  auto rp = [&](int c) { return P3{(ld)rd(-c, c), (ld)rd(-c, c), (ld)rd(-c, c)}; };
+  // ---- 29 Point3D
+  for (int it = 0; it < 20000; it++) {
+    P3 p = rp(50), ax = rp(50); if (abs(ax) == 0) continue;
+    ld t = (ld)rd(-3141, 3141) / 1000;
+    P3 q = rotate(p, t, ax), u = ax / abs(ax);
+    chk("rotate: keeps length and the component along the axis",
+        near(abs(q), abs(p), 1e-12L) && fabsl(q * u - p * u) <= 1e-9L * max((ld)1, abs(p)));
+    chk("rotate by t then -t = identity", abs(rotate(q, -t, ax) - p) <= 1e-9L * max((ld)1, abs(p)));
+    P3 pp = p - u * (u * p), qq = q - u * (u * q);
+    if (abs(pp) > 1e-3L) {
+      ld ang = atan2((pp ^ qq) * u, pp * qq);
+      chk("rotate: turns t counterclockwise around axis (right-hand rule)", fabsl(remainder(ang - t, 2 * pi)) <= 1e-9L);
+    }
+    P3 a = rp(50), b = rp(50), c = rp(50); if (sgn(abs(cross3(a, b, c))) == 0) continue;
+    chk("volume: 6x signed volume, sign = side of cross3", sgn(volume(a, b, c, a + cross3(a, b, c))) > 0 &&
+        near(volume(a, b, c, p), cross3(a, b, c) * (p - a), 1e-12L));
+    Pt A = proj(a, b, c, a), B = proj(a, b, c, b), Cc = proj(a, b, c, c);
+    ld s = rd(-100, 100) / 10.0L, w = rd(-100, 100) / 10.0L; P3 x = a + (b - a) * s + (c - a) * w;
+    Pt X = proj(a, b, c, x);
+    chk("proj: a -> (0,0), b -> (|ab|, 0), abc counterclockwise",
+        abs(A) <= 1e-12L && fabsl(B.x - abs(b - a)) <= 1e-9L && fabsl(B.y) <= 1e-9L && ori(A, B, Cc) > 0);
+    chk("proj: distances on the plane preserved", near(abs(X - Cc), abs(x - c), 1e-9L) && near(abs(X - B), abs(x - b), 1e-9L));
+  }
+  chk("rotate (1,0,0) by pi/2 around z = (0,1,0)", abs(rotate(P3{1, 0, 0}, pi / 2, P3{0, 0, 1}) - P3{0, 1, 0}) <= 1e-12L);
+  // ---- 30 Hull3D vs 暴力
+  for (int it = 0; it < 3000; it++) {
+    int n = 4 + R() % 16, C = it % 3 == 0 ? 1 : it % 3 == 1 ? 3 : 1000;
+    vector<V3> Q(n); for (auto &q : Q) q = {rd(-C, C), rd(-C, C), rd(-C, C)};
+    int i1 = -1, i2 = -1, i3 = -1; // 檢查不是全部共面
+    for (int i = 0; i < n && i1 < 0; i++) if (Q[i] != Q[0]) i1 = i;
+    for (int i = 0; i < n && i1 >= 0 && i2 < 0; i++) if (crs(sub(Q[i1], Q[0]), sub(Q[i], Q[0])) != V3{0, 0, 0}) i2 = i;
+    for (int i = 0; i < n && i2 >= 0 && i3 < 0; i++) if (dot(crs(sub(Q[i1], Q[0]), sub(Q[i2], Q[0])), sub(Q[i], Q[0])) != 0) i3 = i;
+    if (i3 < 0) continue;
+    set<array<ll, 4>> planes; // 外法向量 (約分過) + 常數
+    for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) for (int k = j + 1; k < n; k++) {
+      V3 nr = crs(sub(Q[j], Q[i]), sub(Q[k], Q[i])); if (nr == V3{0, 0, 0}) continue;
+      int pos = 0, neg = 0; for (auto &q : Q) { ll v = dot(nr, sub(q, Q[i])); pos += v > 0; neg += v < 0; }
+      if (pos && neg) continue;
+      if (pos) for (auto &x : nr) x = -x;
+      ll gg = gcd(gcd(llabs(nr[0]), llabs(nr[1])), llabs(nr[2])); for (auto &x : nr) x /= gg;
+      planes.insert({nr[0], nr[1], nr[2], dot(nr, Q[i])});
+    }
+    ld cx = 0, cy = 0, cz = 0; for (auto &q : Q) cx += q[0], cy += q[1], cz += q[2];
+    cx /= n, cy /= n, cz /= n; // 全部點的平均在凸包內部
+    ld bArea = 0, bVol = 0;
+    for (auto &pl : planes) {
+      V3 nr = {pl[0], pl[1], pl[2]}; int ax = 0;
+      for (int t = 1; t < 3; t++) if (llabs(nr[t]) > llabs(nr[ax])) ax = t;
+      vector<Pt> f2;
+      for (auto &q : Q) if (dot(nr, q) == pl[3]) f2.push_back(Pt(q[(ax + 1) % 3], q[(ax + 2) % 3]));
+      auto h2 = Hull(f2); ld a2 = 0; int m = h2.size();
+      for (int t = 0; t < m; t++) a2 += h2[t] ^ h2[(t + 1) % m];
+      ld nl = sqrtl((ld)nr[0] * nr[0] + (ld)nr[1] * nr[1] + (ld)nr[2] * nr[2]);
+      ld fa = fabsl(a2) / 2 * nl / llabs(nr[ax]);
+      bArea += fa, bVol += fa * (pl[3] - (nr[0] * cx + nr[1] * cy + nr[2] * cz)) / nl / 3;
+    }
+    vector<P3> pts(n); for (int i = 0; i < n; i++) pts[i] = {(ld)Q[i][0], (ld)Q[i][1], (ld)Q[i][2]};
+    Hull3D H(pts);
+    map<pair<int, int>, int> ec; bool nondeg = true, support = true;
+    for (auto f : H.F) {
+      ec[{f.a, f.b}]++, ec[{f.b, f.c}]++, ec[{f.c, f.a}]++;
+      nondeg &= sgn(abs(cross3(H.p[f.a], H.p[f.b], H.p[f.c]))) != 0;
+      for (auto &q : H.p) support &= sgn(H.vol(f, q)) <= 0;
+    }
+    bool closed = true;
+    for (auto &[e, c] : ec) { auto r = ec.find({e.second, e.first}); closed &= c == 1 && r != ec.end() && r->second == 1; }
+    chk("Hull3D: closed surface, every edge once in each direction", closed);
+    chk("Hull3D: faces non-degenerate, all points on the inner side", nondeg && support);
+    chk("Hull3D: getVolume vs brute force", near(H.getVolume(), bVol, 1e-9L));
+    chk("Hull3D: getArea vs brute force", near(H.getArea(), bArea, 1e-9L));
+    chk("Hull3D: faceCount = #distinct supporting planes", H.faceCount() == (int)planes.size());
+  }
+  for (auto &[k, v] : cnt) printf("%-60s bad=%d / %d\n", k.c_str(), bad[k], v);
+}

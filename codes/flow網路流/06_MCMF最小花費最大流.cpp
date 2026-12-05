@@ -20,18 +20,18 @@ struct MinCostMaxFlow {
   }
   void addEdge(int a, int b, int cap, Tcost w) {
     g[a].push_back(Edge(b, cap, w, (int)g[b].size()));
-    g[b].push_back(Edge(a, 0, -w, (int)g[a].size()-1));
+    g[b].push_back(Edge(a, 0, -w, (int)g[a].size() - 1));
   }
   Tcost d[MAXV];
   int id[MAXV], mom[MAXV];
   bool inqu[MAXV];
   queue<int> q;
-  pair<int,Tcost> solve() {
+  pair<int, Tcost> solve() {
     int mxf = 0; Tcost mnc = 0;
     while (1) {
-      fill(d, d+1+V, INFc);
-      fill(inqu, inqu+1+V, 0);
-      fill(mom, mom+1+V, -1);
+      fill(d, d + 1 + V, INFc);
+      fill(inqu, inqu + 1 + V, 0);
+      fill(mom, mom + 1 + V, -1);
       mom[s] = s;
       d[s] = 0;
       q.push(s); inqu[s] = 1;
@@ -41,13 +41,13 @@ struct MinCostMaxFlow {
         for (int i = 0; i < (int) g[u].size(); i++) {
           Edge &e = g[u][i];
           int v = e.v;
-          if (e.cap > 0 && d[v] > d[u]+e.w) {
-            d[v] = d[u]+e.w;
+          if (e.cap > 0 && d[v] > d[u] + e.w) {
+            d[v] = d[u] + e.w;
             mom[v] = u;
             id[v] = i;
             if (!inqu[v]) q.push(v), inqu[v] = 1;
       } } }
-      if (mom[t] == -1) break ;
+      if (mom[t] == -1) break;
       int df = INFf;
       for (int u = t; u != s; u = mom[u])
         df = min(df, g[mom[u]][id[u]].cap);
@@ -57,7 +57,7 @@ struct MinCostMaxFlow {
         g[e.v][e.rev].cap += df;
       }
       mxf += df;
-      mnc += df*d[t];
+      mnc += df * d[t];
     }
-    return {mxf,mnc};
+    return {mxf, mnc};
 } } flow;

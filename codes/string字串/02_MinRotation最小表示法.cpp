@@ -1,4 +1,4 @@
-// rotate(begin(s),begin(s)+minRotation(s),end(s))
+// rotate(begin(s), begin(s) + minRotation(s), end(s))
 int minRotation(string s) {
   int a = 0, N = s.size();
   s += s;

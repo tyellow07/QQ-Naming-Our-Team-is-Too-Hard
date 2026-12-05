@@ -4,7 +4,7 @@ vector<double> PolyUnion(const vector<vector<Pt>> &P) {
   const int n = P.size();
   vector<double> Area(n + 1);
   vector<Line> Ls;
-  for (int i = 0; i < n; i++) 
+  for (int i = 0; i < n; i++)
     for (int j = 0; j < P[i].size(); j++)
       Ls.push_back({P[i][j], P[i][(j + 1) % P[i].size()]});
   auto cmp = [&](Line &l, Line &r) {

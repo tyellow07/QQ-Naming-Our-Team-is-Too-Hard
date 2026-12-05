@@ -5,7 +5,7 @@ double CirclePoly(Cir C, const vector<Pt> &P) {
   double r2 = C.r * C.r / 2;
   auto tri = [&](Pt p, Pt q) {
     Pt d = q - p;
-    auto a = (d * p) / abs2(d), b = (abs2(p) - C.r * C.r)/ abs2(d);
+    auto a = (d * p) / abs2(d), b = (abs2(p) - C.r * C.r) / abs2(d);
     auto det = a * a - b;
     if (det <= 0) return arg(p, q) * r2;
     auto s = max((ld)0, -a - sqrt(det)), t = min((ld)1, -a + sqrt(det));

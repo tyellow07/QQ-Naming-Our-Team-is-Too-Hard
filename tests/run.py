@@ -62,7 +62,7 @@ def sos(superset):
 
 def steiner():
     lines = T("dp/04").split("\n")
-    body = [l for l in lines[1:] if not l.startswith("for (int i = K+1; i <= N; i++) cout")]
+    body = [l for l in lines[1:] if not l.startswith("for (int i = K + 1; i <= N; i++) cout")]
     return lines[0] + "\nvoid steiner() {\n" + "\n".join(body) + "\n}\n"
 
 
@@ -100,7 +100,7 @@ def ksp():
 
 
 def ternary():
-    s = sub1(T("other/05"), "int l = 1,r = 100;", "int l = lo, r = hi;")
+    s = sub1(T("other/05"), "int l = 1, r = 100;", "int l = lo, r = hi;")
     return ("long long ternary_l(int lo, int hi, const function<long long(int)> &cal) {\n"
             + s + "\n  return l;\n}\n")
 
@@ -123,7 +123,7 @@ def pbds():
 
 def lca_parts():
     s = T("tree/03")
-    i = s.index("int t = 0,tt = 0;")
+    i = s.index("int t = 0, tt = 0;")
     return s[:i], s[i:]  # 第一版 (全域陣列), 第二版 (lambda)
 
 

@@ -5,7 +5,7 @@ int n = 10;
 double checky(double x, double y) {
   ld cmax = 0;
   for (int i = 0; i < n; i++) {  // 過程中回傳距離^2 避免不必要的根號運算
-    cmax = max(cmax, (arr[i].x - x) * (arr[i].x - x) + (arr[i].y - y) * (arr[i].y - y));            
+    cmax = max(cmax, (arr[i].x - x) * (arr[i].x - x) + (arr[i].y - y) * (arr[i].y - y));
   }
   return cmax;
 }

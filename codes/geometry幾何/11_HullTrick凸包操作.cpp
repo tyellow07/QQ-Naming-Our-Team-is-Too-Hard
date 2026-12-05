@@ -1,6 +1,6 @@
 // 凸包操作: A 要是 Hull() 的結果, 查詢 O(log n)
 struct Convex {
-  int n; 
+  int n;
   vector<Pt> A, V, L, U;
   Convex(const vector<Pt> &_A) : A(_A), n(_A.size()) { // n >= 3
     auto it = max_element(A.begin(), A.end());
@@ -18,7 +18,7 @@ struct Convex {
     return 1 - sgn(ori(*prev(it), p, *it));
   }
   // p 在凸包外 0, 邊上 1, 內部 2
-  int inside(Pt p) { 
+  int inside(Pt p) {
     return min(inside(p, L, less{}), inside(p, U, greater{}));
   }
   static bool cmp(Pt a, Pt b) { return sgn(a ^ b) > 0; }
@@ -30,7 +30,7 @@ struct Convex {
     if (v < Pt{}) l = r, r = V.end();
     if (close) return (lower_bound(l, r, v, cmp) - V.begin()) % n;
     return (upper_bound(l, r, v, cmp) - V.begin()) % n;
-  } 
+  }
   // 兩切點 {t0, t1}, A[t0] 順時針到 A[t1]
   // 是靠近 p 的那一側; 共線時取遠的頂點
   // (凸包全在 p->A[t0] 左邊, p->A[t1] 右邊)

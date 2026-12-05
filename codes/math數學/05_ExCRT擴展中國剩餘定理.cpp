@@ -1,28 +1,29 @@
 // x = as[i] (mod ns[i]), 回傳最小非負解, 無解 -1
 // 0 <= as[i] < ns[i], lcm 要在 long long 內
 typedef __int128 ll;
-void exgcd(ll a,ll b,ll &g,ll &x,ll &y) {
+void exgcd(ll a, ll b, ll &g, ll &x, ll &y) {
   if (b == 0) {
     g = a;
     x = 1;
     y = 0;
     return;
   }
-  exgcd(b,a%b,g,y,x);
-  y -= (a/b)*x;
+  exgcd(b, a % b, g, y, x);
+  y -= (a / b) * x;
 }
 bool flag = false;
-ll a1,a2,n1,n2;
+ll a1, a2, n1, n2;
 void china() {
   ll d = a2 - a1;
-  ll g,x,y;
-  exgcd(n1,n2,g,x,y);
+  ll g, x, y;
+  exgcd(n1, n2, g, x, y);
   if (d % g == 0) {
-    x = ((x*d/g)%(n2/g)+(n2/g))%(n2/g);
-    a1 = x*n1 + a1;
-    n1 = (n1*n2)/g;
+    x = ((x * d / g) % (n2 / g) + (n2 / g)) %
+        (n2 / g);
+    a1 = x * n1 + a1;
+    n1 = (n1 * n2) / g;
   }
-  else 
+  else
     flag = true;
 }
 int n;
@@ -31,7 +32,7 @@ long long ns[100001];  //模數 MOD
 ll realchina() {
   a1 = as[0];
   n1 = ns[0];
-  for (ll i = 1;i<n;i++) {
+  for (ll i = 1; i < n; i++) {
     a2 = as[i];
     n2 = ns[i];
     china();
@@ -40,10 +41,10 @@ ll realchina() {
   }
   return a1;
 }
-int main() { 
-  cin>>n;
+int main() {
+  cin >> n;
   flag = false;
-  for (ll i = 0;i<n;i++)
-    cin>>ns[i]>>as[i];
-  cout<<(long long)realchina()<<endl; 
+  for (ll i = 0; i < n; i++)
+    cin >> ns[i] >> as[i];
+  cout << (long long)realchina() << endl;
 }

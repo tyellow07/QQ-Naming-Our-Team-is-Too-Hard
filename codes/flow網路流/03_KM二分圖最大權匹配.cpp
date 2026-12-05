@@ -5,7 +5,7 @@ struct KM { // max weight, for min negate the weights
   void init(int _n) { // 1-based, N個節點
     n = _n;
     for (int i = 1; i <= n; i++)
-      fill(g[i], g[i]+n+1, 0);
+      fill(g[i], g[i] + n + 1, 0);
   }
   void addEdge(int x, int y, long long w) { g[x][y] = w; } //左邊的集合節點x連邊右邊集合節點y權重為w
   void augment(int y) {
@@ -20,30 +20,31 @@ struct KM { // max weight, for min negate the weights
       while (q.size()) {
         int x = q.front(); q.pop(); vx[x] = 1;
         for (int y = 1; y <= n; ++y) if (!vy[y]) {
-          long long t = lx[x]+ly[y]-g[x][y];
+          long long t = lx[x] + ly[y] - g[x][y];
           if (t == 0) {
             pa[y] = x;
-            if (!my[y]) { augment(y);return; }
+            if (!my[y]) { augment(y); return; }
             vy[y] = 1, q.push(my[y]);
-          } else if (sy[y]>t) pa[y] = x,sy[y] = t;
+          } else if (sy[y] > t) pa[y] = x, sy[y] = t;
       } }
       long long cut = INF;
       for (int y = 1; y <= n; ++y)
-        if (!vy[y]&&cut>sy[y]) cut = sy[y];
+        if (!vy[y] && cut > sy[y]) cut = sy[y];
       for (int j = 1; j <= n; ++j) {
         if (vx[j]) lx[j] -= cut;
         if (vy[j]) ly[j] += cut;
         else sy[j] -= cut;
       }
       for (int y = 1; y <= n; ++y)
-        if (!vy[y]&&sy[y] == 0) {
-          if (!my[y]) { augment(y);return; }
+        if (!vy[y] && sy[y] == 0) {
+          if (!my[y]) { augment(y); return; }
           vy[y] = 1, q.push(my[y]);
   } } }
   // 回傳值為完美匹配下的最大總權重
   long long solve() {
-    fill(mx, mx+n+1, 0); fill(my, my+n+1, 0);
-    fill(ly, ly+n+1, 0); fill(lx, lx+n+1, -INF);
+    fill(mx, mx + n + 1, 0); fill(my, my + n + 1, 0);
+    fill(ly, ly + n + 1, 0);
+    fill(lx, lx + n + 1, -INF);
     for (int x = 1; x <= n; ++x) for (int y = 1; y <= n; ++y) // 1-base
       lx[x] = max(lx[x], g[x][y]);
     for (int x = 1; x <= n; ++x) bfs(x);

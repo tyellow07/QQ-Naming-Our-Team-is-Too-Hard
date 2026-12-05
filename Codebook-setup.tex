@@ -30,12 +30,12 @@
 
 \newcommand{\includecpp}[2]{ % 支援 C++ (.cpp)
   \subsection{#1}
-    \lstinputlisting[language=C++]{#2}
+    \lstinputlisting[language=C++, alsoletter=0123456789]{#2}
 }
 
 \newcommand{\includepy}[2]{ % 支援 Python (.py)
   \subsection{#1}
-    \lstinputlisting[language=python]{#2}
+    \lstinputlisting[language=python, alsoletter=0123456789]{#2}
 }
 
 \newcommand{\includetext}[2]{ % 純文字 (vimrc, .sh, .bat)
@@ -153,3 +153,18 @@ commentstyle=\itshape\color{Red4},
 stringstyle=\itshape\color{Green4},
 morekeywords={constexpr,auto,nullptr,decltype,noexcept,using},
 }
+
+% 程式碼裡的數字用粉紅色: \includecpp 把數字當成字母 (alsoletter), 所以 100000、1e9、
+% 0x8040、1LL 會各自變成一個 token; 開頭是數字的 token 就是數字 (變數名稱不能用數字開頭,
+% mt19937、__int128 不受影響). 註解和字串有自己的顏色, 不會變
+\colorlet{NumberColor}{DeepPink3}
+\makeatletter
+\def\lst@NumFirst#1#2\@nil{\def\lst@numfirst{#1}}
+\lst@AddToHook{Output}{%
+  \ifx\lst@currstyle\relax
+    \edef\lst@numtmp{\detokenize\expandafter{\the\lst@token}}%
+    \expandafter\lst@NumFirst\lst@numtmp\@nil
+    \expandafter\in@\expandafter{\lst@numfirst}{0123456789}%
+    \ifin@ \def\lst@thestyle{\color{NumberColor}}\fi
+  \fi}
+\makeatother

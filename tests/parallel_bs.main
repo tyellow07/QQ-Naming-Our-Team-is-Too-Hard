@@ -1,0 +1,24 @@
+// 隨機陣列 + 隨機單點修改和區間第 k 小, 和暴力 (排序) 比對
+// 值域輪流用 [-5, 5] (很多重複的值) 和 [-1e9, 1e9]; 最後 BIT 要復原成全 0
+int main() {
+  mt19937 R(37); int bad = 0, qs = 0;
+  for (int t = 0; t < 4000; t++) {
+    int lo = t % 2 ? -1000000000 : -5, hi = -lo;
+    auto rv = [&]() { return lo + (int)(R() % ((unsigned)(hi - lo) + 1)); };
+    int n = 1 + R() % 30, m = 1 + R() % 40; vector<int> a(n + 1), want; vector<Op> ops;
+    for (int i = 1; i <= n; i++) { a[i] = rv(); ops.push_back({1, i, a[i], 1, 0}); }
+    for (int e = 0; e < m; e++) {
+      if (R() % 2) { int i = 1 + R() % n, w = rv(); ops.push_back({1, i, a[i], -1, 0}); ops.push_back({1, i, w, 1, 0}); a[i] = w; }
+      else {
+        int l = 1 + R() % n, r = 1 + R() % n; if (l > r) swap(l, r); int k = 1 + R() % (r - l + 1);
+        vector<int> s(a.begin() + l, a.begin() + r + 1); sort(s.begin(), s.end());
+        ops.push_back({2, l, r, k, (int)want.size()}); want.push_back(s[k - 1]);
+      }
+    }
+    solve(lo, hi, ops);
+    for (size_t i = 0; i < want.size(); i++) bad += ans[i] != want[i];
+    qs += want.size();
+  }
+  for (int i = 0; i < MXN; i++) bad += bit[i] != 0;
+  printf("Parallel binary search (k-th smallest with updates): %d queries, bad=%d\n", qs, bad);
+}

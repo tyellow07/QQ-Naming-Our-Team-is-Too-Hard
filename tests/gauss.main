@@ -1,0 +1,51 @@
+// 隨機小方程組: 係數 -2..2, 有時候故意放線性相依的列 (兩列相加減), b 隨機或 b = A x
+// 用模 1e9+7 算精確的秩 (數字很小, 子行列式都 < 1e9+7, 模 p 的秩就是真的秩):
+// 無解 <=> rank(A) < rank(A|b); 有解時回傳值要是 m - rank(A), 而且 x 代回去要對
+const long long MOD = 1000000007;
+long long pw(long long a, long long e) { long long r = 1; while (e) { if (e & 1) r = r * a % MOD; a = a * a % MOD; e >>= 1; } return r; }
+int rankMod(vector<vector<long long>> a, int cols) { // 只在前 cols 欄找主元
+  int n = a.size(), r = 0;
+  for (auto &row : a) for (auto &v : row) v = (v % MOD + MOD) % MOD;
+  for (int j = 0; j < cols && r < n; j++) {
+    int p = -1; for (int i = r; i < n; i++) if (a[i][j]) { p = i; break; }
+    if (p < 0) continue;
+    swap(a[p], a[r]); long long inv = pw(a[r][j], MOD - 2);
+    for (int i = 0; i < n; i++) if (i != r && a[i][j]) {
+      long long c = a[i][j] * inv % MOD;
+      for (size_t k = 0; k < a[i].size(); k++) a[i][k] = ((a[i][k] - c * a[r][k]) % MOD + MOD) % MOD;
+    }
+    r++;
+  }
+  return r;
+}
+int main() {
+  mt19937 R(36); int bad = 0, tests = 30000, none = 0, many = 0;
+  auto rd = [&](int lo, int hi) { return lo + (int)(R() % (hi - lo + 1)); };
+  for (int t = 0; t < tests; t++) {
+    int n = rd(1, 6), m = rd(1, 6);
+    vector<vector<long long>> A(n, vector<long long>(m + 1)); vector<bool> base(n);
+    for (int i = 0; i < n; i++) {
+      vector<int> bs; for (int k = 0; k < i; k++) if (base[k]) bs.push_back(k);
+      if (bs.size() && R() % 3 == 0) {
+        int p = bs[R() % bs.size()], q = bs[R() % bs.size()], s = R() % 2 ? 1 : -1;
+        for (int j = 0; j < m; j++) A[i][j] = A[p][j] + s * A[q][j];
+      } else { base[i] = true; for (int j = 0; j < m; j++) A[i][j] = rd(-2, 2); }
+    }
+    if (R() % 2) { for (int i = 0; i < n; i++) A[i][m] = rd(-2, 2); }
+    else {
+      vector<int> xs(m); for (auto &v : xs) v = rd(0, 1);
+      for (int i = 0; i < n; i++) { A[i][m] = 0; for (int j = 0; j < m; j++) A[i][m] += A[i][j] * xs[j]; }
+    }
+    int rA = rankMod(A, m), rAb = rankMod(A, m + 1);
+    vector<vd> a(n, vd(m + 1)); for (int i = 0; i < n; i++) for (int j = 0; j <= m; j++) a[i][j] = A[i][j];
+    vd x; int ret = gauss(a, x);
+    if (rA < rAb) { none++; bad += ret != -1; continue; }
+    if (ret != m - rA || (int)x.size() != m) { bad++; continue; }
+    many += ret > 0;
+    for (int i = 0; i < n; i++) {
+      double s = 0; for (int j = 0; j < m; j++) s += a[i][j] * x[j];
+      if (fabs(s - a[i][m]) > 1e-6) { bad++; break; }
+    }
+  }
+  printf("Gauss: %d systems (%d no solution, %d with free variables), bad=%d\n", tests, none, many, bad);
+}

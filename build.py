@@ -6,6 +6,7 @@
 
 codes/<章節>/<檔名>：
   * 章節順序由下面的 SECTION_ORDER 決定，沒列到的章節會依字母順序排在最後
+  * 資料夾名稱不能有 "/"，要斜線就用長得一樣的 "∕" (U+2215)，標題會印成真正的 "/"
   * 檔名開頭可以加 "01_" 這種數字前綴控制章節內的順序，標題會自動拿掉前綴
 """
 import os
@@ -22,16 +23,16 @@ FONTS = os.path.join(ROOT, "fonts")
 
 # 大章節排序
 SECTION_ORDER = [
-    "basic基本",
-    "dataStructure資料結構",
-    "dp動態規劃",
-    "graph圖論",
-    "tree樹",
-    "flow網路流",
-    "geometry幾何",
-    "math數學",
-    "string字串",
-    "other其他",
+    "Basic",
+    "Data Structure",
+    "Dynamic Programming",
+    "Graph",
+    "Tree",
+    "Flow∕Matching",
+    "Geometry",
+    "Math",
+    "String",
+    "Other",
 ]
 
 # 副檔名 -> Codebook-setup.tex 裡的指令
@@ -112,7 +113,7 @@ def generate_list():
                 entries.append((COMMAND[ext], title, f))
             if not entries:
                 continue
-            out.write("\\section{%s}\n" % tex_escape(strip_prefix(sec)))
+            out.write("\\section{%s}\n" % tex_escape(strip_prefix(sec).replace("\u2215", "/")))
             for cmd, title, f in entries:
                 path = "codes/%s/%s" % (sec, f)
                 out.write("  \\%s{%s}{%s}\n" % (cmd, tex_escape(title), path))

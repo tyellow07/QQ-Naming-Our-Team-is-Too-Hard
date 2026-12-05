@@ -19,6 +19,7 @@
     \input{list.tex}
   \end{multicols*}
   \clearpage
+  \LeftRulefalse % 方格紙頁不畫左邊的直線
   \loop\ifnum\value{page}<\numexpr\TotalPages+1\relax % 補方格紙到 \TotalPages 頁
     \gridpage
   \repeat

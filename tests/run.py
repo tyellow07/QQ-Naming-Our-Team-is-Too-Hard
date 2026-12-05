@@ -46,7 +46,7 @@ def sub1(s, a, b):
 
 # ---------- 需要包裝的模板 (片段包成函式、main 改名...) ----------
 def lichao():
-    s = T("dataStructure/06")
+    s = T("datastructure/07")
     i = s.index("\nauto add") + 1
     local = "\n".join(l for l in s[i:].split("\n") if not l.startswith("//Seg"))
     return s[:i], local  # 全域部分, 要貼進 main 的部分
@@ -61,21 +61,21 @@ def sos(superset):
 
 
 def steiner():
-    lines = T("dynamicprogramming/04").split("\n")
+    lines = T("dynamicprogramming/06").split("\n")
     body = [l for l in lines[1:] if not l.startswith("for (int i = K + 1; i <= N; i++) cout")]
     return lines[0] + "\nvoid steiner() {\n" + "\n".join(body) + "\n}\n"
 
 
 def dual():
-    return "void buildDual() {\n" + T("flowmatching/05") + "\n}\n"
+    return "void buildDual() {\n" + T("flowmatching/06") + "\n}\n"
 
 
 def hpi_ld():  # 非整數座標用的版本: 把 __int128 換成 ld
-    return T("geometry/06").replace("__int128", "ld")
+    return T("geometry/23").replace("__int128", "ld")
 
 
 def mec2():
-    s = sub1(T("geometry/14"), "int main() {", "double solveMEC2() {")
+    s = sub1(T("geometry/19"), "int main() {", "double solveMEC2() {")
     s, n = re.subn(r"\n[ \t]*// 半徑[^\n]*", "\n    return sqrt(checkx(xl));", s)
     if n != 1:
         raise RuntimeError("MEC2 wrapper: 找不到 // 半徑 那行")
@@ -83,20 +83,20 @@ def mec2():
 
 
 def rot_sweep():  # 把 "// 在這裡做事" 那行換成呼叫 HOOK, 檢查每個事件
-    s, n = re.subn(r"\n[ \t]*// 在這裡做事[^\n]*", "\n    HOOK(P, i, j, id, pos);", T("geometry/27"))
+    s, n = re.subn(r"\n[ \t]*// 在這裡做事[^\n]*", "\n    HOOK(P, i, j, id, pos);", T("geometry/25"))
     if n != 1:
         raise RuntimeError("RotatingSweep wrapper: 找不到 // 在這裡做事 那行")
     return "void HOOK(const vector<Pt> &, int, int, vector<int> &, vector<int> &);\n" + s
 
 
 def excrt():
-    return sub1(T("math/05"), "int main() {", "int excrt_main() {")
+    return sub1(T("math/06"), "int main() {", "int excrt_main() {")
 
 
 def ksp():
     return ("int k; vector<long long> dis[10]; vector<pair<int, int>> E[10];\n"
             "priority_queue<pair<long long, int>, vector<pair<long long, int>>,"
-            " greater<>> Q;\nvoid kth() {\n" + T("graph/04") + "\n}\n")
+            " greater<>> Q;\nvoid kth() {\n" + T("graph/03") + "\n}\n")
 
 
 def fastio():  # 最後的使用示範是直接寫的程式碼, 包成 fastio_demo() 給測試呼叫
@@ -108,7 +108,7 @@ def fastio():  # 最後的使用示範是直接寫的程式碼, 包成 fastio_de
 
 
 def ternary():
-    s = sub1(T("other/05"), "int l = 1, r = 100;", "int l = lo, r = hi;")
+    s = sub1(T("other/01"), "int l = 1, r = 100;", "int l = lo, r = hi;")
     return ("long long ternary_l(int lo, int hi, const function<long long(int)> &cal) {\n"
             + s + "\n  return l;\n}\n")
 
@@ -130,7 +130,7 @@ def pbds():
 
 
 def lca_parts():
-    s = T("tree/03")
+    s = T("tree/02")
     i = s.index("int t = 0, tt = 0;")
     return s[:i], s[i:]  # 第一版 (全域陣列), 第二版 (lambda)
 
@@ -168,58 +168,58 @@ TESTS = {
     "godcode": ("", [godcode], {"clang": False}),
     "pbds": ("", [pbds], {"clang": False}),
     "random": ("", [random_part], {}),
-    "dsu_bit_seg": ("", ["dataStructure/01", "dataStructure/02", "dataStructure/03", "dataStructure/04"], {}),
-    "min_count_seg": ("const int MXN = 40;", ["dataStructure/05"], {}),
+    "dsu_bit_seg": ("", ["datastructure/01", "datastructure/02", "datastructure/05", "datastructure/08"], {}),
+    "min_count_seg": ("const int MXN = 40;", ["datastructure/06"], {}),
     "lichao": ("", [lambda: lichao()[0]], {"sub": {"/*LICHAO_LOCAL*/": lambda: lichao()[1]}}),
-    "bit2d": ("", ["dataStructure/07"], {}),
-    "sparse_table": ("const int MXN = 2005;", ["dataStructure/08"], {}),
-    "treap": ("const int MXN = 200005;", ["dataStructure/09"], {}),
-    "digit_dp": ("const int MXN_BIT = 20, PRE_NUM = 60;", ["dynamicprogramming/01"], {}),
-    "p_median": ("int N, P, m; long long arr[20], d[20][20], dp[20][20]; int r[20][20];", ["dynamicprogramming/02"], {}),
+    "bit2d": ("", ["datastructure/04"], {}),
+    "sparse_table": ("const int MXN = 2005;", ["datastructure/03"], {}),
+    "treap": ("const int MXN = 200005;", ["datastructure/09"], {}),
+    "digit_dp": ("const int MXN_BIT = 20, PRE_NUM = 60;", ["dynamicprogramming/02"], {}),
+    "p_median": ("int N, P, m; long long arr[20], d[20][20], dp[20][20]; int r[20][20];", ["dynamicprogramming/05"], {}),
     "sos_subset": ('#define MODE(x, s) (((x) & (s)) == (x))\n#define NAME "subset-sum + submask enum"',
                    [lambda: sos(False)], {"main": "sos"}),
     "sos_superset": ('#define MODE(x, s) (((x) & (s)) == (s))\n#define NAME "superset-sum (flipped condition)"',
                      [lambda: sos(True)], {"main": "sos"}),
     "steiner": ("const int MXN = 20, INF = 1e9; int N, K; vector<pair<int, int>> E[MXN];", [steiner], {}),
-    "lis_knapsack": ("const int MXN = 2005;", ["dynamicprogramming/05", "dynamicprogramming/06"], {}),
-    "dinic": ("const int MXN = 20;", ["flowmatching/01"], {}),
-    "isap": ("", ["flowmatching/02"], {}),
-    "km": ("const int MXN = 20; const long long INF = 1e18;", ["flowmatching/03"], {}),
-    "hungarian": ("int lhs, match[20]; bool vis[20]; vector<int> edge[20];", ["flowmatching/04"], {}),
+    "lis_knapsack": ("const int MXN = 2005;", ["dynamicprogramming/01", "dynamicprogramming/04"], {}),
+    "dinic": ("const int MXN = 20;", ["flowmatching/02"], {}),
+    "isap": ("", ["flowmatching/03"], {}),
+    "km": ("const int MXN = 20; const long long INF = 1e18;", ["flowmatching/07"], {}),
+    "hungarian": ("int lhs, match[20]; bool vis[20]; vector<int> edge[20];", ["flowmatching/01"], {}),
     "dual": ("int n, m, S, T; vector<vector<int>> A, B, C; vector<pair<int, int>> E[100];", [dual], {}),
-    "mcmf": (MCMF % ("solve()", "MCMF(06)"), ["flowmatching/06"], {"main": "mcmf"}),
-    "zkw": (MCMF % ("flow()", "zkw MCMF(07)"), ["flowmatching/07"], {"main": "mcmf"}),
-    "geo_basic": ("", [G[1], G[2], G[3], G[7], G[8], G[9], G[12], G[20], G[21]], {"fp": True}),
-    "circle_area": ("", [G[1], G[2], G[3], G[7], G[4], G[5]], {"fp": True}),
-    "hpi": ("#define MODES 5", [G[1], G[2], G[9], G[6]], {"fp": True}),
-    "hpi_ld": ("#define MODES 3", [G[1], G[2], G[9], hpi_ld], {"fp": True, "main": "hpi"}),
-    "convex": ("", [G[1], G[2], G[10], G[11], G[15], G[16], G[17]], {"fp": True}),
-    "mec": ("const int MXN = 20; const double EPS = 1e-9;", [G[1], G[2], G[3], G[9], G[23], G[13], mec2],
+    "mcmf": (MCMF % ("solve()", "MCMF(04)"), ["flowmatching/04"], {"main": "mcmf"}),
+    "zkw": (MCMF % ("flow()", "zkw MCMF(05)"), ["flowmatching/05"], {"main": "mcmf"}),
+    "geo_basic": ("", [G[1], G[2], G[3], G[7], G[8], G[4], G[5], G[10], G[9]], {"fp": True}),
+    "circle_area": ("", [G[1], G[2], G[3], G[7], G[22], G[21]], {"fp": True}),
+    "hpi": ("#define MODES 5", [G[1], G[2], G[4], G[23]], {"fp": True}),
+    "hpi_ld": ("#define MODES 3", [G[1], G[2], G[4], hpi_ld], {"fp": True, "main": "hpi"}),
+    "convex": ("", [G[1], G[2], G[12], G[24], G[14], G[16], G[6]], {"fp": True}),
+    "mec": ("const int MXN = 20; const double EPS = 1e-9;", [G[1], G[2], G[3], G[4], G[11], G[18], mec2],
             {"fp": True}),
-    "union_area": ("", [G[1], G[2], G[3], G[8], G[9], G[10], G[18], G[19]], {"fp": True}),
-    "closest_pair": ("", [G[1], G[22]], {"fp": True}),
-    "geo_more": ("", [G[1], G[2], G[9], G[10], G[12], G[16], G[17], G[23], G[24], G[25], G[26], rot_sweep],
+    "union_area": ("", [G[1], G[2], G[3], G[8], G[4], G[12], G[26], G[27]], {"fp": True}),
+    "closest_pair": ("", [G[1], G[20]], {"fp": True}),
+    "geo_more": ("", [G[1], G[2], G[4], G[12], G[5], G[16], G[6], G[11], G[13], G[15], G[17], rot_sweep],
                  {"fp": True}),
-    "delaunay": ("", [G[1], G[2], G[9], hpi_ld, G[28]], {"fp": True}),
-    "hull3d": ("", [G[1], G[2], G[10], G[29], G[30]], {"fp": True}),
-    "scc": ("const int MXN = 20;", ["graph/09"], {}),
-    "2sat": ("const int MXN = 2005;", ["graph/09", "graph/10"], {}),
-    "graph_misc": ("const int MXN = 64, MAXN = 64;", ["graph/08", "graph/11", "graph/12", "graph/05", ksp],
+    "delaunay": ("", [G[1], G[2], G[4], hpi_ld, G[28]], {"fp": True}),
+    "hull3d": ("", [G[1], G[2], G[12], G[29], G[30]], {"fp": True}),
+    "scc": ("const int MXN = 20;", ["graph/08"], {}),
+    "2sat": ("const int MXN = 2005;", ["graph/08", "graph/09"], {}),
+    "graph_misc": ("const int MXN = 64, MAXN = 64;", ["graph/10", "graph/11", "graph/12", "graph/05", ksp],
                    {"clang": False}),  # 最大團用到 bitset::_Find_first (libstdc++ 才有)
     "mst": ("const int MXN = 2005;", ["graph/06", "graph/07"], {}),
     "spfa_diff": ("", ["graph/01", "graph/02"], {}),
-    "johnson": ("", ["graph/01", "graph/03"], {}),
+    "johnson": ("", ["graph/01", "graph/04"], {}),
     "math": ("const int MXN = 1000000, N = 1000000;",
-             ["math/01", "math/02", "math/03", excrt, "math/04", "math/09", "math/10", "math/06", "math/07"], {}),
-    "sieve": ("", ["math/08"], {}),
+             ["math/07", "math/08", "math/09", excrt, "math/02", "math/10", "math/01", "math/05", "math/04"], {}),
+    "sieve": ("", ["math/03"], {}),
     "cdq_debruijn_xorshift_ternary": ("const int MXN = 3005, N = 23;",
-                                      ["other/01", "other/02", "other/06", ternary], {}),
+                                      ["other/06", "other/05", "other/02", ternary], {}),
     "mo": ("const int MXN = 2005;", ["other/04"], {}),
     "string": ("", ["string/%02d" % i for i in range(1, 9)], {}),
-    "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/01"], {}),
-    "euler_tour": ("const int N = 2005; vector<int> g[N];", ["tree/02"], {}),
+    "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/04"], {}),
+    "euler_tour": ("const int N = 2005; vector<int> g[N];", ["tree/01"], {}),
     "lca_hld_vtree": ("const int MAXN = 3005;", [lca1, lca2, hld_vtree], {}),
-    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/06", "tree/04"], {}),
+    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/02", "tree/03"], {}),
 }
 
 

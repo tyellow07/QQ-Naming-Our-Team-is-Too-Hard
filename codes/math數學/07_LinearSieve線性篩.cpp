@@ -7,33 +7,33 @@
 * 9223372036854775783, 18446744073709551557 */
 // mu: 莫比烏斯函數, p_tbl[i]: i 的最小質因數
 // factor(x): x 的所有因數 (沒排序), 要先 sieve()
-int mu[ N ] , p_tbl[ N ];
+int mu[N], p_tbl[N];
 vector<int> primes;
 void sieve() {
-  mu[ 1 ] = p_tbl[ 1 ] = 1;
-  for ( int i = 2 ; i < N ; i ++ ) {
-    if ( !p_tbl[ i ] ) {
-      p_tbl[ i ] = i;
-      primes.push_back( i );
-      mu[ i ] = -1;
+  mu[1] = p_tbl[1] = 1;
+  for (int i = 2; i < N; i++) {
+    if (!p_tbl[i]) {
+      p_tbl[i] = i;
+      primes.push_back(i);
+      mu[i] = -1;
     }
-    for ( int p : primes ) {
+    for (int p : primes) {
       int x = i * p;
-      if ( x >= N ) break;
-      p_tbl[ x ] = p;
-      mu[ x ] = -mu[ i ];
-      if ( i % p == 0 ) {
-        mu[ x ] = 0;
+      if (x >= N) break;
+      p_tbl[x] = p;
+      mu[x] = -mu[i];
+      if (i % p == 0) {
+        mu[x] = 0;
         break;
-} } } } 
-vector<int> factor( int x ) {
+} } } }
+vector<int> factor(int x) {
   vector<int> fac{ 1 };
-  while ( x > 1 ) {
-    int fn = (int)fac.size(), p = p_tbl[ x ], pos = 0;
-    while ( x % p == 0 ) {
+  while (x > 1) {
+    int fn = (int)fac.size(), p = p_tbl[x], pos = 0;
+    while (x % p == 0) {
       x /= p;
-      for ( int i = 0 ; i < fn ; i ++ )
-        fac.push_back( fac[ pos ++ ] * p );
+      for (int i = 0; i < fn; i++)
+        fac.push_back(fac[pos++] * p);
   } }
   return fac;
 }

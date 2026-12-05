@@ -23,11 +23,11 @@ struct Scc {
   void solve() {
     nScc = 0;
     vec.clear();
-    fill(vst, vst+n+1, 0);
+    fill(vst, vst + n + 1, 0);
     for (int i = 0; i <= n; i++)
       if (!vst[i]) DFS(i);
-    reverse(vec.begin(),vec.end());
-    fill(vst, vst+n+1, 0);
+    reverse(vec.begin(), vec.end());
+    fill(vst, vst + n + 1, 0);
     for (auto v : vec)
       if (!vst[v]) {
         rDFS(v); nScc++;

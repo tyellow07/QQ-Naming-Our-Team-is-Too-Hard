@@ -10,7 +10,7 @@ vector<Pt> Minkowski(vector<Pt> P, vector<Pt> Q) {
   const int n = P.size(), m = Q.size();
   reorder(P), reorder(Q);
   vector<Pt> R;
-  for (int i = 0, j = 0, s; i < n or j < m; ) {
+  for (int i = 0, j = 0, s; i < n or j < m;) {
     R.push_back(P[i] + Q[j]);
     s = sgn((P[i + 1] - P[i]) ^ (Q[j + 1] - Q[j]));
     if (s >= 0) i++;

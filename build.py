@@ -25,13 +25,13 @@ SECTION_ORDER = [
     "basic基本",
     "dataStructure資料結構",
     "dp動態規劃",
+    "graph圖論",
+    "tree樹",
     "flow網路流",
     "geometry幾何",
-    "graph圖論",
     "math數學",
-    "other其他",
     "string字串",
-    "tree樹",
+    "other其他",
 ]
 
 # 副檔名 -> Codebook-setup.tex 裡的指令

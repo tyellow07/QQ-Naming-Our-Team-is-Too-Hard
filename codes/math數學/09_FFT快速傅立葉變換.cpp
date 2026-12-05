@@ -2,10 +2,10 @@ const int MAXN = 262144;
 // (must be 2^k)
 // before any usage, run pre_fft() first
 typedef long double ld;
-typedef complex<ld> cplx; //real() ,imag()
+typedef complex<ld> cplx; //real(), imag()
 const ld PI = acosl(-1);
 const cplx I(0, 1);
-cplx omega[MAXN+1];
+cplx omega[MAXN + 1];
 void pre_fft() {
   for (int i = 0; i <= MAXN; i++)
     omega[i] = exp(i * 2 * PI / MAXN * I);
@@ -17,8 +17,8 @@ void fft(int n, cplx a[], bool inv = false) {
   for (int m = n; m >= 2; m >>= 1) {
     int mh = m >> 1;
     for (int i = 0; i < mh; i++) {
-      cplx w = omega[inv ? MAXN-(i*theta%MAXN)
-                         : i*theta%MAXN];
+      cplx w = omega[inv ? MAXN - (i * theta % MAXN)
+                         : i * theta % MAXN];
       for (int j = i; j < n; j += m) {
         int k = j + mh;
         cplx x = a[j] - a[k];
@@ -34,21 +34,21 @@ void fft(int n, cplx a[], bool inv = false) {
   }
   if (inv) for (i = 0; i < n; i++) a[i] /= n;
 }
-cplx arr[MAXN+1];
+cplx arr[MAXN + 1];
 // ans = a * b, a 長 _n, b 長 _m, _n + _m - 1 <= MAXN
 void mul(int _n, long long a[], int _m, long long b[],
          long long ans[]) {
-  int n = 1,sum = _n+_m-1;
-  while (n<sum)
+  int n = 1, sum = _n + _m - 1;
+  while (n < sum)
     n <<= 1;
-  for (int i = 0;i<n;i++) {
+  for (int i = 0; i < n; i++) {
     ld x = i < _n ? a[i] : 0, y = i < _m ? b[i] : 0;
     arr[i] = cplx(x + y, x - y);
   }
-  fft(n,arr);
-  for (int i = 0;i<n;i++)
-    arr[i] = arr[i]*arr[i];
-  fft(n,arr,true);
-  for (int i = 0;i<sum;i++)
+  fft(n, arr);
+  for (int i = 0; i < n; i++)
+    arr[i] = arr[i] * arr[i];
+  fft(n, arr, true);
+  for (int i = 0; i < sum; i++)
     ans[i] = llround(arr[i].real() / 4);
 }

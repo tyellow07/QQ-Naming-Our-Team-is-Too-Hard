@@ -1,5 +1,5 @@
 // 直線或線段 a->b
-struct Line { 
+struct Line {
   Pt a, b;
   Pt dir() const { return b - a; }
 };

@@ -5,7 +5,7 @@ struct segTree {
   int n;
   vector<int> seg;
   vector<int> arr, tag;
-  segTree(int _n): n(_n) {
+  segTree(int _n) : n(_n) {
     seg = vector<int>(4 * (n + 5), 0);
     tag = vector<int>(4 * (n + 5), 0);
     arr = vector<int>(n + 5, 0);

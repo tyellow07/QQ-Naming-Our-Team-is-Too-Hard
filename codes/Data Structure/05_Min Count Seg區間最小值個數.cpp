@@ -20,9 +20,9 @@ struct segTree {
     }
   }
   void pull(int i, int l, int r) {
-    int m = (r - l) / 2 + l;
-    push(cl, l, m);
-    push(cr, m, r);
+    int mid = (r - l) / 2 + l;
+    push(cl, l, mid);
+    push(cr, mid, r);
     seg[i] = comb(seg[cl], seg[cr]);
   }
   void build(int i, int l, int r) {
@@ -30,9 +30,9 @@ struct segTree {
       seg[i] = pair<int, int>{0, 1};
       return;
     }
-    int m = (r - l) / 2 + l;
-    build(cl, l, m);
-    build(cr, m, r);
+    int mid = (r - l) / 2 + l;
+    build(cl, l, mid);
+    build(cr, mid, r);
     pull(i, l, r);
   }
   void upd(int i, int l, int r, int ql, int qr,
@@ -42,9 +42,9 @@ struct segTree {
       tag[i] += x;
       return;
     }
-    int m = (r - l) / 2 + l;
-    if (ql < m) upd(cl, l, m, ql, qr, x);
-    if (qr > m) upd(cr, m, r, ql, qr, x);
+    int mid = (r - l) / 2 + l;
+    if (ql < mid) upd(cl, l, mid, ql, qr, x);
+    if (qr > mid) upd(cr, mid, r, ql, qr, x);
     pull(i, l, r);
   }
   int qry() {

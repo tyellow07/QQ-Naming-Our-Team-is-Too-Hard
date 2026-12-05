@@ -11,9 +11,9 @@ struct pSeg {
       x->v = 0;
       return x;
     }
-    int m = (l + r) / 2;
-    x->l = build(l, m);
-    x->r = build(m + 1, r);
+    int mid = (l + r) / 2;
+    x->l = build(l, mid);
+    x->r = build(mid + 1, r);
     x->v = x->l->v + x->r->v;
     return x;
   }
@@ -25,9 +25,10 @@ struct pSeg {
     if (ql <= l && r <= qr) {
       return now->v;
     }
-    int m = (l + r) / 2, ret = 0;
-    if (ql <= m) ret += qry(now->l, l, m, ql, qr);
-    if (qr > m) ret += qry(now->r, m + 1, r, ql, qr);
+    int mid = (l + r) / 2, ret = 0;
+    if (ql <= mid) ret += qry(now->l, l, mid, ql, qr);
+    if (qr > mid)
+      ret += qry(now->r, mid + 1, r, ql, qr);
     return ret;
   }
   node* upd(node* prv, int l, int r, int p, int v) {
@@ -36,13 +37,13 @@ struct pSeg {
       x->v = prv->v + v; //累加
       return x;
     }
-    int m = (l + r) / 2;
-    if (p <= m) {
-      x->l = upd(prv->l, l, m, p, v);
+    int mid = (l + r) / 2;
+    if (p <= mid) {
+      x->l = upd(prv->l, l, mid, p, v);
       x->r = prv->r;
     } else {
       x->l = prv->l;
-      x->r = upd(prv->r, m + 1, r, p, v);
+      x->r = upd(prv->r, mid + 1, r, p, v);
     }
     x->v = x->l->v + x->r->v;
     return x;
@@ -53,9 +54,10 @@ struct pSeg {
   //(a, b] kth //用segTree統計出現次數 //版本當區間 //第 i 個版本為前 區間 [0, i] 有統計
   int qurey(node* a, node* b, int l, int r, int k) {
     if (l == r) return l;
-    int m = (l + r) / 2;
+    int mid = (l + r) / 2;
     int num = b->l->v - a->l->v;
-    if (num >= k) return qurey(a->l, b->l, l, m, k);// 左邊大往左搜
-    else return qurey(a->r, b->r, m + 1, r, k - num);
+    if (num >= k) // 左邊大往左搜
+      return qurey(a->l, b->l, l, mid, k);
+    return qurey(a->r, b->r, mid + 1, r, k - num);
   }
 };

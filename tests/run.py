@@ -7,7 +7,7 @@
     python3 tests/run.py --list        # 列出所有測試
 
 一個測試 = 前置宣告 + 模板 + tests/<main>.main, 編譯在 tests/build/
-模板用「章節/編號」找 (例如 "dp/03" 是 codes/dp動態規劃/03_*.cpp, 章節只看開頭的英文),
+模板用「章節/編號」找 (例如 "graph/01" 是 codes/Graph/01_*.cpp, 章節 = 資料夾名稱只留英文字母和數字, 不分大小寫),
 改標題不影響
 輸出裡的 bad=N / mismatches=N 全部是 0 才算通過
 """
@@ -26,10 +26,10 @@ BUILD = os.path.join(TESTS_DIR, "build")
 
 
 def T(ref):
-    """'dp/03' -> codes/dp動態規劃/03_*.* 的內容 (章節只看資料夾名稱開頭的英文)"""
+    """'graph/01' -> codes/Graph/01_*.* 的內容 (章節 = 資料夾名稱只留英文字母和數字, 不分大小寫)"""
     sec, num = ref.split("/")
     codes = os.path.join(ROOT, "codes")
-    files = [f for d in os.listdir(codes) if re.match(r"[A-Za-z0-9]*", d).group() == sec
+    files = [f for d in os.listdir(codes) if re.sub(r"[^A-Za-z0-9]", "", d).lower() == sec.lower()
              for f in glob.glob(os.path.join(codes, d, num + "_*"))]
     if len(files) != 1:
         raise RuntimeError("找不到唯一的模板 %s: %s" % (ref, files))
@@ -53,7 +53,7 @@ def lichao():
 
 
 def sos(superset):
-    s = T("dp/03")
+    s = T("dynamicprogramming/03")
     if superset:
         s = sub1(s, "if (s & (1 << i))", "if (!(s & (1 << i)))")
     return ("int N, mask; long long A[1 << 12], F[1 << 12]; vector<int> subs;\n"
@@ -61,13 +61,13 @@ def sos(superset):
 
 
 def steiner():
-    lines = T("dp/04").split("\n")
+    lines = T("dynamicprogramming/04").split("\n")
     body = [l for l in lines[1:] if not l.startswith("for (int i = K + 1; i <= N; i++) cout")]
     return lines[0] + "\nvoid steiner() {\n" + "\n".join(body) + "\n}\n"
 
 
 def dual():
-    return "void buildDual() {\n" + T("flow/05") + "\n}\n"
+    return "void buildDual() {\n" + T("flowmatching/05") + "\n}\n"
 
 
 def hpi_ld():  # 非整數座標用的版本: 把 __int128 換成 ld
@@ -96,7 +96,7 @@ def excrt():
 def ksp():
     return ("int k; vector<long long> dis[10]; vector<pair<int, int>> E[10];\n"
             "priority_queue<pair<long long, int>, vector<pair<long long, int>>,"
-            " greater<>> Q;\nvoid kth() {\n" + T("graph/07") + "\n}\n")
+            " greater<>> Q;\nvoid kth() {\n" + T("graph/04") + "\n}\n")
 
 
 def fastio():  # 最後的使用示範是直接寫的程式碼, 包成 fastio_demo() 給測試呼叫
@@ -174,21 +174,21 @@ TESTS = {
     "bit2d": ("", ["dataStructure/07"], {}),
     "sparse_table": ("const int MXN = 2005;", ["dataStructure/08"], {}),
     "treap": ("const int MXN = 200005;", ["dataStructure/09"], {}),
-    "digit_dp": ("const int MXN_BIT = 20, PRE_NUM = 60;", ["dp/01"], {}),
-    "p_median": ("int N, P, m; long long arr[20], d[20][20], dp[20][20]; int r[20][20];", ["dp/02"], {}),
+    "digit_dp": ("const int MXN_BIT = 20, PRE_NUM = 60;", ["dynamicprogramming/01"], {}),
+    "p_median": ("int N, P, m; long long arr[20], d[20][20], dp[20][20]; int r[20][20];", ["dynamicprogramming/02"], {}),
     "sos_subset": ('#define MODE(x, s) (((x) & (s)) == (x))\n#define NAME "subset-sum + submask enum"',
                    [lambda: sos(False)], {"main": "sos"}),
     "sos_superset": ('#define MODE(x, s) (((x) & (s)) == (s))\n#define NAME "superset-sum (flipped condition)"',
                      [lambda: sos(True)], {"main": "sos"}),
     "steiner": ("const int MXN = 20, INF = 1e9; int N, K; vector<pair<int, int>> E[MXN];", [steiner], {}),
-    "lis_knapsack": ("const int MXN = 2005;", ["dp/05", "dp/06"], {}),
-    "dinic": ("const int MXN = 20;", ["flow/01"], {}),
-    "isap": ("", ["flow/02"], {}),
-    "km": ("const int MXN = 20; const long long INF = 1e18;", ["flow/03"], {}),
-    "hungarian": ("int lhs, match[20]; bool vis[20]; vector<int> edge[20];", ["flow/04"], {}),
+    "lis_knapsack": ("const int MXN = 2005;", ["dynamicprogramming/05", "dynamicprogramming/06"], {}),
+    "dinic": ("const int MXN = 20;", ["flowmatching/01"], {}),
+    "isap": ("", ["flowmatching/02"], {}),
+    "km": ("const int MXN = 20; const long long INF = 1e18;", ["flowmatching/03"], {}),
+    "hungarian": ("int lhs, match[20]; bool vis[20]; vector<int> edge[20];", ["flowmatching/04"], {}),
     "dual": ("int n, m, S, T; vector<vector<int>> A, B, C; vector<pair<int, int>> E[100];", [dual], {}),
-    "mcmf": (MCMF % ("solve()", "MCMF(06)"), ["flow/06"], {"main": "mcmf"}),
-    "zkw": (MCMF % ("flow()", "zkw MCMF(07)"), ["flow/07"], {"main": "mcmf"}),
+    "mcmf": (MCMF % ("solve()", "MCMF(06)"), ["flowmatching/06"], {"main": "mcmf"}),
+    "zkw": (MCMF % ("flow()", "zkw MCMF(07)"), ["flowmatching/07"], {"main": "mcmf"}),
     "geo_basic": ("", [G[1], G[2], G[3], G[7], G[8], G[9], G[12], G[20], G[21]], {"fp": True}),
     "circle_area": ("", [G[1], G[2], G[3], G[7], G[4], G[5]], {"fp": True}),
     "hpi": ("#define MODES 5", [G[1], G[2], G[9], G[6]], {"fp": True}),
@@ -202,13 +202,13 @@ TESTS = {
                  {"fp": True}),
     "delaunay": ("", [G[1], G[2], G[9], hpi_ld, G[28]], {"fp": True}),
     "hull3d": ("", [G[1], G[2], G[10], G[29], G[30]], {"fp": True}),
-    "scc": ("const int MXN = 20;", ["graph/02"], {}),
-    "2sat": ("const int MXN = 2005;", ["graph/02", "graph/03"], {}),
-    "graph_misc": ("const int MXN = 64, MAXN = 64;", ["graph/01", "graph/04", "graph/05", "graph/06", ksp],
+    "scc": ("const int MXN = 20;", ["graph/09"], {}),
+    "2sat": ("const int MXN = 2005;", ["graph/09", "graph/10"], {}),
+    "graph_misc": ("const int MXN = 64, MAXN = 64;", ["graph/08", "graph/11", "graph/12", "graph/05", ksp],
                    {"clang": False}),  # 最大團用到 bitset::_Find_first (libstdc++ 才有)
-    "mst": ("const int MXN = 2005;", ["graph/08", "graph/09"], {}),
-    "spfa_diff": ("", ["graph/10", "graph/11"], {}),
-    "johnson": ("", ["graph/10", "graph/12"], {}),
+    "mst": ("const int MXN = 2005;", ["graph/06", "graph/07"], {}),
+    "spfa_diff": ("", ["graph/01", "graph/02"], {}),
+    "johnson": ("", ["graph/01", "graph/03"], {}),
     "math": ("const int MXN = 1000000, N = 1000000;",
              ["math/01", "math/02", "math/03", excrt, "math/04", "math/09", "math/10", "math/06", "math/07"], {}),
     "sieve": ("", ["math/08"], {}),

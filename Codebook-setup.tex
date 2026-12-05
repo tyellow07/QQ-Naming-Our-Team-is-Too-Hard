@@ -72,6 +72,22 @@
 }
 \setlength{\columnsep}{12pt} % 欄之間的間距
 \setlength{\columnseprule}{0.2pt}
+% 左欄最左邊的直線: 和中間的分欄線一樣粗、一樣高, 離左欄 columnsep 的一半; 方格紙頁不畫
+\newif\ifLeftRule \LeftRuletrue
+\newlength{\LeftRuleX}
+\newlength{\LeftRuleY}
+\AtBeginDocument{%
+  \setlength{\LeftRuleX}{\dimexpr 1in + \hoffset + \oddsidemargin - 0.5\columnsep - 0.5\columnseprule\relax}%
+  \setlength{\LeftRuleY}{\dimexpr 1in + \voffset + \topmargin + \headheight + \headsep + \textheight\relax}}
+\AddToHook{shipout/background}{%
+  \ifLeftRule\put(\LeftRuleX,-\LeftRuleY){\rule{\columnseprule}{\textheight}}\fi}
+
+\makeatletter
+% 目錄的標題太長會換行: 頁碼最多兩位數, 寬度改成 1em, 標題可以寫到頁碼旁邊, 小節少縮排一點
+\renewcommand{\@pnumwidth}{1em}
+\renewcommand{\@tocrmarg}{\@pnumwidth}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1em}{2.3em}}
+\makeatother
 
 \titlespacing{\section}{0pt}{2pt}{1pt}
 \titlespacing{\subsection}{0pt}{2pt}{0pt}

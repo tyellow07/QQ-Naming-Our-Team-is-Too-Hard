@@ -99,6 +99,14 @@ def ksp():
             " greater<>> Q;\nvoid kth() {\n" + T("graph/07") + "\n}\n")
 
 
+def fastio():  # 最後的使用示範是直接寫的程式碼, 包成 fastio_demo() 給測試呼叫
+    s = T("basic/01")
+    i = s.find("// 使用示範")
+    if i < 0:
+        raise RuntimeError("FastIO wrapper: 找不到 // 使用示範")
+    return s[:i] + "void fastio_demo() {\n" + s[i:] + "}\n"
+
+
 def ternary():
     s = sub1(T("other/05"), "int l = 1, r = 100;", "int l = lo, r = hi;")
     return ("long long ternary_l(int lo, int hi, const function<long long(int)> &cal) {\n"
@@ -156,7 +164,7 @@ G = ["geometry/%02d" % i for i in range(31)]
 FP = ["-ffp-contract=off"]  # ARM 會把 a*b-c*d 合成 FMA, x86 比賽機不會
 MCMF = '#define TEST_INIT flow.init(n, s, t)\n#define TEST_SOLVE flow.%s\n#define NAME "%s"'
 TESTS = {
-    "fastio": ("", ["basic/01"], {}),
+    "fastio": ("", [fastio], {}),
     "godcode": ("", [godcode], {"clang": False}),
     "pbds": ("", [pbds], {"clang": False}),
     "random": ("", [random_part], {}),

@@ -26,3 +26,10 @@ template<class T> void write(T x, char end = '\n') {
   while (n) putchar(s[--n]);
   if (end) putchar(end);
 }
+// 使用示範 (__int128_t 就是 __int128,
+// cin/cout/printf 都不能直接讀寫它):
+//   __int128_t a, b;
+//   read(a, b);          // 一次讀好幾個
+//   write(a * b);        // 結尾預設印換行
+//   write(a, ' ');       // 結尾改印空白
+//   while (read(a)) { }  // 一直讀到 EOF

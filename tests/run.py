@@ -106,18 +106,18 @@ def ternary():
 
 
 def godcode():
-    s = T("basic/02")
+    s = T("basic/03")
     return s[s.index("mt19937 gen"):s.index("__builtin_popcountll")] + s[s.index("// pbds"):]
 
 
 def random_part():  # godcode 裡的亂數 (gen + randint), 不含 pbds 所以 clang 也能測
-    s = T("basic/02")
+    s = T("basic/03")
     i = s.index("mt19937 gen")
     return s[i:s.index("\n}\n", i) + 3]
 
 
 def pbds():
-    s = T("basic/02")
+    s = T("basic/03")
     return s[s.index("// pbds"):]
 
 
@@ -157,6 +157,7 @@ FP = ["-ffp-contract=off"]  # ARM 會把 a*b-c*d 合成 FMA, x86 比賽機不會
 MCMF = '#define TEST_INIT flow.init(n, s, t)\n#define TEST_SOLVE flow.%s\n#define NAME "%s"'
 TESTS = {
     "fastio": ("", ["basic/01"], {}),
+    "int128_io": ("", ["basic/02"], {}),
     "godcode": ("", [godcode], {"clang": False}),
     "pbds": ("", [pbds], {"clang": False}),
     "random": ("", [random_part], {}),

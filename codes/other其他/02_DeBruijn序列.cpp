@@ -6,25 +6,25 @@
 // 可同構到 N-1 圖上的Eulerian Circuit (每條邊 N-1 圖上的邊 代表 N 圖上的一個點)
 vector<int> edges[1<<(N-1)];
 vector<int> ans;
-void dfs(int x){ // Eulerian Circuit
+void dfs(int x) { // Eulerian Circuit
   // 先走 1 的邊就不會卡住, 所以不用遞迴
   // (遞迴深度 2^n 會爆 stack)
-  while(edges[x].size()){
+  while (edges[x].size()) {
     int u = edges[x].back();
     edges[x].pop_back();
     ans.push_back(u&1);
     x = u;
   }
 }
-void solve(int n){
-  if(n == 1) {
+void solve(int n) {
+  if (n == 1) {
     ans = {1,0};
     return;
   }
-  for(int i = 0; i < (1<<(n-1)); ++i){
+  for (int i = 0; i < (1<<(n-1)); ++i) {
     edges[i].push_back((i<<1)&((1<<(n-1))-1)); // 0 的邊
     edges[i].push_back(((i<<1)+1)&((1<<(n-1))-1)); // 1 的邊
   }
-  for(int i = 0; i < n-1;++i) ans.push_back(0); //初始狀態
+  for (int i = 0; i < n-1;++i) ans.push_back(0); //初始狀態
   dfs(0);
 }

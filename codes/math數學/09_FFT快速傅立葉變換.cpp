@@ -6,12 +6,12 @@ typedef complex<ld> cplx; //real() ,imag()
 const ld PI = acosl(-1);
 const cplx I(0, 1);
 cplx omega[MAXN+1];
-void pre_fft(){
-  for(int i=0; i<=MAXN; i++)
+void pre_fft() {
+  for (int i = 0; i <= MAXN; i++)
     omega[i] = exp(i * 2 * PI / MAXN * I);
 }
 // n must be 2^k
-void fft(int n, cplx a[], bool inv=false){
+void fft(int n, cplx a[], bool inv = false) {
   int basic = MAXN / n;
   int theta = basic;
   for (int m = n; m >= 2; m >>= 1) {
@@ -32,23 +32,23 @@ void fft(int n, cplx a[], bool inv=false){
     for (int k = n >> 1; k > (i ^= k); k >>= 1);
     if (j < i) swap(a[i], a[j]);
   }
-  if(inv) for (i = 0; i < n; i++) a[i] /= n;
+  if (inv) for (i = 0; i < n; i++) a[i] /= n;
 }
 cplx arr[MAXN+1];
 // ans = a * b, a 長 _n, b 長 _m, _n + _m - 1 <= MAXN
 void mul(int _n, long long a[], int _m, long long b[],
          long long ans[]) {
-  int n=1,sum=_n+_m-1;
-  while(n<sum)
-    n<<=1;
-  for(int i=0;i<n;i++) {
+  int n = 1,sum = _n+_m-1;
+  while (n<sum)
+    n <<= 1;
+  for (int i = 0;i<n;i++) {
     ld x = i < _n ? a[i] : 0, y = i < _m ? b[i] : 0;
     arr[i] = cplx(x + y, x - y);
   }
   fft(n,arr);
-  for(int i=0;i<n;i++)
-    arr[i]=arr[i]*arr[i];
+  for (int i = 0;i<n;i++)
+    arr[i] = arr[i]*arr[i];
   fft(n,arr,true);
-  for(int i=0;i<sum;i++)
+  for (int i = 0;i<sum;i++)
     ans[i] = llround(arr[i].real() / 4);
 }

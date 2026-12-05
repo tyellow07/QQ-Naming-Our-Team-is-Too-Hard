@@ -12,7 +12,7 @@ struct Maxflow {
   void init(int x) {
     tot = x+2;
     s = x+1, t = x+2;
-    for(int i = 0; i <= tot; i++) {
+    for (int i = 0; i <= tot; i++) {
       G[i].clear();
       iter[i] = d[i] = gap[i] = 0;
   } }
@@ -21,17 +21,18 @@ struct Maxflow {
     G[v].push_back(Edge(u, 0, (int)G[u].size() - 1));
   }
   int dfs(int p, int flow) {
-    if(p == t) return flow;
-    for(int &i = iter[p]; i < (int)G[p].size(); i++) {
+    if (p == t) return flow;
+    int sz = G[p].size();
+    for (int &i = iter[p]; i < sz; i++) {
       Edge &e = G[p][i];
-      if(e.c > 0 && d[p] == d[e.v]+1) {
+      if (e.c > 0 && d[p] == d[e.v]+1) {
         int f = dfs(e.v, min(flow, e.c));
-        if(f) {
+        if (f) {
           e.c -= f;
           G[e.v][e.r].c += f;
           return f;
     } } }
-    if( (--gap[d[p]]) == 0) d[s] = tot;
+    if ( (--gap[d[p]]) == 0) d[s] = tot;
     else {
       d[p]++;
       iter[p] = 0;
@@ -42,10 +43,10 @@ struct Maxflow {
   int solve() {
     int res = 0;
     gap[0] = tot;
-    for(res = 0; d[s] < tot; res += dfs(s, INF));
+    for (res = 0; d[s] < tot; res += dfs(s, INF));
     return res;
   }
   void reset() {
-    for(int i=0;i<=tot;i++) {
-      iter[i]=d[i]=gap[i]=0;
-} } }flow;
+    for (int i = 0;i <= tot;i++) {
+      iter[i] = d[i] = gap[i] = 0;
+} } } flow;

@@ -9,7 +9,7 @@ void exgcd(ll a,ll b,ll &g,ll &x,ll &y) {
     return;
   }
   exgcd(b,a%b,g,y,x);
-  y-=(a/b)*x;
+  y -= (a/b)*x;
 }
 bool flag = false;
 ll a1,a2,n1,n2;

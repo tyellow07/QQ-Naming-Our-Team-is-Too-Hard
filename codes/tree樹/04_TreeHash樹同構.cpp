@@ -12,7 +12,7 @@ int dfs(int x, int f) {
   if (!id.count(s)) id[s] = id.size();
   return id[s];
 }
-// 方法 2: hash, 要 random 的 XORShift 的 shift
+// 方法 2: hash, 要 other 的 XORShift 的 shift
 ull hashDfs(int x, int f) {
   ull ret = 1; // 需要常數
   for (int u : E[x]) {

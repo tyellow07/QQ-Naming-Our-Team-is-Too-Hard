@@ -41,26 +41,26 @@ auto pdfs = [&](auto &&self,int x,int f,int d = 0) -> void {
   anc[x][0] = f;
   dep[x] = d;
   dfn[x] = ++tt;
-  for(auto u:E[x]){
-    if(u == f) continue;
+  for (auto u:E[x]) {
+    if (u == f) continue;
     self(self,u,x,d+1);
   }
   out[x] = ++t;
 };
 pdfs(pdfs,0,0);
-for(int k = 1; k < 20;++k){
-  for(int i = 0; i < n;++i){
+for (int k = 1; k < 20;++k) {
+  for (int i = 0; i < n;++i) {
     anc[i][k] = anc[anc[i][k-1]][k-1];
   }
 }
-auto isanc = [&](int u,int v){
+auto isanc = [&](int u,int v) {
   return in[u] <= in[v] && out[v] <= out[u];
 };
-auto lca = [&](int x,int y){
-  if(isanc(x,y)) return x;
-  if(isanc(y,x)) return y;
-  for(int i = 19; i >= 0; --i){
-    if(!isanc(anc[x][i],y)) x = anc[x][i];
+auto lca = [&](int x,int y) {
+  if (isanc(x,y)) return x;
+  if (isanc(y,x)) return y;
+  for (int i = 19; i >= 0; --i) {
+    if (!isanc(anc[x][i],y)) x = anc[x][i];
   }
   return anc[x][0];
 };

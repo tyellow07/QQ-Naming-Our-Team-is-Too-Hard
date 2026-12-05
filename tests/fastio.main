@@ -2,6 +2,21 @@
 // read 讀回來比對; 再用 write 寫到檔案, 讀回字串比對. 結果印在 stderr
 string str128(__int128 x) { if (x == 0) return "0"; bool neg = x < 0; string s; while (x) { int d = (int)(x % 10); s += char('0' + (d < 0 ? -d : d)); x /= 10; } if (neg) s += '-'; reverse(s.begin(), s.end()); return s; }
 int main() {
+  int demoBad = 0;
+  { // 照模板最後的使用示範 (__int128_t) 跑一次, 乘積是 Python 算的
+    FILE *f = fopen("fastio_demo_in.txt", "w"); fputs("123456789012345678 -987654321098765432\n5 6 7\n", f); fclose(f);
+    if (!freopen("fastio_demo_in.txt", "r", stdin) || !freopen("fastio_demo_out.txt", "w", stdout)) return 1;
+    __int128_t a, b;
+    read(a, b);
+    write(a * b);
+    write(a, ' ');
+    int reads = 0;
+    while (read(a)) { reads++; }
+    write(a); // EOF 時 a 不變, 還是最後讀到的 7
+    fflush(stdout);
+    ifstream in("fastio_demo_out.txt"); string got((istreambuf_iterator<char>(in)), istreambuf_iterator<char>());
+    demoBad = got != "-121932631137021794322511812221002896\n123456789012345678 7\n" || reads != 3;
+  }
   mt19937_64 R(35); int bad = 0, n = 30000; vector<int> ty(n); vector<__int128> v(n);
   __int128 mx[3] = {INT_MAX, LLONG_MAX, ((__int128)1 << 126) - 1 + ((__int128)1 << 126)}, mn[3];
   for (int t = 0; t < 3; t++) mn[t] = -mx[t] - 1;
@@ -33,4 +48,5 @@ int main() {
   ifstream in("fastio_out.txt"); string got((istreambuf_iterator<char>(in)), istreambuf_iterator<char>());
   bad += got != want;
   fprintf(stderr, "FastIO read/write (int, long long, __int128, min/max, EOF) bad=%d / %d\n", bad, n + 2);
+  fprintf(stderr, "FastIO usage example with __int128_t bad=%d / 1\n", demoBad);
 }

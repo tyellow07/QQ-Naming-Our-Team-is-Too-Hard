@@ -100,7 +100,7 @@ def ksp():
 
 
 def ternary():
-    s = sub1(T("binarysearch/01"), "int l = 1,r = 100;", "int l = lo, r = hi;")
+    s = sub1(T("other/05"), "int l = 1,r = 100;", "int l = lo, r = hi;")
     return ("long long ternary_l(int lo, int hi, const function<long long(int)> &cal) {\n"
             + s + "\n  return l;\n}\n")
 
@@ -205,13 +205,13 @@ TESTS = {
              ["math/01", "math/02", "math/03", excrt, "math/04", "math/09", "math/10", "math/06", "math/07"], {}),
     "sieve": ("", ["math/08"], {}),
     "cdq_debruijn_xorshift_ternary": ("const int MXN = 3005, N = 23;",
-                                      ["other/01", "other/02", "random/01", ternary], {}),
+                                      ["other/01", "other/02", "other/06", ternary], {}),
     "mo": ("const int MXN = 2005;", ["other/04"], {}),
     "string": ("", ["string/%02d" % i for i in range(1, 9)], {}),
     "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/01"], {}),
     "euler_tour": ("const int N = 2005; vector<int> g[N];", ["tree/02"], {}),
     "lca_hld_vtree": ("const int MAXN = 3005;", [lca1, lca2, hld_vtree], {}),
-    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["random/01", "tree/04"], {}),
+    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/06", "tree/04"], {}),
 }
 
 

@@ -1,22 +1,22 @@
 using ld = long double;
 template<class T>
-struct pt{
+struct pt {
   T x,y;
-  pt(T _x,T _y):x(_x),y(_y){}
-  pt():x(0),y(0){}
+  pt(T _x,T _y):x(_x),y(_y) {}
+  pt():x(0),y(0) {}
 
-  pt operator * (T  c) const { return pt(x*c,y*c);}
-  pt operator / (T  c) const { return pt(x/c,y/c);}
-  pt operator + (pt a) const { return pt(x+a.x,y+a.y);}
-  pt operator - (pt a) const { return pt(x-a.x,y-a.y);}
+  pt operator * (T  c) const { return pt(x*c,y*c); }
+  pt operator / (T  c) const { return pt(x/c,y/c); }
+  pt operator + (pt a) const { return pt(x+a.x,y+a.y); }
+  pt operator - (pt a) const { return pt(x-a.x,y-a.y); }
   // 內積 a * b; 外積 a ^ b > 0: b 在 a 的逆時針側
-  T  operator * (pt a) const { return x*a.x + y*a.y;}
-  T  operator ^ (pt a) const { return x*a.y - y*a.x;}
+  T  operator * (pt a) const { return x*a.x + y*a.y; }
+  T  operator ^ (pt a) const { return x*a.y - y*a.x; }
 
-  bool operator < (pt a) const { return x < a.x || (x == a.x && y < a.y);};
-  bool operator== (pt a) const { return x == a.x and y == a.y;};
+  bool operator < (pt a) const { return x < a.x || (x == a.x && y < a.y); };
+  bool operator == (pt a) const { return x == a.x and y == a.y; };
   bool operator > (pt a) const { return a < *this; }
-  bool operator!= (pt a) const { return !(*this == a); }
+  bool operator != (pt a) const { return !(*this == a); }
   // ori > 0: c 在 a->b 左邊 (a, b, c 逆時針)
   friend T ori(pt a, pt b, pt c) { return (b - a) ^ (c - a); }
   friend T abs2(pt a) { return a * a; } // 長度平方
@@ -49,7 +49,7 @@ Pt rotate(Pt u, ld a) { // 逆時針轉 a 弧度
 
 
 istream &operator>>(istream &s, Pt &a) { return s >> a.x >> a.y; }
-ostream &operator<<(ostream &s, const Pt &a) { return s << "(" << a.x << ", " << a.y << ")";} 
+ostream &operator<<(ostream &s, const Pt &a) { return s << "(" << a.x << ", " << a.y << ")"; } 
 
 bool collinearity(Pt a, Pt b, Pt c) {  // 三點共線
   return sgn((b - a) ^ (c - a)) == 0;

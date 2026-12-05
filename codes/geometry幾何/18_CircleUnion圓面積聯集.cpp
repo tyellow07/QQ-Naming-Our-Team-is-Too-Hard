@@ -1,4 +1,4 @@
-// Area[i] : area covered by at least i circle 
+// Area[i]: 至少被 i 個圓蓋住的面積, Area[1] 是聯集
 vector<double> CircleUnion(const vector<Cir> &C) {
     const int n = C.size();
     vector<double> Area(n + 1);

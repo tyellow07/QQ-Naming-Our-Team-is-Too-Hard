@@ -1,3 +1,4 @@
+// 凸包操作: A 要是 Hull() 的結果, 查詢 O(log n)
 struct Convex {
     int n; 
     vector<Pt> A, V, L, U;
@@ -16,12 +17,13 @@ struct Convex {
         if (it == h.begin()) return p == *it;
         return 1 - sgn(ori(*prev(it), p, *it));
     }
-    // 0: out, 1: on, 2: in
+    // p 在凸包外 0, 邊上 1, 內部 2
     int inside(Pt p) { 
         return min(inside(p, L, less{}), inside(p, U, greater{}));
     }
     static bool cmp(Pt a, Pt b) { return sgn(a ^ b) > 0; }
-    // A[i] is a far/closer tangent point
+    // 方向 v 的切線碰到的頂點 (凸包在切線左邊)
+    // 有邊和 v 平行時: close 取它的起點, 否則取終點
     int tangent(Pt v, bool close = true) {
         assert(v != Pt{});
         auto l = V.begin(), r = V.begin() + L.size() - 1;
@@ -31,6 +33,9 @@ struct Convex {
     } 
     // 兩切點 {t0, t1}, A[t0] 順時針到 A[t1]
     // 是靠近 p 的那一側; 共線時取遠的頂點
+    // (凸包全在 p->A[t0] 左邊, p->A[t1] 右邊)
+    // p 在頂點 s 上: {s+1, s-1}
+    // p 在邊 (i, i+1) 上: {i+1, i}
     // p 嚴格在內部回傳 {-1, -1}
     array<int, 2> tangent2(Pt p) {
         array<int, 2> t{-1, -1};
@@ -57,7 +62,8 @@ struct Convex {
         }
         return l - 1;
     };
-    // Line A_x A_x+1 interset with L
+    // 直線 L 和凸包的邊 (A[i], A[i+1]) 相交的兩個 i
+    // L 沒有穿過凸包 (相離或只碰到) 回傳 {}
     vector<int> intersect(Line L) {
         int l = tangent(L.a - L.b), r = tangent(L.b - L.a);
         if (PtSide(A[l], L) * PtSide(A[r], L) >= 0) return {};

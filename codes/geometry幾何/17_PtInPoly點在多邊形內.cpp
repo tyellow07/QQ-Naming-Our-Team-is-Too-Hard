@@ -1,3 +1,5 @@
+// 點 p 和多邊形 P: 外面 0, 邊上 1, 裡面 2
+// P 不用是凸的, 順時針、逆時針都可以
 int inPoly(Pt p, const vector<Pt> &P) {
     const int n = P.size();
     int cnt = 0;

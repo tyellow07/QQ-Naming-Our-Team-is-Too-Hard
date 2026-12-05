@@ -1,4 +1,5 @@
-// Area[i] : area covered by at least i polygon
+// Area[i]: 至少被 i 個多邊形蓋住的面積
+// 多邊形要逆時針 (可以不是凸的)
 vector<double> PolyUnion(const vector<vector<Pt>> &P) {
     const int n = P.size();
     vector<double> Area(n + 1);

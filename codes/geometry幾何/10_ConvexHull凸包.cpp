@@ -1,3 +1,5 @@
+// 凸包: 逆時針, 共線的點會刪掉
+// 從 x 最小 (一樣時 y 最小) 的點開始
 vector<Pt> Hull(vector<Pt> P) {
     sort(P.begin(), P.end());
     P.erase(unique(P.begin(), P.end()), P.end());

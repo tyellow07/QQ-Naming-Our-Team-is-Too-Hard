@@ -80,6 +80,7 @@ int main() {
       }
       int want = on ? 1 : (cross % 2 ? 2 : 0);
       chk("inPoly", inPoly(p, P) == want);
+      { auto P2 = P; reverse(P2.begin(), P2.end()); chk("inPoly (clockwise)", inPoly(p, P2) == want); }
     }
   }
   for (auto &[k, v] : cnt) printf("%-44s bad=%d / %d\n", k.c_str(), bad[k], v);

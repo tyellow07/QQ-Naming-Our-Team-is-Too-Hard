@@ -1,5 +1,7 @@
+// 兩圓公切線: sign1 = 1 外公切線, -1 內公切線
+// 每條線的 a, b 分別是 c1, c2 上的切點
+// 兩圓相切處的那條: 會回傳兩條一樣的, b 不是切點
 vector<Line> CircleTangent(Cir c1, Cir c2, int sign1) {
-    // sign1 = 1 for outer tang, -1 for inter tang
     vector<Line> ret;
     ld d_sq = abs2(c1.o - c2.o);
     if (sgn(d_sq) == 0) return ret;

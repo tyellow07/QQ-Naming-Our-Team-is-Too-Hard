@@ -1,6 +1,7 @@
-// 隨機小方程組: 係數 -2..2, 有時候故意放線性相依的列 (兩列相加減), b 隨機或 b = A x
-// 用模 1e9+7 算精確的秩 (數字很小, 子行列式都 < 1e9+7, 模 p 的秩就是真的秩):
-// 無解 <=> rank(A) < rank(A|b); 有解時回傳值要是 m - rank(A), 而且 x 代回去要對
+// 1. 隨機小方程組: 係數 -2..2, 有時候故意放線性相依的方程式 (兩條相加減), b 隨機或 b = A x
+//    用模 1e9+7 算精確的秩 (數字很小, 子行列式都 < 1e9+7, 模 p 的秩就是真的秩):
+//    有唯一解 <=> rank(A) = n, 這時候 x 代回去要對
+// 2. 大一點的隨機實數方程組 (n = 60), x 代回去誤差要很小
 const long long MOD = 1000000007;
 long long pw(long long a, long long e) { long long r = 1; while (e) { if (e & 1) r = r * a % MOD; a = a * a % MOD; e >>= 1; } return r; }
 int rankMod(vector<vector<long long>> a, int cols) { // 只在前 cols 欄找主元
@@ -19,33 +20,44 @@ int rankMod(vector<vector<long long>> a, int cols) { // 只在前 cols 欄找主
   return r;
 }
 int main() {
-  mt19937 R(36); int bad = 0, tests = 30000, none = 0, many = 0;
+  mt19937 R(36); int bad = 0, tests = 30000, singular = 0;
   auto rd = [&](int lo, int hi) { return lo + (int)(R() % (hi - lo + 1)); };
   for (int t = 0; t < tests; t++) {
-    int n = rd(1, 6), m = rd(1, 6);
-    vector<vector<long long>> A(n, vector<long long>(m + 1)); vector<bool> base(n);
+    int n = rd(1, 6);
+    vector<vector<long long>> A(n, vector<long long>(n + 1)); vector<bool> base(n);
     for (int i = 0; i < n; i++) {
       vector<int> bs; for (int k = 0; k < i; k++) if (base[k]) bs.push_back(k);
-      if (bs.size() && R() % 3 == 0) {
+      if (bs.size() && R() % 4 == 0) {
         int p = bs[R() % bs.size()], q = bs[R() % bs.size()], s = R() % 2 ? 1 : -1;
-        for (int j = 0; j < m; j++) A[i][j] = A[p][j] + s * A[q][j];
-      } else { base[i] = true; for (int j = 0; j < m; j++) A[i][j] = rd(-2, 2); }
+        for (int j = 0; j < n; j++) A[i][j] = A[p][j] + s * A[q][j];
+      } else { base[i] = true; for (int j = 0; j < n; j++) A[i][j] = rd(-2, 2); }
     }
-    if (R() % 2) { for (int i = 0; i < n; i++) A[i][m] = rd(-2, 2); }
+    if (R() % 2) { for (int i = 0; i < n; i++) A[i][n] = rd(-2, 2); }
     else {
-      vector<int> xs(m); for (auto &v : xs) v = rd(0, 1);
-      for (int i = 0; i < n; i++) { A[i][m] = 0; for (int j = 0; j < m; j++) A[i][m] += A[i][j] * xs[j]; }
+      vector<int> xs(n); for (auto &v : xs) v = rd(0, 1);
+      for (int i = 0; i < n; i++) { A[i][n] = 0; for (int j = 0; j < n; j++) A[i][n] += A[i][j] * xs[j]; }
     }
-    int rA = rankMod(A, m), rAb = rankMod(A, m + 1);
-    vector<vd> a(n, vd(m + 1)); for (int i = 0; i < n; i++) for (int j = 0; j <= m; j++) a[i][j] = A[i][j];
-    vd x; int ret = gauss(a, x);
-    if (rA < rAb) { none++; bad += ret != -1; continue; }
-    if (ret != m - rA || (int)x.size() != m) { bad++; continue; }
-    many += ret > 0;
+    bool uniq = rankMod(A, n) == n;
+    vector<vector<double>> a(n, vector<double>(n + 1)); for (int i = 0; i < n; i++) for (int j = 0; j <= n; j++) a[i][j] = A[i][j];
+    bool ret = gauss(a);
+    singular += !uniq;
+    if (ret != uniq) { bad++; continue; }
+    if (!uniq) continue;
     for (int i = 0; i < n; i++) {
-      double s = 0; for (int j = 0; j < m; j++) s += a[i][j] * x[j];
-      if (fabs(s - a[i][m]) > 1e-6) { bad++; break; }
+      double s = 0; for (int j = 0; j < n; j++) s += A[i][j] * a[j][n];
+      if (fabs(s - A[i][n]) > 1e-6) { bad++; break; }
     }
   }
-  printf("Gauss: %d systems (%d no solution, %d with free variables), bad=%d\n", tests, none, many, bad);
+  int bigBad = 0;
+  for (int t = 0; t < 50; t++) {
+    int n = 60; uniform_real_distribution<double> U(-10, 10);
+    vector<vector<double>> A(n, vector<double>(n + 1)); vector<double> x(n);
+    for (auto &v : x) v = U(R);
+    for (int i = 0; i < n; i++) { for (int j = 0; j < n; j++) A[i][j] = U(R); A[i][n] = 0; for (int j = 0; j < n; j++) A[i][n] += A[i][j] * x[j]; }
+    auto a = A;
+    if (!gauss(a)) { bigBad++; continue; }
+    for (int i = 0; i < n; i++) if (fabs(a[i][n] - x[i]) > 1e-6) { bigBad++; break; }
+  }
+  printf("Gauss: %d small systems (%d without a unique solution), bad=%d\n", tests, singular, bad);
+  printf("Gauss: 50 random 60x60 systems, bad=%d\n", bigBad);
 }

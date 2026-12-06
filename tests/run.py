@@ -113,6 +113,11 @@ def ternary():
             + s + "\n  return l;\n}\n")
 
 
+def submask():  # 枚舉子集是一段迴圈, 包成 enumerate_submasks(n), 把每組 (mask, s) 記下來
+    s = sub1(T("other/02"), "// 在這裡處理 (mask, s)", "got.push_back({mask, s});")
+    return "void enumerate_submasks(int n) {\n" + s + "}\n"
+
+
 def godcode():
     s = T("basic/02")
     return s[s.index("mt19937 gen"):s.index("__builtin_popcountll")] + s[s.index("// pbds"):]
@@ -214,14 +219,15 @@ TESTS = {
     "sieve": ("", ["math/03"], {}),
     "gauss": ("", ["math/07"], {}),
     "cdq_debruijn_xorshift_ternary": ("const int MXN = 3005, N = 23;",
-                                      ["other/06", "other/05", "other/02", ternary], {}),
-    "mo": ("const int MXN = 2005;", ["other/04"], {}),
-    "parallel_bs": ("const int MXN = 2005;", ["other/07"], {}),
+                                      ["other/07", "other/06", "other/03", ternary], {}),
+    "mo": ("const int MXN = 2005;", ["other/05"], {}),
+    "submask": ("vector<pair<int, int>> got;", [submask], {}),
+    "parallel_bs": ("const int MXN = 2005;", ["other/08"], {}),
     "string": ("", ["string/%02d" % i for i in range(1, 9)], {}),
     "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/04"], {}),
     "euler_tour": ("const int N = 2005; vector<int> g[N];", ["tree/01"], {}),
     "lca_hld_vtree": ("const int MAXN = 3005;", [lca1, lca2, hld_vtree], {}),
-    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/02", "tree/03"], {}),
+    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/03", "tree/03"], {}),
 }
 
 

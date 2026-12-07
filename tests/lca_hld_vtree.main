@@ -17,9 +17,23 @@ int main() {
     vector<vector<int>> E0(n); for (int i = 2; i <= n; i++) E0[i - 1].push_back(par[i] - 1), E0[par[i] - 1].push_back(i - 1);
     vector<pair<int, int>> qs0; for (auto [a, b] : qs) qs0.push_back({a - 1, b - 1});
     auto l2 = lca2Test(n, E0, qs0); ok = true; for (int i = 0; i < (int)qs.size(); i++) ok &= l2[i] == blca(qs[i].first, qs[i].second) - 1; chk("LCA v2 (lambda, 0-base)", ok);
+    auto l3 = lca3Test(n, E0, qs0); ok = true; for (int i = 0; i < (int)qs.size(); i++) ok &= l3[i] == blca(qs[i].first, qs[i].second) - 1; chk("LCA v3 (Euler sequence + sparse table, 0-base)", ok);
     vector<vector<int>> E1(n + 1); for (int i = 2; i <= n; i++) E1[i].push_back(par[i]), E1[par[i]].push_back(i);
     vector<vector<int>> keys; for (int q = 0; q < 20; q++) { vector<int> k; int m = 1 + R() % min(n, 8); for (int j = 0; j < m; j++) k.push_back(1 + R() % n); keys.push_back(k); }
-    auto o = hldTest(n, E1, qs, keys);
+    vector<array<int, 4>> ops; for (int q = 0; q < 40; q++) ops.push_back({(int)(R() % 3), 1 + (int)(R() % n), 1 + (int)(R() % n), (int)(R() % 21) - 10});
+    auto o = hldTest(n, E1, qs, keys, ops);
+    {
+      vector<long long> val(n + 1, 0), want;
+      auto onPath = [&](int a, int b) { int c = blca(a, b); vector<int> v{c}; for (int w = a; w != c; w = par[w]) v.push_back(w); for (int w = b; w != c; w = par[w]) v.push_back(w); return v; };
+      for (auto [ty, a, b, w] : ops) {
+        if (ty == 0) { for (int u : onPath(a, b)) val[u] += w; continue; }
+        long long s = 0;
+        if (ty == 1) for (int u : onPath(a, b)) s += val[u];
+        else { vector<int> st{a}; while (!st.empty()) { int u = st.back(); st.pop_back(); s += val[u]; for (int v : ch[u]) st.push_back(v); } }
+        want.push_back(s);
+      }
+      chk("HLD + segTree (pathAdd, pathQry, subQry)", want == vector<long long>(o.segAns.begin(), o.segAns.end()));
+    }
     ok = true; for (int i = 0; i < (int)qs.size(); i++) ok &= o.lcas[i] == blca(qs[i].first, qs[i].second); chk("HLD lca", ok);
     vector<int> who(n + 1); for (int v = 1; v <= n; v++) who[o.dfn[v]] = v;
     ok = true; int lg = 1; while ((1 << lg) <= n) lg++;

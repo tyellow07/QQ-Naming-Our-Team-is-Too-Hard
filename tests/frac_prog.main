@@ -1,0 +1,17 @@
+int main() {
+  mt19937 R(7); int bad = 0, tot = 0;
+  // 對暴力: 枚舉所有大小 k 的子集取最大比值 (a 可負, b > 0)
+  for (int it = 0; it < 3000; it++) {
+    int n = 1 + R() % 10, k = 1 + R() % n;
+    vector<double> a(n), b(n);
+    for (int i = 0; i < n; i++) a[i] = (int)(R() % 41) - 20, b[i] = 1 + R() % 20;
+    double best = -1e18;
+    for (int s = 0; s < (1 << n); s++) if (__builtin_popcount(s) == k) {
+      double sa = 0, sb = 0;
+      for (int i = 0; i < n; i++) if (s >> i & 1) sa += a[i], sb += b[i];
+      best = max(best, sa / sb);
+    }
+    tot++; bad += fabs(fracProg(a, b, k) - best) > 1e-6;
+  }
+  printf("fracProg bad=%d / %d\n", bad, tot);
+}

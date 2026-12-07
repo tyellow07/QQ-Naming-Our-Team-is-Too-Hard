@@ -1,5 +1,6 @@
 # 只有自己在改，所以用白名單：預設全部忽略，只追蹤下面列出的檔案
-# 新增頂層檔案或資料夾要在這裡加一行 !/名稱 (codes/、tests/ 裡新增的檔案不用)
+# 新增頂層檔案或資料夾要在這裡加一行 !/名稱 (codes/ 裡新增的檔案不用)
+# tests/ 只放在本機, 不上 GitHub
 /*
 !/.gitignore
 !/.github/
@@ -9,10 +10,8 @@
 !/Codebook.tex
 !/Codebook-setup.tex
 !/codes/
-!/tests/
 
-# codes/、tests/ 裡本機編譯、測試、編輯器產生的檔案
-tests/build/
+# codes/ 裡本機編譯、編輯器產生的檔案
 .DS_Store
 .vscode/
 .idea/

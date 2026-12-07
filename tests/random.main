@@ -1,1 +1,0 @@
-int main() { int bad = 0; map<int, int> c; for (int i = 0; i < 100000; i++) { int x = randint(-5, 7); bad += x < -5 || x > 7; c[x]++; } printf("random randint bad=%d, all 13 values hit: %d\n", bad, (int)c.size() == 13); }

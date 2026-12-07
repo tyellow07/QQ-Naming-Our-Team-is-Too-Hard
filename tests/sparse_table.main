@@ -1,9 +1,0 @@
-int main() {
-  mt19937 rng(5); int bad = 0;
-  for (int it = 0; it < 5000; it++) {
-    int n = 1 + rng() % 70; vector<int> a(n); for (auto &x : a) x = (int)(rng() % 100) - 50;
-    SparseTable st; st.build(a);
-    for (int q = 0; q < 30; q++) { int l = rng() % n, r = rng() % n; if (l > r) swap(l, r); bad += st.query(l, r) != *min_element(a.begin() + l, a.begin() + r + 1); }
-  }
-  printf("ST: 150000 queries, mismatches=%d\n", bad);
-}

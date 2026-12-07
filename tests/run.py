@@ -118,9 +118,15 @@ def submask():  # 枚舉子集是一段迴圈, 包成 enumerate_submasks(n), 把
     return "void enumerate_submasks(int n) {\n" + s + "}\n"
 
 
-def godcode():
+def godcode():  # 自訂比較的 pq/sort/lambda 範例要在函式裡, 包成 cmp_demo(v, w), 回傳兩個 pq 的 top
     s = T("basic/02")
-    return s[s.index("mt19937 gen"):s.index("__builtin_popcountll")] + s[s.index("// pbds"):]
+    s = s[s.index("mt19937 gen"):s.index("__builtin_popcountll")] + s[s.index("// pbds"):]
+    i = s.index("priority_queue<int, vector<int>, Cmp> pq;")
+    j = s.index("pq2(cmp);\n") + len("pq2(cmp);\n")
+    return (s[:i] + s[j:] + "pair<int, int> cmp_demo(vector<int> &v, vector<int> &w) {\n" + s[i:j]
+            + "  for (int x : {5, 1, 9}) pq.push(x);\n"
+            "  for (int i = 0; i < (int)w.size(); i++) pq2.push(i);\n"
+            "  return {pq.top(), pq2.top()};\n}\n")
 
 
 def random_part():  # godcode 裡的亂數 (gen + randint), 不含 pbds 所以 clang 也能測

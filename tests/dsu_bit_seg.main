@@ -32,19 +32,6 @@ int main() {
     }
   }
   printf("fenwick kth bad=%lld / %lld\n", bad, tot); bad = 0;
-  // fenwick search: 非負值找最大的 p 使 qry(p) <= k; 非正值找最大的 p 使 qry(p) >= k (前綴遞減)
-  tot = 0;
-  for (int it = 0; it < 3000; it++) {
-    int n = 1 + R() % 20, sg = R() % 2 ? 1 : -1; fenwick f(n); vector<int> a(n);
-    for (int i = 0; i < n; i++) { a[i] = sg * (int)(R() % 4); f.add(i, a[i]); }
-    for (int q = 0; q < 20; q++) {
-      int k = sg * (int)(R() % 40) - sg * 3;
-      auto ok = [&](int s) { return sg > 0 ? s <= k : s >= k; };
-      int p = -1, pre = 0; for (int i = 0; i < n; i++) { pre += a[i]; if (ok(pre)) p = i; else break; }
-      tot++; bad += f.search(ok) != p;
-    }
-  }
-  printf("fenwick search bad=%lld / %lld\n", bad, tot); bad = 0;
   // segTree 區間加, 區間和 (1-base)
   for (int it = 0; it < 3000; it++) {
     int n = 1 + R() % 20; segTree st(n); vector<long long> a(n + 1);

@@ -34,6 +34,46 @@ struct KeyHasher {
 };
 typedef unordered_map<Key, int, KeyHasher> map_t;
 
+// 自訂比較: 寫好 operator< 就能直接 sort, set, map
+struct Node {
+  int a, b;
+  // a 小的在前, a 一樣時 b 大的在前
+  bool operator < (const Node& o) const {
+    return a != o.a ? a < o.a : b > o.b;
+  }
+};
+// 比較 struct: set<int, Cmp>, priority_queue 用
+struct Cmp {
+  bool operator()(int x, int y) const { return x > y; }
+};
+// priority_queue 是 cmp(x, y) 為 true 時 y 先出,
+// 和 sort 相反: 這裡 Cmp 讓小的先出
+// priority_queue<int, vector<int>, Cmp> pq;
+// lambda 寫法 (寫在 main 裡):
+// sort(v.begin(), v.end(), [&](int x, int y) {
+//   return w[x] < w[y]; });
+// auto cmp = [&](int x, int y) { return w[x] > w[y]; };
+// priority_queue<int, vector<int>, decltype(cmp)> pq(cmp);
+// 注意: 相等時一定要回傳 false (不能寫 <=), 否則 RE
+
+// 加減乘除: 分數 (分母恆正, 已約分), - * / 照 + 寫
+struct Frac {
+  long long p, q;
+  Frac(long long _p = 0, long long _q = 1) {
+    long long g = gcd(_p, _q);
+    if (_q < 0) g = -g;
+    p = _p / g, q = _q / g;
+  }
+  Frac operator + (Frac o) const {
+    return Frac(p * o.q + o.p * q, q * o.q);
+  }
+  Frac operator - () const { return Frac(-p, q); } // 負號
+  Frac& operator += (Frac o) { return *this = *this + o; }
+  bool operator < (Frac o) const {
+    return p * o.q < o.p * q;
+  }
+};
+
 // x 的二進位有幾個 1 (ll 結尾的是 long long 版)
 __builtin_popcountll(x)
 // x 從最高位往下數, 第一個 1 前面有幾個 0 (x != 0)

@@ -141,9 +141,10 @@ def pbds():
 
 
 def lca_parts():
-    s = T("tree/02")
+    s = T("tree/03")
     i = s.index("int t = 0, tt = 0;")
-    return s[:i], s[i:]  # 第一版 (全域陣列), 第二版 (lambda)
+    j = s.index("vector<int> fst(n), eul")
+    return s[:i], s[i:j], s[j:]  # 第一版 (全域陣列), 第二版 (lambda), 第三版 (歐拉序列 + 稀疏表)
 
 
 def lca1():
@@ -156,14 +157,23 @@ def lca2():
             "  for (auto [x, y] : qs) out2.push_back(lca(x, y));\n  return out2;\n}\n")
 
 
-def hld_vtree():
-    vt = T("tree/06")
+def lca3():
+    return ("vector<int> lca3Test(int n, vector<vector<int>> &E, vector<pair<int, int>> qs) {\n"
+            + lca_parts()[2] + "\n  vector<int> out3;\n"
+            "  for (auto [x, y] : qs) out3.push_back(lca(x, y));\n  return out3;\n}\n")
+
+
+def hld_vtree():  # ops 測 HLD 套線段樹: {0, x, y, v} pathAdd, {1, x, y} pathQry, {2, x} subQry
+    vt = T("tree/07")
     return ("struct HLDOut { vector<int> lcas; vector<vector<pair<int, int>>> paths;"
-            " vector<vector<int>> vts; vector<int> dfn, sz; };\n"
+            " vector<vector<int>> vts; vector<int> dfn, sz, segAns; };\n"
             "HLDOut hldTest(int n, vector<vector<int>> &E, vector<pair<int, int>> qs,"
-            " vector<vector<int>> keys) {\n" + T("tree/05") + "\n" + vt[:vt.index("//詢問")] +
+            " vector<vector<int>> keys, vector<array<int, 4>> ops) {\n" + T("tree/06") + "\n" + vt[:vt.index("//詢問")] +
             "\n  HLDOut o;\n  for (auto [x, y] : qs) o.lcas.push_back(lca(x, y)), o.paths.push_back(path(x, y));\n"
             "  for (auto &k : keys) o.vts.push_back(virTree(k));\n"
+            "  for (auto [ty, a, b, w] : ops) {\n"
+            "    if (ty == 0) pathAdd(a, b, w);\n"
+            "    else o.segAns.push_back(ty == 1 ? pathQry(a, b) : subQry(a));\n  }\n"
             "  o.dfn = dfn; o.sz = sz; return o;\n}\n")
 
 
@@ -232,10 +242,11 @@ TESTS = {
     "frac_prog": ("", ["other/02"], {}),
     "parallel_bs": ("const int MXN = 2005;", ["other/09"], {}),
     "string": ("", ["string/%02d" % i for i in range(1, 9)], {}),
-    "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/04"], {}),
+    "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/05"], {}),
     "euler_tour": ("const int N = 2005; vector<int> g[N];", ["tree/01"], {}),
-    "lca_hld_vtree": ("const int MAXN = 3005;", [lca1, lca2, hld_vtree], {}),
-    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/04", "tree/03"], {}),
+    "tree_flat": ("const int N = 2005; vector<int> g[N];", ["datastructure/02", "tree/01", "tree/02"], {}),
+    "lca_hld_vtree": ("const int MAXN = 3005;", [lca1, lca2, lca3, "datastructure/05", hld_vtree], {}),
+    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/04", "tree/04"], {}),
 }
 
 

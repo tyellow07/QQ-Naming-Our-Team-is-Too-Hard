@@ -30,8 +30,6 @@ auto lca = [&](int x, int y) {
   return dep[x] < dep[y] ? x : y;
 };
 // 路徑 x-y 拆成 O(log n) 段 dfn 區間 [l, r]
-// 線段樹開在 dfn 上
-// 子樹 x 是 [dfn[x], dfn[x] + sz[x] - 1]
 auto path = [&](int x, int y) {
   vector<pair<int, int>> res;
   while (top[x] != top[y]) {
@@ -42,4 +40,18 @@ auto path = [&](int x, int y) {
   if (dep[x] > dep[y]) swap(x, y);
   res.push_back({dfn[x], dfn[y]});
   return res;
+};
+// 套線段樹 (Segment Tree, 1-base): 點 x 在 dfn[x]
+// 有初始值: seg.arr[dfn[x]] = a[x]; seg.build();
+segTree seg(n);
+auto pathQry = [&](int x, int y) {
+  int s = 0;
+  for (auto [l, r] : path(x, y)) s += seg.query(l, r);
+  return s;
+};
+auto pathAdd = [&](int x, int y, int v) {
+  for (auto [l, r] : path(x, y)) seg.update(l, r, v);
+};
+auto subQry = [&](int x) {
+  return seg.query(dfn[x], dfn[x] + sz[x] - 1);
 };

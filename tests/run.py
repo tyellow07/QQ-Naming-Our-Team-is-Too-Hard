@@ -46,7 +46,7 @@ def sub1(s, a, b):
 
 # ---------- 需要包裝的模板 (片段包成函式、main 改名...) ----------
 def lichao():
-    s = T("datastructure/07")
+    s = T("datastructure/08")
     i = s.index("\nauto add") + 1
     local = "\n".join(l for l in s[i:].split("\n") if not l.startswith("//Seg"))
     return s[:i], local  # 全域部分, 要貼進 main 的部分
@@ -114,7 +114,7 @@ def ternary():
 
 
 def submask():  # 枚舉子集是一段迴圈, 包成 enumerate_submasks(n), 把每組 (mask, s) 記下來
-    s = sub1(T("other/02"), "// 在這裡處理 (mask, s)", "got.push_back({mask, s});")
+    s = sub1(T("other/03"), "// 在這裡處理 (mask, s)", "got.push_back({mask, s});")
     return "void enumerate_submasks(int n) {\n" + s + "}\n"
 
 
@@ -179,12 +179,13 @@ TESTS = {
     "godcode": ("", [godcode], {"clang": False}),
     "pbds": ("", [pbds], {"clang": False}),
     "random": ("", [random_part], {}),
-    "dsu_bit_seg": ("", ["datastructure/01", "datastructure/02", "datastructure/05", "datastructure/08"], {}),
-    "min_count_seg": ("const int MXN = 40;", ["datastructure/06"], {}),
+    "dsu_bit_seg": ("", ["datastructure/01", "datastructure/02", "datastructure/05", "datastructure/09"], {}),
+    "dyn_seg": ("const int MXN = 2005;", ["datastructure/06"], {}),
+    "min_count_seg": ("const int MXN = 40;", ["datastructure/07"], {}),
     "lichao": ("", [lambda: lichao()[0]], {"sub": {"/*LICHAO_LOCAL*/": lambda: lichao()[1]}}),
     "bit2d": ("", ["datastructure/04"], {}),
     "sparse_table": ("const int MXN = 2005;", ["datastructure/03"], {}),
-    "treap": ("const int MXN = 200005;", ["datastructure/09"], {}),
+    "treap": ("const int MXN = 200005;", ["datastructure/10"], {}),
     "digit_dp": ("const int MXN_BIT = 20, PRE_NUM = 60;", ["dynamicprogramming/02"], {}),
     "p_median": ("int N, P, m; long long arr[20], d[20][20], dp[20][20]; int r[20][20];", ["dynamicprogramming/05"], {}),
     "sos_subset": ('#define MODE(x, s) (((x) & (s)) == (x))\n#define NAME "subset-sum + submask enum"',
@@ -225,15 +226,16 @@ TESTS = {
     "sieve": ("", ["math/03"], {}),
     "gauss": ("", ["math/07"], {}),
     "cdq_debruijn_xorshift_ternary": ("const int MXN = 3005, N = 23;",
-                                      ["other/07", "other/06", "other/03", ternary], {}),
-    "mo": ("const int MXN = 2005;", ["other/05"], {}),
+                                      ["other/08", "other/07", "other/04", ternary], {}),
+    "mo": ("const int MXN = 2005;", ["other/06"], {}),
     "submask": ("vector<pair<int, int>> got;", [submask], {}),
-    "parallel_bs": ("const int MXN = 2005;", ["other/08"], {}),
+    "frac_prog": ("", ["other/02"], {}),
+    "parallel_bs": ("const int MXN = 2005;", ["other/09"], {}),
     "string": ("", ["string/%02d" % i for i in range(1, 9)], {}),
     "dsu_on_tree": ("const int MXN = 2005; vector<int> edge[MXN];", ["tree/04"], {}),
     "euler_tour": ("const int N = 2005; vector<int> g[N];", ["tree/01"], {}),
     "lca_hld_vtree": ("const int MAXN = 3005;", [lca1, lca2, hld_vtree], {}),
-    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/03", "tree/03"], {}),
+    "tree_hash": ("const int MXN = 2005; vector<int> E[MXN];", ["other/04", "tree/03"], {}),
 }
 
 

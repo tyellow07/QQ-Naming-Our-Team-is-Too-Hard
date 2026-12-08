@@ -53,19 +53,12 @@ struct segTree {
     push(id, l, r);
     if (ql <= l && r <= qr) return seg[id];
     int mid = (l + r) >> 1;
-    int ans1 = 0, ans2 = 0;
-    bool f1 = 0, f2 = 0;
-    if (ql <= mid) {
-      ans1 = query(cl(id), l, mid, ql, qr);
-      f1 = 1;
-    }
-    if (qr > mid) {
-      ans2 = query(cr(id), mid + 1, r, ql, qr);
-      f2 = 1;
-    }
-    if (f1 && f2) return ans1 + ans2;
-    if (f1) return ans1;
-    return ans2;
+    if (qr <= mid)
+      return query(cl(id), l, mid, ql, qr);
+    if (ql > mid)
+      return query(cr(id), mid + 1, r, ql, qr);
+    return query(cl(id), l, mid, ql, qr) +
+           query(cr(id), mid + 1, r, ql, qr);
   }
   void build() { build(1, 1, n); }
   int query(int ql, int qr) {

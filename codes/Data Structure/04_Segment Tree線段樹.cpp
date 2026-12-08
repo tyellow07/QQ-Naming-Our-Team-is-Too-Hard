@@ -1,4 +1,3 @@
-
 struct segTree {
 #define cl(x) (x << 1)
 #define cr(x) ((x << 1) | 1)
@@ -24,9 +23,7 @@ struct segTree {
     int mid = (l + r) >> 1;
     push(cl(id), l, mid);
     push(cr(id), mid + 1, r);
-    int a = seg[cl(id)];
-    int b = seg[cr(id)];
-    seg[id] = a + b;
+    seg[id] = seg[cl(id)] + seg[cr(id)];
   }
   void build(int id, int l, int r) {
     if (l == r) {
@@ -54,9 +51,7 @@ struct segTree {
   }
   int query(int id, int l, int r, int ql, int qr) {
     push(id, l, r);
-    if (ql <= l && r <= qr) {
-      return seg[id];
-    }
+    if (ql <= l && r <= qr) return seg[id];
     int mid = (l + r) >> 1;
     int ans1 = 0, ans2 = 0;
     bool f1 = 0, f2 = 0;
@@ -68,10 +63,8 @@ struct segTree {
       ans2 = query(cr(id), mid + 1, r, ql, qr);
       f2 = 1;
     }
-    if (f1 && f2)
-      return ans1 + ans2;
-    if (f1)
-      return ans1;
+    if (f1 && f2) return ans1 + ans2;
+    if (f1) return ans1;
     return ans2;
   }
   void build() { build(1, 1, n); }

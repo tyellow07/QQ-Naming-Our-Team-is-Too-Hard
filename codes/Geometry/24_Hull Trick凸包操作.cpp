@@ -8,9 +8,8 @@ struct Convex {
     auto it = max_element(A.begin(), A.end());
     L.assign(A.begin(), it + 1);
     U.assign(it, A.end()), U.push_back(A[0]);
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
       V.push_back(A[(i + 1) % n] - A[i]);
-    }
   }
   template<class F>
   int inside(Pt p, const vector<Pt> &h, F f) {

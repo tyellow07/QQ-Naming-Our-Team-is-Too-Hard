@@ -7,9 +7,8 @@ auto virTree = [&](vector<int> key) {
   };
   sort(key.begin(), key.end(), cmp);
   auto res = vector<int>(key.begin(), key.end());
-  for (int i = 1; i < key.size(); ++i) {
+  for (int i = 1; i < key.size(); ++i)
     res.push_back(lca(key[i - 1], key[i]));
-  }
   sort(res.begin(), res.end(), cmp);
   res.erase(unique(res.begin(), res.end()),
             res.end());
@@ -20,6 +19,5 @@ for (int i = 1; i < ret.size(); ++i) {
   int LCA = lca(ret[i - 1], ret[i]);
   // 2. LCA -> ret[i] 是一條virTree的邊
   query(LCA, ret[i]);
-  //query : 路徑詢問
-  //且會全部算到
+  // query: 路徑詢問, 會全部算到
 }

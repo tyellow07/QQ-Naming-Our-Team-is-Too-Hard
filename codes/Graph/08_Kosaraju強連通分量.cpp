@@ -29,8 +29,6 @@ struct Scc {
     reverse(vec.begin(), vec.end());
     fill(vst, vst + n + 1, 0);
     for (auto v : vec)
-      if (!vst[v]) {
-        rDFS(v); nScc++;
-      }
+      if (!vst[v]) rDFS(v), nScc++;
   }
 };

@@ -17,10 +17,8 @@ auto dfsa = [&](auto &&self, int x, int f,
   dfn[x] = ++t;
   top[x] = now;
   if (son[x]) self(self, son[x], x, now);
-  for (auto u : E[x]) {
-    if (u == f || u == son[x]) continue;
-    self(self, u, x, u);
-  }
+  for (auto u : E[x])
+    if (u != f && u != son[x]) self(self, u, x, u);
 };
 dfs(dfs, 1, 1);
 dfsa(dfsa, 1, 1, 1);

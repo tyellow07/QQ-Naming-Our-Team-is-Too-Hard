@@ -4,10 +4,8 @@
 map<vector<int>, int> id;
 int dfs(int x, int f) {
   vector<int> s;
-  for (int u : E[x]) {
-    if (u == f) continue;
-    s.push_back(dfs(u, x));
-  }
+  for (int u : E[x])
+    if (u != f) s.push_back(dfs(u, x));
   sort(s.begin(), s.end());
   if (!id.count(s)) id[s] = id.size();
   return id[s];
@@ -15,9 +13,7 @@ int dfs(int x, int f) {
 // 方法 2: hash, 要 Other 的 XOR Shift 的 shift
 ull hashDfs(int x, int f) {
   ull ret = 1; // 需要常數
-  for (int u : E[x]) {
-    if (u == f) continue;
-    ret += shift(hashDfs(u, x));
-  }
+  for (int u : E[x])
+    if (u != f) ret += shift(hashDfs(u, x));
   return ret;
 }

@@ -5,9 +5,8 @@ double SectorArea(Pt a, Pt b, double r) {
   return r * r * atan2(abs(a ^ b), a * b) / 2;
 }
 double CircleTriangle(Pt a, Pt b, double r) {
-  if (sgn(abs(a) - r) <= 0 and sgn(abs(b) - r) <= 0) {
+  if (sgn(abs(a) - r) <= 0 and sgn(abs(b) - r) <= 0)
     return abs(a ^ b) / 2;
-  }
   if (abs(a) > abs(b)) swap(a, b);
   auto I = CircleLineInter({{}, r}, {a, b});
   I.erase(remove_if(I.begin(), I.end(), [&](Pt x) {

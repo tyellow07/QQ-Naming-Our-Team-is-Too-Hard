@@ -22,9 +22,7 @@ struct pSeg {
     ver.push_back(build(0, n - 1));
   }
   int qry(node* now, int l, int r, int ql, int qr) {
-    if (ql <= l && r <= qr) {
-      return now->v;
-    }
+    if (ql <= l && r <= qr) return now->v;
     int mid = (l + r) / 2, ret = 0;
     if (ql <= mid) ret += qry(now->l, l, mid, ql, qr);
     if (qr > mid)

@@ -1,4 +1,5 @@
-const long long inf = numeric_limits<long long>::max() / 2;
+const long long inf =
+  numeric_limits<long long>::max() / 2;
 struct Line {
   // y = ax + b
   long long a{0}, b{-inf};
@@ -32,8 +33,10 @@ struct Seg {
     return y;
   }
 };
-auto add = [&](Line g, int ql, int qr) { //新增線段 [ql, qr)
-  auto find = [&](auto &&self, Seg * now, int l, int r) -> void {
+//新增線段 [ql, qr)
+auto add = [&](Line g, int ql, int qr) {
+  auto find = [&](auto &&self, Seg * now,
+                  int l, int r) -> void {
     if (ql <= l && r <= qr) {
       now->add(g);
       return;

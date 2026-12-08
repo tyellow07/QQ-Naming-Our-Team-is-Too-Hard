@@ -32,13 +32,15 @@ struct MMC {
     for (int i = 0; i < n; i++) {
       double avg = -inf;
       for (int k = 0; k < n; k++) {
-        if (d[n][i] < inf - eps) avg = max(avg, (d[n][i] - d[k][i]) / (n - k));
+        if (d[n][i] < inf - eps) avg = max(avg,
+            (d[n][i] - d[k][i]) / (n - k));
         else avg = max(avg, inf);
       }
       if (avg < mmc) tie(mmc, st) = tie(avg, i);
     }
     if (st == -1) return inf; // 沒有環
-    memset(vst, 0, sizeof(vst)); edgeID.clear(); cycle.clear(); rho.clear();
+    memset(vst, 0, sizeof(vst));
+    edgeID.clear(); cycle.clear(); rho.clear();
     for (int i = n; !vst[st]; st = prv[i--][st]) {
       vst[st]++;
       edgeID.push_back(prve[i][st]);

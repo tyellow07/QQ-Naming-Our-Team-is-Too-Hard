@@ -2,7 +2,9 @@ struct Cir {
   Pt o;
   ld r;
   // p 在圓內或圓上
-  bool inside(Pt p) { return sgn(abs(p - o) - r) <= 0; }
+  bool inside(Pt p) {
+    return sgn(abs(p - o) - r) <= 0;
+  }
 };
 // 兩圓相離或外切 (沒有重疊面積)
 bool disjunct(const Cir &a, const Cir &b) {

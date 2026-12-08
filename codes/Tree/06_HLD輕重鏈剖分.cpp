@@ -1,7 +1,8 @@
 int t = 0;
 vector<int> dep(n + 1), p(n + 1), sz(n + 1);
 vector<int> dfn(n + 1), son(n + 1);
-auto dfs = [&](auto &&self, int x, int f, int d = 0) -> void {
+auto dfs = [&](auto &&self, int x, int f,
+               int d = 0) -> void {
   ++sz[x], dep[x] = d, p[x] = f;
   for (auto u : E[x]) {
     if (u == f) continue;
@@ -11,7 +12,8 @@ auto dfs = [&](auto &&self, int x, int f, int d = 0) -> void {
   }
 };
 vector<int> top(n + 1);
-auto dfsa = [&](auto &&self, int x, int f, int now) -> void {
+auto dfsa = [&](auto &&self, int x, int f,
+                int now) -> void {
   dfn[x] = ++t;
   top[x] = now;
   if (son[x]) self(self, son[x], x, now);

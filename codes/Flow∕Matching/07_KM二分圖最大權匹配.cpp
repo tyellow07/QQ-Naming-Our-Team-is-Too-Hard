@@ -7,7 +7,10 @@ struct KM { // max weight, for min negate the weights
     for (int i = 1; i <= n; i++)
       fill(g[i], g[i] + n + 1, 0);
   }
-  void addEdge(int x, int y, long long w) { g[x][y] = w; } //左邊的集合節點x連邊右邊集合節點y權重為w
+  //左邊的集合節點x連邊右邊集合節點y權重為w
+  void addEdge(int x, int y, long long w) {
+    g[x][y] = w;
+  }
   void augment(int y) {
     for (int x, z; y; y = z)
       x = pa[y], z = mx[x], my[y] = x, mx[x] = y;
@@ -45,8 +48,9 @@ struct KM { // max weight, for min negate the weights
     fill(mx, mx + n + 1, 0); fill(my, my + n + 1, 0);
     fill(ly, ly + n + 1, 0);
     fill(lx, lx + n + 1, -INF);
-    for (int x = 1; x <= n; ++x) for (int y = 1; y <= n; ++y) // 1-base
-      lx[x] = max(lx[x], g[x][y]);
+    for (int x = 1; x <= n; ++x) // 1-base
+      for (int y = 1; y <= n; ++y)
+        lx[x] = max(lx[x], g[x][y]);
     for (int x = 1; x <= n; ++x) bfs(x);
     long long ans = 0;
     for (int y = 1; y <= n; ++y) ans += g[my[y]][y];

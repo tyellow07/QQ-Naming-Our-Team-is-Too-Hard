@@ -10,7 +10,8 @@ int PtSide(Pt p, Line L) {
 }
 // p 在線段 L 上 (含端點)
 bool PtOnSeg(Pt p, Line L) {
-  return PtSide(p, L) == 0 and sgn((p - L.a) * (p - L.b)) <= 0;
+  return PtSide(p, L) == 0 and
+         sgn((p - L.a) * (p - L.b)) <= 0;
 }
 // p 投影到直線 l 上的點 (垂足)
 Pt proj(Pt p, Line l) {

@@ -1,12 +1,14 @@
 // Area[i]: 至少被 i 個多邊形蓋住的面積
 // 多邊形要逆時針 (可以不是凸的)
-vector<double> PolyUnion(const vector<vector<Pt>> &P) {
+vector<double> PolyUnion(
+    const vector<vector<Pt>> &P) {
   const int n = P.size();
   vector<double> Area(n + 1);
   vector<Line> Ls;
   for (int i = 0; i < n; i++)
     for (int j = 0; j < P[i].size(); j++)
-      Ls.push_back({P[i][j], P[i][(j + 1) % P[i].size()]});
+      Ls.push_back({P[i][j],
+                    P[i][(j + 1) % P[i].size()]});
   auto cmp = [&](Line &l, Line &r) {
     Pt u = l.b - l.a, v = r.b - r.a;
     if (argcmp(u, v)) return true;
@@ -22,14 +24,18 @@ vector<double> PolyUnion(const vector<vector<Pt>> &P) {
       if (sgn((L.a - L.b) ^ (c - d)) != 0) {
         int s1 = PtSide(c, L) == 1;
         int s2 = PtSide(d, L) == 1;
-        if (s1 ^ s2) event.emplace_back(LineInter(L, {c, d}), s1 ? 1 : -1);
-      } else if (PtSide(c, L) == 0 and sgn((L.a - L.b) * (c - d)) > 0) {
+        if (s1 ^ s2) event.emplace_back(
+            LineInter(L, {c, d}), s1 ? 1 : -1);
+      } else if (PtSide(c, L) == 0 and
+                 sgn((L.a - L.b) * (c - d)) > 0) {
         event.emplace_back(c, 2);
         event.emplace_back(d, -2);
       }
     }
-    sort(event.begin(), event.end(), [&](auto i, auto j) {
-      return (L.a - i.first) * (L.a - L.b) < (L.a - j.first) * (L.a - L.b);
+    sort(event.begin(), event.end(),
+         [&](auto i, auto j) {
+      return (L.a - i.first) * (L.a - L.b) <
+             (L.a - j.first) * (L.a - L.b);
     });
     int cov = 0, tag = 0;
     Pt lst{0, 0};
@@ -43,7 +49,8 @@ vector<double> PolyUnion(const vector<vector<Pt>> &P) {
       lst = p;
     }
   }
-  for (int i = n - 1; i >= 0; i--) Area[i] += Area[i + 1];
+  for (int i = n - 1; i >= 0; i--)
+    Area[i] += Area[i + 1];
   for (int i = 1; i <= n; i++) Area[i] /= 2;
   return Area;
 };

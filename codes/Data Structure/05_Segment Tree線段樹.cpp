@@ -38,7 +38,8 @@ struct segTree {
     build(cr(id), mid + 1, r);
     pull(id, l, r);
   }
-  void update(int id, int l, int r, int ql, int qr, int v) {
+  void update(int id, int l, int r, int ql, int qr,
+              int v) {
     push(id, l, r);
     if (ql <= l && r <= qr) {
       tag[id] += v;
@@ -74,6 +75,10 @@ struct segTree {
     return ans2;
   }
   void build() { build(1, 1, n); }
-  int query(int ql, int qr) { return query(1, 1, n, ql, qr); }
-  void update(int ql, int qr, int val) { update(1, 1, n, ql, qr, val); }
+  int query(int ql, int qr) {
+    return query(1, 1, n, ql, qr);
+  }
+  void update(int ql, int qr, int val) {
+    update(1, 1, n, ql, qr, val);
+  }
 };

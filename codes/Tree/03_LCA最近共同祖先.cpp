@@ -19,7 +19,9 @@ void init() {
     }
   }
 }
-bool isanc(int u, int v) { return (in[u] <= in[v] && out[v] <= out[u]); }
+bool isanc(int u, int v) {
+  return (in[u] <= in[v] && out[v] <= out[u]);
+}
 int lca(int a, int b) {
   if (isanc(a, b)) return a;
   if (isanc(b, a)) return b;
@@ -31,12 +33,11 @@ int lca(int a, int b) {
   return anc[a][0];
 }
 
-
-
 int t = 0, tt = 0;
 vector<int> dfn(n), in(n), out(n), dep(n);
 vector anc(n, vector<int>(20));
-auto pdfs = [&](auto &&self, int x, int f, int d = 0) -> void {
+auto pdfs = [&](auto &&self, int x, int f,
+                int d = 0) -> void {
   in[x] = ++t;
   anc[x][0] = f;
   dep[x] = d;
@@ -64,7 +65,6 @@ auto lca = [&](int x, int y) {
   }
   return anc[x][0];
 };
-
 
 // 歐拉序列 LCA: O(n log n) 預處理, O(1) 查詢
 vector<int> fst(n), eul, dep(n);

@@ -4,7 +4,9 @@ vector<Pt> Minkowski(vector<Pt> P, vector<Pt> Q) {
     return Pt{a.y, a.x} < Pt{b.y, b.x};
   };
   auto reorder = [&](auto &R) {
-    rotate(R.begin(), min_element(R.begin(), R.end(), cmp), R.end());
+    rotate(R.begin(),
+           min_element(R.begin(), R.end(), cmp),
+           R.end());
     R.push_back(R[0]), R.push_back(R[1]);
   };
   const int n = P.size(), m = Q.size();

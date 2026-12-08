@@ -9,9 +9,13 @@ struct MaxClique {  // 0-base
       v[i].reset();
     }
   }
-  void addEdge(int a, int b) { v[a][b] = v[b][a] = 1; }
+  void addEdge(int a, int b) {
+    v[a][b] = v[b][a] = 1;
+  }
   int popcount(const Int& val) { return val.count(); }
-  int lowbit(const Int& val) { return val._Find_first(); }
+  int lowbit(const Int& val) {
+    return val._Find_first();
+  }
   int ans, stk[MXN];
   int id[MXN], di[MXN], deg[MXN];
   Int cans;
@@ -19,7 +23,8 @@ struct MaxClique {  // 0-base
     if (elem_num > ans) {
       ans = elem_num;
       cans.reset();
-      for (int i = 0; i < elem_num; i++) cans[id[stk[i]]] = 1;
+      for (int i = 0; i < elem_num; i++)
+        cans[id[stk[i]]] = 1;
     }
     int potential = elem_num + popcount(candi);
     if (potential <= ans) return;
@@ -30,7 +35,8 @@ struct MaxClique {  // 0-base
       candi[next] = !candi[next];
       smaller_candi[next] = !smaller_candi[next];
       potential--;
-      if (next == pivot || (smaller_candi & linkto[next]).count()) {
+      if (next == pivot ||
+          (smaller_candi & linkto[next]).count()) {
         stk[elem_num] = next;
         maxclique(elem_num + 1, candi & linkto[next]);
       }
@@ -41,7 +47,9 @@ struct MaxClique {  // 0-base
       id[i] = i;
       deg[i] = v[i].count();
     }
-    sort(id, id + n, [&](int id1, int id2) { return deg[id1] > deg[id2]; });
+    sort(id, id + n, [&](int id1, int id2) {
+      return deg[id1] > deg[id2];
+    });
     for (int i = 0; i < n; i++) di[id[i]] = i;
     for (int i = 0; i < n; i++)
       for (int j = 0; j < n; j++)

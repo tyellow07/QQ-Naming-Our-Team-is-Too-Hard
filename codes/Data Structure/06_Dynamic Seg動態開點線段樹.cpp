@@ -16,8 +16,13 @@ struct DynSeg {
     if (!x || qr < l || r < ql) return 0;
     if (ql <= l && r <= qr) return sum[x];
     int m = (l + r) >> 1;
-    return qry(lc[x], l, m, ql, qr) + qry(rc[x], m + 1, r, ql, qr);
+    return qry(lc[x], l, m, ql, qr) +
+           qry(rc[x], m + 1, r, ql, qr);
   }
-  void add(int p, long long v) { upd(root, L, R, p, v); }
-  long long qry(int l, int r) { return qry(root, L, R, l, r); }
+  void add(int p, long long v) {
+    upd(root, L, R, p, v);
+  }
+  long long qry(int l, int r) {
+    return qry(root, L, R, l, r);
+  }
 };

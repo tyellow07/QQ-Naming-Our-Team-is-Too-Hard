@@ -19,7 +19,8 @@ struct fenwick {
   int find(int k) {
     int sum = 0, pos = 0;
     for (int i = __lg(n); i >= 0; i--) {
-      if (pos + (1 << i) < n && sum + v[pos + (1 << i)] < k) {
+      if (pos + (1 << i) < n &&
+          sum + v[pos + (1 << i)] < k) {
         sum += v[pos + (1 << i)];
         pos += (1 << i);
       }

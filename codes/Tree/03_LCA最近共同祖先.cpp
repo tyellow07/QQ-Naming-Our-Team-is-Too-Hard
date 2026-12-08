@@ -81,10 +81,13 @@ auto edfs = [&](auto &&self, int x, int f) -> void {
 edfs(edfs, 0, 0);
 int m = eul.size(), lg = __lg(m) + 1;
 vector sp(lg, eul);
-auto mn = [&](int a, int b) { return dep[a] < dep[b] ? a : b; };
+auto mn = [&](int a, int b) {
+  return dep[a] < dep[b] ? a : b;
+};
 for (int k = 1; k < lg; k++)
   for (int i = 0; i + (1 << k) <= m; i++)
-    sp[k][i] = mn(sp[k - 1][i], sp[k - 1][i + (1 << (k - 1))]);
+    sp[k][i] = mn(sp[k - 1][i],
+                  sp[k - 1][i + (1 << (k - 1))]);
 auto lca = [&](int x, int y) {
   int l = fst[x], r = fst[y];
   if (l > r) swap(l, r);

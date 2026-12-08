@@ -18,7 +18,6 @@ python3 build.py
 | --- | --- |
 | `Codebook-setup.tex` | 學校、隊名、總頁數、欄數、橫/直版、字型、程式碼樣式 |
 | `Codebook.tex` | 主文件 |
-| `logo.png` | 頁首隊名右邊的 logo |
 | `build.py` | `SECTION_ORDER` 設定大章節排序，產生 `list.tex` 並編譯 |
 | `codes/<章節>/` | 所有程式碼 |
 | `.gitignore` | 白名單：只追蹤列出的檔案，新增頂層檔案要加進去 |

@@ -1,4 +1,5 @@
-// 凸包操作: A 要是 Hull() 的結果, 查詢 O(log n)
+// 凸包查詢 O(log n): 點在內部、切線、直線穿過的邊
+// A 要是 Hull() 的結果
 struct Convex {
   int n;
   vector<Pt> A, V, L, U;

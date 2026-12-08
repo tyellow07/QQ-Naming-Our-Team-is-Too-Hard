@@ -9,11 +9,9 @@
 // 寫在 main 裡: 太接近 0 的浮點數直接當 0, 比較快
 __builtin_ia32_ldmxcsr(
     __builtin_ia32_stmxcsr() | 0x8040);
-
 // 開檔: 從 input.txt 讀, 輸出到 output.txt
 freopen("input.txt", "r", stdin);
 freopen("output.txt", "w", stdout);
-
 // 亂數產生器 (要 64 位元的亂數改用 mt19937_64)
 mt19937 gen(chrono::steady_clock::now()
     .time_since_epoch().count());
@@ -21,10 +19,8 @@ mt19937 gen(chrono::steady_clock::now()
 int randint(int l, int r) {
   return uniform_int_distribution<int>(l, r)(gen);
 }
-
 // 程式目前跑了幾秒 (卡時間用)
 #define SECs ((double)clock() / CLOCKS_PER_SEC)
-
 // pair 當 unordered_map 的 key: 要自己寫 hash
 typedef pair<int, int> Key;
 struct KeyHasher {
@@ -33,7 +29,6 @@ struct KeyHasher {
   }
 };
 typedef unordered_map<Key, int, KeyHasher> map_t;
-
 struct Node {
   int a, b;
   bool operator < (const Node& o) const {
@@ -52,7 +47,6 @@ sort(v.begin(), v.end(), [&](int x, int y) {
 auto cmp = [&](int x, int y) { return w[x] > w[y]; };
 priority_queue<int, vector<int>, decltype(cmp)>
   pq2(cmp);
-
 struct Frac {
   long long p, q;
   Frac(long long _p = 0, long long _q = 1) {
@@ -71,7 +65,6 @@ struct Frac {
     return p * o.q < o.p * q;
   }
 };
-
 // x 的二進位有幾個 1 (ll 結尾的是 long long 版)
 __builtin_popcountll(x)
 // x 從最高位往下數, 第一個 1 前面有幾個 0 (x != 0)
@@ -82,7 +75,6 @@ __builtin_parityll(x)
 __builtin_mul_overflow(a, b, &h)
 // a + b 溢位回傳 true, 結果存在 h
 __builtin_add_overflow(a, b, &h)
-
 // pbds: 可以查第 k 小和排名的 set
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>

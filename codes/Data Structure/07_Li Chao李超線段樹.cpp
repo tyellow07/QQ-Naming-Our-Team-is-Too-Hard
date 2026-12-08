@@ -7,7 +7,6 @@ struct Line {
     return a * x + b;
   }
 };
-
 struct Seg {
   int l, r;
   Seg *ls{}, *rs{};

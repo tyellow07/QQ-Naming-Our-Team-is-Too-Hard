@@ -5,7 +5,6 @@ struct pt {
   T x, y;
   pt(T _x, T _y) : x(_x), y(_y) {}
   pt() : x(0), y(0) {}
-
   pt operator * (T c) const {
     return pt(x * c, y * c);
   }
@@ -25,7 +24,6 @@ struct pt {
   T operator ^ (pt a) const {
     return x * a.y - y * a.x;
   }
-
   bool operator < (pt a) const {
     return x < a.x || (x == a.x && y < a.y);
   }
@@ -69,14 +67,12 @@ Pt rotate(Pt u, ld a) { // 逆時針轉 a 弧度
   Pt v{sin(a), cos(a)};
   return {u ^ v, u * v};
 }
-
 istream &operator>>(istream &s, Pt &a) {
   return s >> a.x >> a.y;
 }
 ostream &operator<<(ostream &s, const Pt &a) {
   return s << "(" << a.x << ", " << a.y << ")";
 }
-
 bool collinearity(Pt a, Pt b, Pt c) {  // 三點共線
   return sgn((b - a) ^ (c - a)) == 0;
 }

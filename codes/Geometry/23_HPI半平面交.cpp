@@ -1,3 +1,6 @@
+// 半平面交: 每條線 a->b 的左邊是半平面
+// 回傳交集的邊 (逆時針), 相鄰兩條的交點是頂點
+// 空集合或無界都回傳 {}: 先加一個大框就不會無界
 bool cover(Line L, Line P, Line Q) {
   // PtSide(LineInter(P, Q), L) <= 0 或 P, Q 平行
   // 整數座標 (|x| <= 4e7) 用 __int128 才精確
@@ -8,9 +11,6 @@ bool cover(Line L, Line P, Line Q) {
   __int128 c2 = L.dir() ^ P.dir();
   return sgn(v * c1 + u * c2) * sgn(v) <= 0;
 }
-// 半平面交: 每條線 a->b 的左邊是半平面
-// 回傳交集的邊 (逆時針), 相鄰兩條的交點是頂點
-// 空集合或無界都回傳 {}: 先加一個大框就不會無界
 vector<Line> HPI(vector<Line> P) {
   sort(P.begin(), P.end(), [&](Line l, Line m) {
     if (argcmp(l.dir(), m.dir())) return true;

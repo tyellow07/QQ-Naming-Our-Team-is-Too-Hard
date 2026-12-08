@@ -1,4 +1,5 @@
 // 旋轉掃描線 O(n^2 log n), 不能有三點共線或重複點
+// 用途: 最大/最小面積三角形、直線兩側各有幾個點
 // 方向 d 逆時針轉一圈, id 一直是點依 d ^ P[k] 排序
 // (到方向 d 直線的有向距離), pos[k]: k 在 id 的位置
 void RotatingSweep(const vector<Pt> &P) {

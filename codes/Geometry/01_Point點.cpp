@@ -1,3 +1,4 @@
+// 點和向量 (Pt = pt<ld>), 其他幾何模板都要用
 using ld = long double;
 template<class T>
 struct pt {

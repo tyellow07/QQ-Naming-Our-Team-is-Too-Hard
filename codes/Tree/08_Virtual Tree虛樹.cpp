@@ -1,6 +1,5 @@
-//求關鍵點的虛樹
-//thm1 : 照dfn (dfs序) 排序後的 "相鄰點"
-//求lca可求出全點對的lca
+// 虛樹: 關鍵點 + 兩兩的 lca (dfn, lca 用 HLD 的)
+// 照 dfn 排序後, 相鄰兩點的 lca 就包含全部的 lca
 auto virTree = [&](vector<int> key) {
   auto cmp = [&](int a, int b) {
     return dfn[a] < dfn[b];
@@ -12,12 +11,12 @@ auto virTree = [&](vector<int> key) {
   sort(res.begin(), res.end(), cmp);
   res.erase(unique(res.begin(), res.end()),
             res.end());
-  return res; // res : 全點對lca集 + 關鍵點集
+  return res; // 照 dfn 排序
 };
-//詢問
+// 詢問: ret = virTree(key)
 for (int i = 1; i < ret.size(); ++i) {
   int LCA = lca(ret[i - 1], ret[i]);
-  // 2. LCA -> ret[i] 是一條virTree的邊
+  // LCA -> ret[i] 是虛樹的一條邊
   query(LCA, ret[i]);
   // query: 路徑詢問, 會全部算到
 }

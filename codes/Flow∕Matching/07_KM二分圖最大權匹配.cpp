@@ -7,7 +7,7 @@ struct KM { // max weight, for min negate the weights
     for (int i = 1; i <= n; i++)
       fill(g[i], g[i] + n + 1, 0);
   }
-  //左邊的集合節點x連邊右邊集合節點y權重為w
+  // 左邊的集合節點x連邊右邊集合節點y權重為w
   void addEdge(int x, int y, long long w) {
     g[x][y] = w;
   }

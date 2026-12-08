@@ -32,7 +32,7 @@ struct pSeg {
   node* upd(node* prv, int l, int r, int p, int v) {
     node* x = new node();
     if (l == r) {
-      x->v = prv->v + v; //累加
+      x->v = prv->v + v; // 累加
       return x;
     }
     int mid = (l + r) / 2;
@@ -49,8 +49,8 @@ struct pSeg {
   void addver(int p, int v) {
     ver.push_back(upd(ver.back(), 0, n - 1, p, v));
   }
-  //(a, b] kth //用segTree統計出現次數 //版本當區間
-  //第 i 個版本為前 區間 [0, i] 有統計
+  // (a, b] kth // 用segTree統計出現次數 // 版本當區間
+  // 第 i 個版本為前 區間 [0, i] 有統計
   int query(node* a, node* b, int l, int r, int k) {
     if (l == r) return l;
     int mid = (l + r) / 2;

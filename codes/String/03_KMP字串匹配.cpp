@@ -1,17 +1,17 @@
-//pi[i] = 最大的 k 使得 s[0...(k-1)] = s[i-(k-1)...i]
+// pi[i] = 最大的 k 使得 s[0...(k-1)] = s[i-(k-1)...i]
 vector<int> prefunc(const string& s) {
   int n = s.size();
   vector<int> pi(n);
   for (int i = 1, j = 0; i < n; ++i) {
     j = pi[i - 1];
-    //取次小LCP
+    // 取次小LCP
     while (j && s[j] != s[i]) j = pi[j - 1];
     if (s[j] == s[i]) ++j;
     pi[i] = j;
   }
   return pi;
 }
-//找 s 在 str 中出現的所有位子
+// 找 s 在 str 中出現的所有位置
 vector<int> kmp(string str, string s) {
   vector<int> nxt = prefunc(s);
   vector<int> ans;

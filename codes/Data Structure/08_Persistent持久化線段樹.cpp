@@ -51,12 +51,12 @@ struct pSeg {
   }
   //(a, b] kth //用segTree統計出現次數 //版本當區間
   //第 i 個版本為前 區間 [0, i] 有統計
-  int qurey(node* a, node* b, int l, int r, int k) {
+  int query(node* a, node* b, int l, int r, int k) {
     if (l == r) return l;
     int mid = (l + r) / 2;
     int num = b->l->v - a->l->v;
     if (num >= k) // 左邊大往左搜
-      return qurey(a->l, b->l, l, mid, k);
-    return qurey(a->r, b->r, mid + 1, r, k - num);
+      return query(a->l, b->l, l, mid, k);
+    return query(a->r, b->r, mid + 1, r, k - num);
   }
 };

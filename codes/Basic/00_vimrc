@@ -1,4 +1,3 @@
-" This file should be placed at ~/.vimrc
 se is nu ru hls tgc sc cin et cino+=j1 re=1
 se sw=4 sts=4 bs=2 ls=2 mouse=a
 let c_no_curly_error=1 | sy on

@@ -4,7 +4,8 @@ struct segTree {
   #define cr ((i << 1) + 1)
   pair<int, int> seg[MXN * 4];
   int tag[MXN * 4];
-  pair<int, int> comb(pair<int, int> a, pair<int, int> b) {
+  pair<int, int> comb(pair<int, int> a,
+                      pair<int, int> b) {
     if (a.first < b.first) return a;
     if (a.first > b.first) return b;
     return {a.first, a.second + b.second};

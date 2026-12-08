@@ -3,7 +3,8 @@ auto RotatingCalipers(const vector<Pt> &hull) {
   int n = hull.size();
   auto ret = abs2(hull[0]);
   ret = 0;
-  if (hull.size() <= 2) return abs2(hull[0] - hull.back());
+  if (hull.size() <= 2)
+    return abs2(hull[0] - hull.back());
   for (int i = 0, j = 2; i < n; i++) {
     Pt a = hull[i], b = hull[(i + 1) % n];
     while (ori(hull[j], a, b) <

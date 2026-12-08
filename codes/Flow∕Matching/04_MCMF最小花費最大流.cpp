@@ -20,7 +20,8 @@ struct MinCostMaxFlow {
   }
   void addEdge(int a, int b, int cap, Tcost w) {
     g[a].push_back(Edge(b, cap, w, (int)g[b].size()));
-    g[b].push_back(Edge(a, 0, -w, (int)g[a].size() - 1));
+    g[b].push_back(Edge(a, 0, -w,
+                        (int)g[a].size() - 1));
   }
   Tcost d[MAXV];
   int id[MAXV], mom[MAXV];

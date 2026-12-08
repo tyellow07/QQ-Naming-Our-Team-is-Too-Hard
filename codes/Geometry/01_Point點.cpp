@@ -36,7 +36,9 @@ struct pt {
     return !(*this == a);
   }
   // ori > 0: c 在 a->b 左邊 (a, b, c 逆時針)
-  friend T ori(pt a, pt b, pt c) { return (b - a) ^ (c - a); }
+  friend T ori(pt a, pt b, pt c) {
+    return (b - a) ^ (c - a);
+  }
   friend T abs2(pt a) { return a * a; } // 長度平方
 };
 const ld pi = acos(-1);
@@ -52,8 +54,10 @@ ld arg(Pt x) { return atan2(x.y, x.x); }
 // 負 x 軸排最後; 同方向的點視為相等
 // 以 c 為中心排序: 比較 argcmp(a - c, b - c)
 bool argcmp(Pt a, Pt b) { // arg(a) < arg(b)
-  int f = (Pt{a.y, -a.x} > Pt{} ? 1 : -1) * (a != Pt{});
-  int g = (Pt{b.y, -b.x} > Pt{} ? 1 : -1) * (b != Pt{});
+  int f = (Pt{a.y, -a.x} > Pt{} ? 1 : -1) *
+          (a != Pt{});
+  int g = (Pt{b.y, -b.x} > Pt{} ? 1 : -1) *
+          (b != Pt{});
   return f == g ? (a ^ b) > 0 : f < g;
 }
 Pt unit(Pt x) { return x / abs(x); } // 單位向量
@@ -65,9 +69,12 @@ Pt rotate(Pt u, ld a) { // 逆時針轉 a 弧度
   return {u ^ v, u * v};
 }
 
-
-istream &operator>>(istream &s, Pt &a) { return s >> a.x >> a.y; }
-ostream &operator<<(ostream &s, const Pt &a) { return s << "(" << a.x << ", " << a.y << ")"; }
+istream &operator>>(istream &s, Pt &a) {
+  return s >> a.x >> a.y;
+}
+ostream &operator<<(ostream &s, const Pt &a) {
+  return s << "(" << a.x << ", " << a.y << ")";
+}
 
 bool collinearity(Pt a, Pt b, Pt c) {  // 三點共線
   return sgn((b - a) ^ (c - a)) == 0;

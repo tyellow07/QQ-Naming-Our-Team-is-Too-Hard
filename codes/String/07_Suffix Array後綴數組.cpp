@@ -1,7 +1,8 @@
 const int N = 300010;
 struct SA {
   bool _t[N * 2];
-  int _s[N * 2], _sa[N * 2], _c[N * 2], x[N], _p[N], _q[N * 2], hei[N], r[N];
+  int _s[N * 2], _sa[N * 2], _c[N * 2], x[N], _p[N],
+      _q[N * 2], hei[N], r[N];
   int operator [] (int i) { return _sa[i]; }
   void build(int *s, int n, int m) {
     memcpy(_s, s, sizeof(int) * n);
@@ -18,9 +19,11 @@ struct SA {
       hei[r[i]] = ans;
     }
   }
-  void sais(int *s, int *sa, int *p, int *q, bool *t, int *c, int n, int z) {
+  void sais(int *s, int *sa, int *p, int *q, bool *t,
+            int *c, int n, int z) {
     bool uniq = t[n - 1] = true, neq;
-    int nn = 0, nmxz = -1, *nsa = sa + n, *ns = s + n, lst = -1;
+    int nn = 0, nmxz = -1, *nsa = sa + n, *ns = s + n,
+        lst = -1;
     auto induce = [&](auto putLMS) {
       memset(sa, 0, sizeof(int) * n);
       memcpy(x, c, sizeof(int) * z);
@@ -37,17 +40,26 @@ struct SA {
     memset(c, 0, sizeof(int) * z);
     for (int i = 0; i < n; i++) uniq &= ++c[s[i]] < 2;
     for (int i = 0; i < z - 1; i++) c[i + 1] += c[i];
-    if (uniq) { for (int i = 0; i < n; i++) sa[--c[s[i]]] = i; return; }
-    for (int i = n - 2; i >= 0; i--) t[i] = (s[i] == s[i + 1] ? t[i + 1] : s[i] < s[i + 1]);
+    if (uniq) {
+      for (int i = 0; i < n; i++) sa[--c[s[i]]] = i;
+      return;
+    }
+    for (int i = n - 2; i >= 0; i--)
+      t[i] = (s[i] == s[i + 1] ? t[i + 1]
+                               : s[i] < s[i + 1]);
     induce([&] {
       for (int i = 1; i <= n - 1; i++)
-        if (t[i] && !t[i - 1]) sa[--x[s[i]]] = p[q[i] = nn++] = i;
+        if (t[i] && !t[i - 1])
+          sa[--x[s[i]]] = p[q[i] = nn++] = i;
     });
-    for (int i = 0; i < n; i++) if (sa[i] && t[sa[i]] && !t[sa[i] - 1]) {
-      neq = lst < 0 || memcmp(s + sa[i], s + lst, (p[q[sa[i]] + 1] - sa[i]) * sizeof(int));
-      ns[q[lst = sa[i]]] = nmxz += neq;
-    }
-    sais(ns, nsa, p + nn, q + n, t + n, c + z, nn, nmxz + 1);
+    for (int i = 0; i < n; i++)
+      if (sa[i] && t[sa[i]] && !t[sa[i] - 1]) {
+        neq = lst < 0 || memcmp(s + sa[i], s + lst,
+            (p[q[sa[i]] + 1] - sa[i]) * sizeof(int));
+        ns[q[lst = sa[i]]] = nmxz += neq;
+      }
+    sais(ns, nsa, p + nn, q + n, t + n, c + z, nn,
+         nmxz + 1);
     induce([&] {
       for (int i = nn - 1; i >= 0; i--)
         sa[--x[s[p[nsa[i]]]]] = p[nsa[i]];

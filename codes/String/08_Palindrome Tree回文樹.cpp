@@ -31,7 +31,8 @@ struct PalT {
   int push() {
     int c = s[n] - 'a', np = getfail(lst);
     if (!(lst = nxt[np][c])) {
-      lst = newNode(len[np] + 2, nxt[getfail(fail[np])][c]);
+      lst = newNode(len[np] + 2,
+                    nxt[getfail(fail[np])][c]);
       nxt[np][c] = lst; num[lst] = num[fail[lst]] + 1;
     }
     fac[n] = n;

@@ -19,7 +19,8 @@ vector<Line> HPI(vector<Line> P) {
   });
   int n = P.size(), l = 0, r = -1;
   for (int i = 0; i < n; i++) {
-    if (i and !argcmp(P[i - 1].dir(), P[i].dir())) continue;
+    if (i and !argcmp(P[i - 1].dir(), P[i].dir()))
+      continue;
     while (l < r and cover(P[i], P[r - 1], P[r])) r--;
     while (l < r and cover(P[i], P[l], P[l + 1])) l++;
     P[++r] = P[i];

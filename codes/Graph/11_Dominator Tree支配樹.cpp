@@ -6,18 +6,20 @@ struct DominatorTree {  // O(N) 1-base
   int par[MAXN];  // idom[u] s到u的最後一個必經點
   int sdom[MAXN], idom[MAXN];
   int mom[MAXN], mn[MAXN];
-  inline bool cmp(int u, int v) { return dfn[u] < dfn[v]; }
+  bool cmp(int u, int v) { return dfn[u] < dfn[v]; }
   int eval(int u) {
     if (mom[u] == u) return u;
     int res = eval(mom[u]);
-    if (cmp(sdom[mn[mom[u]]], sdom[mn[u]])) mn[u] = mn[mom[u]];
+    if (cmp(sdom[mn[mom[u]]], sdom[mn[u]]))
+      mn[u] = mn[mom[u]];
     return mom[u] = res;
   }
   void init(int _n, int _s) {
     ts = 0;
     n = _n;
     s = _s;
-    for (int i = 1; i <= n; i++) g[i].clear(), pred[i].clear();
+    for (int i = 1; i <= n; i++)
+      g[i].clear(), pred[i].clear();
   }
   void addEdge(int u, int v) {
     g[u].push_back(v);
@@ -46,7 +48,8 @@ struct DominatorTree {  // O(N) 1-base
       for (int v : pred[u])
         if (dfn[v]) {
           eval(v);
-          if (cmp(sdom[mn[v]], sdom[u])) sdom[u] = sdom[mn[v]];
+          if (cmp(sdom[mn[v]], sdom[u]))
+            sdom[u] = sdom[mn[v]];
         }
       cov[sdom[u]].push_back(u);
       mom[u] = par[u];

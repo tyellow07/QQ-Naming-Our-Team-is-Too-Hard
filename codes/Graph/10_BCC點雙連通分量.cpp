@@ -40,7 +40,8 @@ struct BccVertex {
         top = 0;
         DFS(i, i);
       }
-    for (int i = 0; i < nScc; i++) res.push_back(sccv[i]);
+    for (int i = 0; i < nScc; i++)
+      res.push_back(sccv[i]);
     return res;
   }
 } graph;

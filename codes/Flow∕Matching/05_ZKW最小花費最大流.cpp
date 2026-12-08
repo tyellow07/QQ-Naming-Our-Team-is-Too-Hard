@@ -2,7 +2,8 @@
 struct zkwflow {
   static const int maxN = 10000;
   struct Edge { int v, f, re; long long w; };
-  int n, s, t, ptr[maxN]; bool vis[maxN]; long long dis[maxN];
+  int n, s, t, ptr[maxN]; bool vis[maxN];
+  long long dis[maxN];
   vector<Edge> E[maxN];
   void init(int _n, int _s, int _t) {
     n = _n, s = _s, t = _t;

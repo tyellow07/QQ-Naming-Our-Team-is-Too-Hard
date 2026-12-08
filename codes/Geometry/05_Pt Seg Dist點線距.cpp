@@ -4,7 +4,8 @@ double PtSegDist(Pt p, Line l) {
   if (sgn(abs(l.a - l.b)) == 0)  return ans;
   if (sgn((l.a - l.b) * (p - l.b)) < 0) return ans;
   if (sgn((l.b - l.a) * (p - l.a)) < 0) return ans;
-  return min(ans, abs(ori(p, l.a, l.b)) / abs(l.a - l.b));
+  return min(ans,
+             abs(ori(p, l.a, l.b)) / abs(l.a - l.b));
 }
 double SegDist(Line l, Line m) { // 線段距離, 要線線交
   if (isInter(l, m)) return 0;

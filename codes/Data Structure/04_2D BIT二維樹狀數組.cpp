@@ -2,18 +2,21 @@ struct fenwick {
   #define lowbit(x) (x & -x)
   int n, m;
   vector<vector<int>> v;
-  fenwick(int _n, int _m) : n(_n + 1), m(_m + 1), v(_n + 2, vector<int>(_m + 2, 0)) {}
+  fenwick(int _n, int _m) : n(_n + 1), m(_m + 1),
+    v(_n + 2, vector<int>(_m + 2, 0)) {}
   void add(int x, int y, int u) {
     ++x, ++y;
     for (; x < n; x += lowbit(x)) {
-      for (int j = y; j < m; j += lowbit(j)) v[x][j] += u;
+      for (int j = y; j < m; j += lowbit(j))
+        v[x][j] += u;
     }
   }
   int qry(int x, int y) {
     ++x, ++y;
     int ret = 0;
     for (; x; x -= lowbit(x)) {
-      for (int j = y; j; j -= lowbit(j)) ret += v[x][j];
+      for (int j = y; j; j -= lowbit(j))
+        ret += v[x][j];
     }
     return ret;
   }

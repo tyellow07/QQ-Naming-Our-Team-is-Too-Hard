@@ -18,7 +18,8 @@ long long mypow(long long a, long long b,
 }
 long long magic[] = {2, 325, 9375, 28178, 450775,
                      9780504, 1795265022};
-bool witness(long long a, long long n, long long u, int t) {
+bool witness(long long a, long long n, long long u,
+             int t) {
   if (!a) return 0;
   long long x = mypow(a, u, n);
   for (int i = 0; i < t; i++) {

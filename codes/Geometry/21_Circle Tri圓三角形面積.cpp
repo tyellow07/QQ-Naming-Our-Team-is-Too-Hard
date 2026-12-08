@@ -12,9 +12,11 @@ double CircleTriangle(Pt a, Pt b, double r) {
   auto I = CircleLineInter({{}, r}, {a, b});
   I.erase(remove_if(I.begin(), I.end(), [&](Pt x) {
     return !PtOnSeg(x, {a, b}); }), I.end());
-  if (I.size() == 1) return abs(a ^ I[0]) / 2 + SectorArea(I[0], b, r);
+  if (I.size() == 1)
+    return abs(a ^ I[0]) / 2 + SectorArea(I[0], b, r);
   if (I.size() == 2) {
-    return SectorArea(a, I[0], r) + SectorArea(I[1], b, r) + abs(I[0] ^ I[1]) / 2;
+    return SectorArea(a, I[0], r) +
+        SectorArea(I[1], b, r) + abs(I[0] ^ I[1]) / 2;
   }
   return SectorArea(a, b, r);
 }

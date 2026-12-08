@@ -1,4 +1,4 @@
-struct STRUCT_DSU {
+struct DSU {
   vector<int> f, sz;
   void init(int n) {
     f.resize(n), sz.resize(n);
@@ -6,8 +6,7 @@ struct STRUCT_DSU {
   }
   int find(int x) {
     if (x == f[x]) return x;
-    f[x] = find(f[x]);
-    return find(f[x]);
+    return f[x] = find(f[x]);
   }
   void merge(int x, int y) {
     x = find(x), y = find(y);

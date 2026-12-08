@@ -15,11 +15,15 @@ struct fenwick {
   int qry(int l, int r) {
     return qry(r) - qry(l - 1);
   }
-  // BIT 上二分: 最小的 p 使 qry(p) >= k (值要非負)
-  int kth(int k) {
-    int x = 0;
-    for (int i = 1 << __lg(n); i; i >>= 1)
-      if (x + i < n && v[x + i] < k) x += i, k -= v[x];
-    return x;
+  // 倍增法二分搜: 最小的 p 使 qry(p) >= k (值要非負)
+  int find(int k) {
+    int sum = 0, pos = 0;
+    for (int i = __lg(n); i >= 0; i--) {
+      if (pos + (1 << i) < n && sum + v[pos + (1 << i)] < k) {
+        sum += v[pos + (1 << i)];
+        pos += (1 << i);
+      }
+    }
+    return pos;
   }
 };

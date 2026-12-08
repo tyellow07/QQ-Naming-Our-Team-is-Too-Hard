@@ -1,4 +1,4 @@
-//count zeros on segmentTree
+// count zeros on segmentTree
 struct segTree {
   #define cl (i << 1)
   #define cr ((i << 1) + 1)
@@ -49,7 +49,7 @@ struct segTree {
     pull(i, l, r);
   }
   int qry() {
-    //count zero
+    // count zero
     push(1, 0, MXN); // 根的 tag 要先推掉
     if (seg[1].first == 0) return seg[1].second;
     return 0;

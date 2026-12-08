@@ -2,7 +2,7 @@ const int MAXN = 262144;
 // (must be 2^k)
 // before any usage, run pre_fft() first
 typedef long double ld;
-typedef complex<ld> cplx; //real(), imag()
+typedef complex<ld> cplx; // real(), imag()
 const ld PI = acosl(-1);
 const cplx I(0, 1);
 cplx omega[MAXN + 1];

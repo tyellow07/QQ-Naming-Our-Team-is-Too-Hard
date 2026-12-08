@@ -32,7 +32,7 @@ struct Seg {
     return y;
   }
 };
-//新增線段 [ql, qr)
+// 新增線段 [ql, qr)
 auto add = [&](Line g, int ql, int qr) {
   auto find = [&](auto &&self, Seg * now,
                   int l, int r) -> void {
@@ -52,4 +52,4 @@ auto add = [&](Line g, int ql, int qr) {
   };
   find(find, st, -ninf, ninf);
 };
-//Seg *st = new Seg(-ninf, ninf); // [l, r)
+// Seg *st = new Seg(-ninf, ninf); // [l, r)

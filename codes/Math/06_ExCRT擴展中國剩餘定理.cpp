@@ -27,8 +27,8 @@ void china() {
     flag = true;
 }
 int n;
-long long as[100001];  //算式答案 x
-long long ns[100001];  //模數 MOD
+long long as[100001];  // 算式答案 x
+long long ns[100001];  // 模數 MOD
 ll realchina() {
   a1 = as[0];
   n1 = ns[0];

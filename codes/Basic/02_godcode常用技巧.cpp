@@ -41,14 +41,17 @@ struct Node {
   }
 };
 struct Cmp {
-  bool operator()(int x, int y) const { return x > y; }
+  bool operator()(int x, int y) const {
+    return x > y;
+  }
 };
 priority_queue<int, vector<int>, Cmp> pq;
 sort(v.begin(), v.end(), [&](int x, int y) {
   return w[x] < w[y];
 });
 auto cmp = [&](int x, int y) { return w[x] > w[y]; };
-priority_queue<int, vector<int>, decltype(cmp)> pq2(cmp);
+priority_queue<int, vector<int>, decltype(cmp)>
+  pq2(cmp);
 
 struct Frac {
   long long p, q;
@@ -61,7 +64,9 @@ struct Frac {
     return Frac(p * o.q + o.p * q, q * o.q);
   }
   Frac operator - () const { return Frac(-p, q); }
-  Frac& operator += (Frac o) { return *this = *this + o; }
+  Frac& operator += (Frac o) {
+    return *this = *this + o;
+  }
   bool operator < (Frac o) const {
     return p * o.q < o.p * q;
   }

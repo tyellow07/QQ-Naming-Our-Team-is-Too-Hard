@@ -1,7 +1,7 @@
 // 需要上面的 Kosaraju (MXN > 2n), 變數 0..n-1
 // 點 i 代表 i 為真, i + n 代表 i 為假
 // 注意: 建邊和判斷跟結論的 2-SAT 筆記相反, 別混用
-struct TwoSAT {
+struct TwoSAT { // O(n + 子句數)
   int n; Scc scc; vector<bool> val;
   void init(int _n) { n = _n; scc.init(2 * n); }
   // (a 是 va) or (b 是 vb)

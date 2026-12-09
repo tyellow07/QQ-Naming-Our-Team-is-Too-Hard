@@ -1,5 +1,5 @@
 // zkw 費用流: SPFA + 多路增廣, 費用可負 (不能有負環)
-struct zkwflow {
+struct zkwflow { // 最壞 O(F * VE), F 是最大流
   static const int maxN = 10000;
   struct Edge { int v, f, re; long long w; };
   int n, s, t, ptr[maxN]; bool vis[maxN];

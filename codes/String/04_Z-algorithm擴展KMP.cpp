@@ -1,5 +1,5 @@
 // z[i] = s 跟 s[i..n-1] 的最長真共同前綴長度
-// z[0] = 0
+// z[0] = 0, O(n)
 vector<int> zfunc(string &s) {
   int n = s.size();
   vector<int> z(n);

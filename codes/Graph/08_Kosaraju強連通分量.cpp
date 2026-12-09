@@ -1,6 +1,6 @@
 // SCC: 點 0..n, bln[u] = u 所在 SCC 的編號
 // bln 是拓撲序 (編號小的在前)
-struct Scc {
+struct Scc { // O(V + E)
   int n, nScc, vst[MXN], bln[MXN];
   vector<int> E[MXN], rE[MXN], vec;
   void init(int _n) {

@@ -1,4 +1,4 @@
-struct fenwick {
+struct fenwick { // add, qry, find 都是 O(log n)
   #define lowbit(x) (x & -x)
   int n;
   vector<int> v;

@@ -10,7 +10,7 @@ bool dfs(int u) {
   }
   return false;
 }
-int hungarian() {
+int hungarian() { // O(VE)
   int ans = 0;
   memset(match, -1, sizeof(match));
   for (int i = 1; i <= lhs; i++) {

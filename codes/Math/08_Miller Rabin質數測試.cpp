@@ -29,7 +29,7 @@ bool witness(long long a, long long n, long long u,
   }
   return x != 1;
 }
-bool miller_rabin(long long n) {
+bool miller_rabin(long long n) { // O(7 log n)
   int s = 7;
   // iterate s times of witness on n
   if (n < 2) return 0;

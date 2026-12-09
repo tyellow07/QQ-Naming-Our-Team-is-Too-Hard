@@ -1,5 +1,5 @@
 // SPFA 找最短路, 費用可以是負的 (不能有負環)
-struct MinCostMaxFlow {
+struct MinCostMaxFlow { // O(F * VE), F 是最大流
   typedef int Tcost;
   static const int MAXV = 20010;
   static const int INFf = 1000000;

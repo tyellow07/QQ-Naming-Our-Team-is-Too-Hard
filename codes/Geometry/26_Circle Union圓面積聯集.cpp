@@ -15,7 +15,7 @@ vector<double> CircleUnion(const vector<Cir> &C) {
     }
   };
   auto ang = [&](Pt p) { return atan2(p.y, p.x); };
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < n; i++) { // O(n^2 log n)
     int cov = 1;
     vector<Teve> event;
     for (int j = 0; j < n; j++) if (i != j) {

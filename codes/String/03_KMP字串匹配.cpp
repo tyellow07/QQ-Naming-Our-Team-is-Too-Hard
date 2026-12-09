@@ -11,7 +11,7 @@ vector<int> prefunc(const string& s) {
   }
   return pi;
 }
-// 找 s 在 str 中出現的所有位置
+// 找 s 在 str 中出現的所有位置, O(|str| + |s|)
 vector<int> kmp(string str, string s) {
   vector<int> nxt = prefunc(s);
   vector<int> ans;

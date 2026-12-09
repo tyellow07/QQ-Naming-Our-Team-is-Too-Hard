@@ -1,6 +1,6 @@
 // 回傳 {最近距離, {i, j}}, i, j 是兩點在 P 裡的下標
 pair<ld, pair<int, int>>
-ClosestPair(const vector<Pt> &P) {
+ClosestPair(const vector<Pt> &P) { // O(n log n)
   int n = P.size();
   if (n < 2) return {1e200L, {-1, -1}};
   vector<int> id(n), t(n);

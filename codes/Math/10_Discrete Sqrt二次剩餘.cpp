@@ -1,5 +1,5 @@
 // 解 x^2 = a (mod p), p 是質數, 1 <= a < p
-// 有解回傳 true, 兩根 x, y (x + y = p)
+// 有解回傳 true, 兩根 x, y (x + y = p), O(log^2 p)
 // 需要 MillerRabin 的 mul, mypow
 void calcH(long long &t, long long &h,
            const long long p) {

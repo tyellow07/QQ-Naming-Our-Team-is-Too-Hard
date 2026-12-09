@@ -1,6 +1,6 @@
 int dp[MXN][(1 << 11)], vis[MXN];
 // dp[i][S] -> 選了前K個點 以第i個點為第K+1個點的
-// 生成(1..K+1)的最小生成樹
+// 生成(1..K+1)的最小生成樹, O(3^K N + 2^K E log E)
 for (int s = 0; s < (1 << K); s++)
   for (int i = 1; i <= N; i++) dp[i][s] = INF;
 for (int j = 0; j < K; j++) dp[j + 1][(1 << j)] = 0;

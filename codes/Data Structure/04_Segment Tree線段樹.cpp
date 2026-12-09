@@ -60,11 +60,11 @@ struct segTree {
     return query(cl(id), l, mid, ql, qr) +
            query(cr(id), mid + 1, r, ql, qr);
   }
-  void build() { build(1, 1, n); }
-  int query(int ql, int qr) {
+  void build() { build(1, 1, n); } // O(n)
+  int query(int ql, int qr) { // O(log n)
     return query(1, 1, n, ql, qr);
   }
-  void update(int ql, int qr, int val) {
+  void update(int ql, int qr, int val) { // O(log n)
     update(1, 1, n, ql, qr, val);
   }
 };

@@ -44,7 +44,7 @@ struct KM { // max weight, for min negate the weights
           vy[y] = 1, q.push(my[y]);
   } } }
   // 回傳值為完美匹配下的最大總權重
-  long long solve() {
+  long long solve() { // O(n^3)
     fill(mx, mx + n + 1, 0); fill(my, my + n + 1, 0);
     fill(ly, ly + n + 1, 0);
     fill(lx, lx + n + 1, -INF);

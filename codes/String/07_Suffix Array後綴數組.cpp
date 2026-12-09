@@ -69,7 +69,7 @@ struct SA {
 // H [i] 第 i 跟前面的最大共同前綴
 // SA[i] 第 i 小是從第幾個字元開始
 int H[N], SA[N];
-void suffix_array(int* ip, int len) {
+void suffix_array(int* ip, int len) { // O(n)
   // should padding a zero in the back
   // ip is int array, len is array length
   // ip[0..n-1] != 0, and ip[len] = 0

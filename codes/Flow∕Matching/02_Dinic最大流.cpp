@@ -1,4 +1,4 @@
-struct Dinic {
+struct Dinic { // O(V^2 E), 二分圖匹配 O(E sqrt V)
   struct Edge { int v, f, re; };
   int n, s, t, level[MXN];
   vector<Edge> E[MXN];

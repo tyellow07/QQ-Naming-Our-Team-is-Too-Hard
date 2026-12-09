@@ -9,7 +9,7 @@ void dfs(int cur, int fa) {
     if (nex != fa) dfs(nex, cur);
   out[cur] = timing++;
 }
-void init() {
+void init() { // O(n log n)
   dfs(1, 0);
   for (int i = 1; i < 25; i++)
     for (int cur = 1; cur <= n; cur++)
@@ -18,7 +18,7 @@ void init() {
 bool isanc(int u, int v) {
   return (in[u] <= in[v] && out[v] <= out[u]);
 }
-int lca(int a, int b) {
+int lca(int a, int b) { // O(log n)
   if (isanc(a, b)) return a;
   if (isanc(b, a)) return b;
   for (int i = 24; i >= 0; i--)

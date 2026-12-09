@@ -10,7 +10,7 @@ void pre_fft() {
   for (int i = 0; i <= MAXN; i++)
     omega[i] = exp(i * 2 * PI / MAXN * I);
 }
-// n must be 2^k
+// n must be 2^k, O(n log n)
 void fft(int n, cplx a[], bool inv = false) {
   int basic = MAXN / n;
   int theta = basic;

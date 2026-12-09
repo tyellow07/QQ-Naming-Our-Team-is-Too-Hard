@@ -1,5 +1,5 @@
 // Area[i]: 至少被 i 個多邊形蓋住的面積
-// 多邊形要逆時針 (可以不是凸的)
+// 多邊形要逆時針 (可以不是凸的), m 條邊 O(m^2 log m)
 vector<double> PolyUnion(
     const vector<vector<Pt>> &P) {
   const int n = P.size();

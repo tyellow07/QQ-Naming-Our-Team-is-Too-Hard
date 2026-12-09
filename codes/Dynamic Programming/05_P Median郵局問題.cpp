@@ -1,5 +1,5 @@
 // arr[1..N] 要先排序, 選 P 個點使總距離最小,
-// 答案 dp[P][N]
+// 答案 dp[P][N], O(N^3)
 void p_Median() {
   for (int i = 1; i <= N; ++i)
     for (int j = i; j <= N; ++j) {

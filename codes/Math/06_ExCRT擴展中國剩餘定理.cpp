@@ -1,50 +1,21 @@
-// x = as[i] (mod ns[i]), 回傳最小非負解, 無解 -1
-// 0 <= as[i] < ns[i], lcm 要在 long long 內
-typedef __int128 ll;
-void exgcd(ll a, ll b, ll &g, ll &x, ll &y) {
-  if (b == 0) {
-    g = a;
-    x = 1;
-    y = 0;
-    return;
-  }
-  exgcd(b, a % b, g, y, x);
-  y -= (a / b) * x;
+// x = a[i] (mod m[i]), 回傳最小非負解, 無解 -1
+// 0 <= a[i] < m[i], lcm 要在 long long 內
+using i128 = __int128;
+i128 exgcd(i128 a, i128 b, i128 &x, i128 &y) {
+  if (b == 0) return x = 1, y = 0, a;
+  i128 g = exgcd(b, a % b, y, x);
+  y -= a / b * x;
+  return g;
 }
-bool flag = false;
-ll a1, a2, n1, n2;
-void china() {
-  ll d = a2 - a1;
-  ll g, x, y;
-  exgcd(n1, n2, g, x, y);
-  if (d % g == 0) {
-    x = ((x * d / g) % (n2 / g) + (n2 / g)) %
-        (n2 / g);
-    a1 = x * n1 + a1;
-    n1 = (n1 * n2) / g;
+long long excrt(const vector<long long> &a,
+                const vector<long long> &m) {
+  i128 r = a[0], M = m[0]; // 目前 x = r (mod M)
+  for (int i = 1; i < (int)a.size(); i++) {
+    i128 x, y, g = exgcd(M, m[i], x, y), d = a[i] - r;
+    if (d % g) return -1;
+    i128 t = m[i] / g; // 解 M * k = d (mod m[i])
+    x = (x * (d / g) % t + t) % t;
+    r += M * x, M *= t;
   }
-  else
-    flag = true;
-}
-int n;
-long long as[100001];  // 算式答案 x
-long long ns[100001];  // 模數 MOD
-ll realchina() {
-  a1 = as[0];
-  n1 = ns[0];
-  for (ll i = 1; i < n; i++) {
-    a2 = as[i];
-    n2 = ns[i];
-    china();
-    if (flag)
-      return -1;
-  }
-  return a1;
-}
-int main() {
-  cin >> n;
-  flag = false;
-  for (ll i = 0; i < n; i++)
-    cin >> ns[i] >> as[i];
-  cout << (long long)realchina() << endl;
+  return r;
 }

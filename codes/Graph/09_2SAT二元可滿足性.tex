@@ -3,9 +3,9 @@
      $(a_i \vee a_j) = true$ $ \forall (i,j) $ \\
      對於任意限制 $(x \vee y)$ \\
      建兩條有向邊 (要多編號$\neg x$)\\
-     $x\rightarrow\neg y$ and $y\rightarrow\neg x$ \\
+     $\neg x\rightarrow y$ and $\neg y\rightarrow x$ \\
      跑scc\\
-     scc.bln[$x$] $<$ scc.bln[$\neg x$] $\Leftrightarrow$ $x$ is true \\
-     scc.bln[$\neg x$] $<$ scc.bln[$x$] $\Leftrightarrow$ $x$ is false \\
+     scc.bln[$\neg x$] $<$ scc.bln[$x$] $\Leftrightarrow$ $x$ is true \\
+     scc.bln[$x$] $<$ scc.bln[$\neg x$] $\Leftrightarrow$ $x$ is false \\
      $\exists x $ which scc.bln[$x$] $==$ scc.bln[$\neg x$] $\Leftrightarrow$ 無解
 \end{itemize}

@@ -11,7 +11,7 @@ void dfs(int x, int f) {
   mp[x][color[x]]++;
   ans[x] = max(ans[x], mp[x][color[x]]);
   for (int i : edge[x]) {
-    if (i == f || i == son[x])    continue;
+    if (i == f || i == son[x]) continue;
     dfs(i, x);
     for (auto j : mp[i]) {
       mp[x][j.first] += j.second;

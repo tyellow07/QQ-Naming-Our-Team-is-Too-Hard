@@ -71,7 +71,7 @@ struct Convex {
       else r = m;
     }
     return l - 1;
-  };
+  }
   // 直線 L 和凸包的邊 (A[i], A[i+1]) 相交的兩個 i
   // L 沒有穿過凸包 (相離或只碰到) 回傳 {}
   vector<int> intersect(Line L) {

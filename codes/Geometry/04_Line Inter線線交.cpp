@@ -8,7 +8,6 @@ bool isInter(Line l, Line m) {
 }
 // 直線 l, m 的交點 (不能平行)
 Pt LineInter(Line l, Line m) {
-  double s = ori(m.a, m.b, l.a),
-         t = ori(m.a, m.b, l.b);
+  ld s = ori(m.a, m.b, l.a), t = ori(m.a, m.b, l.b);
   return (l.b * s - l.a * t) / (s - t);
 }

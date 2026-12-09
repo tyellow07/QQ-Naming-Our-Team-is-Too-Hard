@@ -1,10 +1,10 @@
 // 圓 C 和多邊形 P 的交集面積
 // P 逆時針 (可以不是凸的), 順時針會變負的
-double CirclePoly(Cir C, const vector<Pt> &P) {
+ld CirclePoly(Cir C, const vector<Pt> &P) {
   auto arg = [&](Pt p, Pt q) {
     return atan2(p ^ q, p * q);
   };
-  double r2 = C.r * C.r / 2;
+  ld r2 = C.r * C.r / 2;
   auto tri = [&](Pt p, Pt q) {
     Pt d = q - p;
     auto a = (d * p) / abs2(d),
@@ -18,7 +18,7 @@ double CirclePoly(Cir C, const vector<Pt> &P) {
     return arg(p, u) * r2 + (u ^ v) / 2 +
            arg(v, q) * r2;
   };
-  double sum = 0.0;
+  ld sum = 0;
   for (int i = 0; i < P.size(); i++)
     sum += tri(P[i] - C.o,
                P[(i + 1) % P.size()] - C.o);

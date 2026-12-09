@@ -1,6 +1,6 @@
 struct Dinic { // O(V^2 E), 二分圖匹配 O(E sqrt V)
   struct Edge { int v, f, re; };
-  int n, s, t, level[MXN];
+  int n, s, t, level[MXN], ptr[MXN];
   vector<Edge> E[MXN];
   void init(int _n, int _s, int _t) {
     n = _n; s = _s; t = _t;
@@ -27,7 +27,8 @@ struct Dinic { // O(V^2 E), 二分圖匹配 O(E sqrt V)
   int DFS(int u, int nf) {
     if (u == t) return nf;
     int res = 0;
-    for (auto &it : E[u]) {
+    for (int &i = ptr[u]; i < (int)E[u].size(); i++) {
+      auto &it = E[u][i]; // 當前弧: 走過的邊不再看
       if (it.f > 0 && level[it.v] == level[u] + 1) {
         int tf = DFS(it.v, min(nf, it.f));
         res += tf; nf -= tf; it.f -= tf;
@@ -38,7 +39,9 @@ struct Dinic { // O(V^2 E), 二分圖匹配 O(E sqrt V)
     return res;
   }
   int flow(int res = 0) {
-    while (BFS())
-      res += DFS(s, 2147483647);
+    while (BFS()) {
+      fill(ptr, ptr + n, 0);
+      res += DFS(s, INT_MAX);
+    }
     return res;
 } } flow;

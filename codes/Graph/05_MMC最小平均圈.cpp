@@ -9,7 +9,6 @@ struct MMC {
   double d[V][V];
   void init(int _n)
   { n = _n; m = 0; }
-  // WARNING: TYPE matters
   void addEdge(int vi, int ui, double ci)
   { e[m++] = { vi, ui, ci }; }
   void bellman_ford() {

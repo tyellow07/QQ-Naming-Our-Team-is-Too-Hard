@@ -1,4 +1,4 @@
-struct DominatorTree {  // O(N) 1-base
+struct DominatorTree { // O(E log V), 1-base
   int n, s;
   vector<int> g[MAXN], pred[MAXN];
   vector<int> cov[MAXN];

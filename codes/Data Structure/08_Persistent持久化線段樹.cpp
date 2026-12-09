@@ -1,4 +1,4 @@
-struct pSeg {
+struct pSeg { // 修改, 查詢 O(log n)
   struct node {
     int v;
     node *l, *r;

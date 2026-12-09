@@ -1,4 +1,4 @@
-// 凸包: 逆時針, 共線的點會刪掉
+// 凸包: 逆時針, 共線的點會刪掉, O(n log n)
 // 從 x 最小 (一樣時 y 最小) 的點開始
 vector<Pt> Hull(vector<Pt> P) {
   sort(P.begin(), P.end());

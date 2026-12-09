@@ -54,7 +54,7 @@ struct segTree {
     if (seg[1].first == 0) return seg[1].second;
     return 0;
   }
-  void upd(int l, int r, int x) {
+  void upd(int l, int r, int x) { // O(log n)
     upd(1, 0, MXN, l, r, x);
   }
 } st;

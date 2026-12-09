@@ -7,7 +7,7 @@ struct Line {
     return a * x + b;
   }
 };
-struct Seg {
+struct Seg { // add, qry: O(log C), C = r - l
   int l, r;
   Seg *ls{}, *rs{};
   Line f{};
@@ -32,7 +32,7 @@ struct Seg {
     return y;
   }
 };
-// 新增線段 [ql, qr)
+// 新增線段 [ql, qr), O(log^2 C)
 auto add = [&](Line g, int ql, int qr) {
   auto find = [&](auto &&self, Seg * now,
                   int l, int r) -> void {

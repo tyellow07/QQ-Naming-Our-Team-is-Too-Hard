@@ -1,5 +1,5 @@
 // rotate(begin(s), begin(s) + minRotation(s), end(s))
-int minRotation(string s) {
+int minRotation(string s) { // O(n)
   int a = 0, N = s.size();
   s += s;
   for (int b = 0; b < N; b++)

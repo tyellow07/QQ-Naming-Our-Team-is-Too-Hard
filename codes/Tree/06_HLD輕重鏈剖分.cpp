@@ -22,7 +22,7 @@ auto dfsa = [&](auto &&self, int x, int f,
 };
 dfs(dfs, 1, 1);
 dfsa(dfsa, 1, 1, 1);
-auto lca = [&](int x, int y) {
+auto lca = [&](int x, int y) { // O(log n)
   while (top[x] != top[y]) {
     if (dep[top[x]] < dep[top[y]]) swap(x, y);
     x = p[top[x]];
@@ -44,7 +44,7 @@ auto path = [&](int x, int y) {
 // 套線段樹 (Segment Tree, 1-base): 點 x 在 dfn[x]
 // 有初始值: seg.arr[dfn[x]] = a[x]; seg.build();
 segTree seg(n);
-auto pathQry = [&](int x, int y) {
+auto pathQry = [&](int x, int y) { // O(log^2 n)
   int s = 0;
   for (auto [l, r] : path(x, y)) s += seg.query(l, r);
   return s;

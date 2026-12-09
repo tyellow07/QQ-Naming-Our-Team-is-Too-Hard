@@ -1,5 +1,5 @@
 // 值域 [L, R] 很大時用, MXN 是操作次數, 要開全域
-// 多筆測資: cnt = root = 0
+// 多筆測資: cnt = root = 0, 操作 O(log(R - L))
 struct DynSeg {
   int lc[MXN * 32], rc[MXN * 32], cnt = 0, root = 0;
   long long sum[MXN * 32];

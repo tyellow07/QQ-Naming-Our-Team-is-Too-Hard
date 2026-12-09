@@ -1,4 +1,4 @@
-// 以每個字元為中心的最長迴文長度, abc -> @a@b@c
+// 以每個字元為中心的最長迴文長度, abc -> @a@b@c, O(n)
 void z_value_pal(char* s, int len, int* z) {
   len = (len << 1) + 1;
   for (int i = len - 1; i >= 0; i--)

@@ -1,4 +1,4 @@
-// 最遠點對的距離平方, hull 要是 Hull() 的結果
+// 最遠點對的距離平方, hull 要是 Hull() 的結果, O(n)
 auto RotatingCalipers(const vector<Pt> &hull) {
   int n = hull.size();
   auto ret = abs2(hull[0]);

@@ -1,6 +1,6 @@
 // 虛樹: 關鍵點 + 兩兩的 lca (dfn, lca 用 HLD 的)
 // 照 dfn 排序後, 相鄰兩點的 lca 就包含全部的 lca
-auto virTree = [&](vector<int> key) {
+auto virTree = [&](vector<int> key) { // O(k log n)
   auto cmp = [&](int a, int b) {
     return dfn[a] < dfn[b];
   };

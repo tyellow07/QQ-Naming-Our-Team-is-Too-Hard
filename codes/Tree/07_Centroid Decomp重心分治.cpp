@@ -45,13 +45,13 @@ struct CentDec {
     for (auto [v, w] : g[c])
       if (!del[v]) build(v, c);
   }
-  void mark(int u) {
+  void mark(int u) { // O(log n)
     for (int a = u; a; a = pa[a]) {
       sum[a] += dis[u][dep[a]], cnt[a]++;
       if (pa[a]) up[a] += dis[u][dep[a] - 1];
     }
   }
-  long long qry(int u) {
+  long long qry(int u) { // O(log n)
     long long res = 0;
     for (int a = u; a; a = pa[a]) {
       res += sum[a] + cnt[a] * dis[u][dep[a]];

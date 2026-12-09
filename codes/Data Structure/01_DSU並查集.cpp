@@ -1,4 +1,4 @@
-struct DSU {
+struct DSU { // find, merge 均攤近似 O(1)
   vector<int> f, sz;
   void init(int n) {
     f.resize(n), sz.resize(n);

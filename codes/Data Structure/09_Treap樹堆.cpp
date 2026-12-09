@@ -3,7 +3,7 @@
 //   insert, erase, rnk, kth, prv, nxt
 // 序列 (依位置, 1-base):
 //   pushBack, reverse, rangeAdd, rangeSum
-// 兩種用法不要在同一棵樹混用
+// 兩種用法不要在同一棵樹混用, 操作期望 O(log n)
 struct Treap {
   int ls[MXN], rs[MXN], sz[MXN], tot = 0, root = 0;
   unsigned pri[MXN];

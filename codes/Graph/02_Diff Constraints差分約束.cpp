@@ -1,4 +1,4 @@
-// 需要上面的 SPFA, 變數 x_0..x_{n-1}, 原理見結論
+// 需要上面的 SPFA, 變數 x_0..x_{n-1}, 原理見下面
 // x_v - x_u <= w : add(u, v, w)
 // x_v - x_u >= w : add(v, u, -w)
 // x_v == x_u     : add(u, v, 0), add(v, u, 0)

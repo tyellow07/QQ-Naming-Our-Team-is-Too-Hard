@@ -8,6 +8,8 @@ codes/<章節>/<檔名>：
   * 章節順序由下面的 SECTION_ORDER 決定，沒列到的章節會依字母順序排在最後
   * 資料夾名稱不能有 "/"，要斜線就用長得一樣的 "∕" (U+2215)，標題會印成真正的 "/"
   * 檔名開頭可以加 "01_" 這種數字前綴控制章節內的順序，標題會自動拿掉前綴
+  * 和程式碼同名的 .tex (例如 09_2SAT.cpp 和 09_2SAT.tex) 是它的筆記，
+    會接在程式碼下面，不另外開標題
 """
 import os
 import re
@@ -103,20 +105,30 @@ def generate_list():
         for sec in sections:
             files = sorted(f for f in os.listdir(os.path.join(CODES, sec))
                            if not f.startswith("."))
+            code_names = {os.path.splitext(f)[0] for f in files
+                          if os.path.splitext(f)[1] in COMMAND
+                          and not f.endswith(".tex")}
             entries = []
             for f in files:
                 name, ext = os.path.splitext(f)
                 if ext not in COMMAND:
                     print("    skip", os.path.join(sec, f))
                     continue
+                if ext == ".tex" and name in code_names:
+                    continue  # 程式碼的筆記, 下面會接在程式碼後面
                 title = strip_prefix(name if ext in (".cpp", ".tex") else f)
                 entries.append((COMMAND[ext], title, f))
+                if ext != ".tex" and name + ".tex" in files:
+                    entries.append(("includenote", None, name + ".tex"))
             if not entries:
                 continue
             out.write("\\section{%s}\n" % tex_escape(strip_prefix(sec).replace("\u2215", "/")))
             for cmd, title, f in entries:
                 path = "codes/%s/%s" % (sec, f)
-                out.write("  \\%s{%s}{%s}\n" % (cmd, tex_escape(title), path))
+                if title is None:
+                    out.write("  \\%s{%s}\n" % (cmd, path))
+                else:
+                    out.write("  \\%s{%s}{%s}\n" % (cmd, tex_escape(title), path))
                 count += 1
     print("[*] list.tex: %d sections, %d files" % (len(sections), count))
 

@@ -1,5 +1,5 @@
 \begin{itemize}
-    \item 2-SAT :\\
+    \item 2-SAT 二元可滿足性 :\\
      $(a_i \vee a_j) = true$ $ \forall (i,j) $ \\
      對於任意限制 $(x \vee y)$ \\
      建兩條有向邊 (要多編號$\neg x$)\\
@@ -20,4 +20,11 @@
     $x_j - x_i \leq k \Rightarrow$ addEdge $i\stackrel{k}{\longrightarrow}j$ \\
     $x_j - x_i \geq k \Rightarrow$ addEdge $j\stackrel{-k}{\longrightarrow}i$ \\
     $x_j = x_i \Rightarrow$ addEdge $i\stackrel{0}{\longrightarrow}j$ and $j\stackrel{0}{\longrightarrow}i$ \\
+    \item Euler Characteristic 歐拉示性數: \\
+      planar graph: $V-E+F-C=1$ \\
+      convex polyhedron: $V-E+F=2$ \\
+      $V,E,F,C$: number of vertices, edges, faces(regions), and components
+    \item Kirchhoff's theorem 矩陣樹定理 : \\
+      $A_{ii} = deg(i), A_{ij} = (i,j) \in E\ ? -1 : 0$,
+      Deleting any one row, one column, and cal the det(A)
 \end{itemize}

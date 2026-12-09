@@ -1,34 +1,24 @@
 \begin{itemize}
-    \item Lucas's Theorem :\\
+    \item Lucas's Theorem 盧卡斯定理 :\\
       For $n, m \in \mathbb{Z}^{*}$ and prime $P$,
       $C(m,n) \mod P$
       %= C(\frac{m}{M},n/M) * C(m\%M,n\%M) mod P
         $= \Pi ( C(m_i,n_i) )$
       where $m_i$ is the $i$-th digit of $m$ in base $P$.
-    \item Stirling approximation : \\
+    \item Stirling approximation 斯特林公式 : \\
       $n!\approx\sqrt{ 2 \pi n}(\frac{n}{e})^{n}e^\frac{1}{12n}$
-    \item Stirling Numbers(permutation $|P|=n$ with $k$ cycles): \\
+    \item Stirling Numbers 第一類斯特林數 (permutation $|P|=n$ with $k$ cycles): \\
       $S(n,k) = \text{coefficient of }x^k \text{ in } \Pi_{i=0}^{n-1} (x+i)$
-    \item Stirling Numbers(Partition $n$ elements into $k$ non-empty set): \\
+    \item Stirling Numbers 第二類斯特林數 (Partition $n$ elements into $k$ non-empty set): \\
       $S(n,k) = \frac{1}{k!} \sum\limits_{j=0}^k (-1)^{k-j} {k \choose j} j^n$
-    \item Pick's Theorem 皮克定理 : $A = i + b/2 - 1$\\
-      $A$: Area、 $i$: grid number in the inner、 $b$: grid number on the side\\
-      $b = \sum \gcd(|\Delta x|, |\Delta y|)$ over all edges
-    \item Catalan number : $C_n = {2n \choose n}/(n+1)$\\
+    \item Catalan number 卡特蘭數 : $C_n = {2n \choose n}/(n+1)$\\
       $C^{n+m}_{n}-C^{n+m}_{n+1} = C^{n+m}_{n} \frac{n-m+1}{n+1}\quad for \quad  n \ge m$\\
       $C_n = \frac{1}{n+1}{2n \choose n} = \frac{(2n)!}{(n+1)!n!}$\\
       $C_0 = 1 \quad  and \quad C_{n+1}= 2(\frac{2n+1}{n+2})C_n$\\
       $C_0 = 1 \quad  and \quad C_{n+1} = \sum_{i=0}^{n} C_iC_{n-i} \quad for \quad  n \ge 0$
-    \item Euler Characteristic: \\
-      planar graph: $V-E+F-C=1$ \\
-      convex polyhedron: $V-E+F=2$ \\
-      $V,E,F,C$: number of vertices, edges, faces(regions), and components
-    \item Kirchhoff's theorem : \\
-      $A_{ii} = deg(i), A_{ij} = (i,j) \in E\ ? -1 : 0$,
-      Deleting any one row, one column, and cal the det(A)
-    \item Polya' theorem ($c$ is number of color，$m$ is the number of cycle size): \\
+    \item Polya's theorem 波利亞定理 ($c$ is number of color，$m$ is the number of cycle size): \\
       $(\sum_{i=1}^{m}{c^{gcd(i,m)}})/m$
-    \item Burnside lemma: \\
+    \item Burnside lemma 伯恩賽德引理: \\
       $|X/G| = \frac{1}{|G|}\sum\limits_{g\in G} |X^g|$
     \item 錯排公式 :  ($n$個人中，每個人皆不在原來位置的組合數): \\
       $dp[0]=1;dp[1]=0;$\\
@@ -37,11 +27,11 @@
       $B_0= 1$\\
       $B_n= \sum_{k=0}^{n} s(n,k)\quad (second-stirling)\\
       B_{n+1}= \sum_{k=0}^{n}{n \choose k} B_k$
-    \item Wilson's theorem :\\
+    \item Wilson's theorem 威爾遜定理 :\\
       $(p-1)! \equiv -1 (mod \ p)$
-    \item Fermat's little theorem :\\
+    \item Fermat's little theorem 費馬小定理 :\\
       $a^p \equiv a (mod \ p)$
-    \item Euler's totient function:\\
+    \item Euler's totient function 歐拉函數:\\
       $ A ^ {B ^ C} mod \ p = pow(A,pow(B,C,p-1)) mod \ p$ ($p$ 是質數, $p \nmid A$)
     \item 歐拉函數降冪公式:\\
       $A^B \bmod C=A^{B \bmod \phi(C) + \phi(C)} \bmod C$ ($B \ge \phi(C)$)

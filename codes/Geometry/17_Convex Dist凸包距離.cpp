@@ -8,7 +8,7 @@ ld ConvexDist(const vector<Pt> &A, vector<Pt> B) {
   ld ans = 1e30;
   for (int i = 0, n = C.size(); i < n; i++) {
     Line e{C[i], C[(i + 1) % n]};
-    ans = min(ans, (ld)PtSegDist(Pt{}, e));
+    ans = min(ans, PtSegDist(Pt{}, e));
   }
   return ans;
 }

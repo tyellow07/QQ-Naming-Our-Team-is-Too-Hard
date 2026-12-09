@@ -76,5 +76,3 @@ ostream &operator<<(ostream &s, const Pt &a) {
 bool collinearity(Pt a, Pt b, Pt c) {  // 三點共線
   return sgn((b - a) ^ (c - a)) == 0;
 }
-
-

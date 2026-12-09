@@ -49,8 +49,9 @@ struct pSeg { // 修改, 查詢 O(log n)
   void addver(int p, int v) {
     ver.push_back(upd(ver.back(), 0, n - 1, p, v));
   }
-  // (a, b] kth // 用segTree統計出現次數 // 版本當區間
-  // 第 i 個版本為前 區間 [0, i] 有統計
+  // 第 i 版 = 前 i 個數 addver(值, 1) 後, 值域計數
+  // query(ver[l - 1], ver[r], 0, n - 1, k):
+  // 第 l..r 個數 (1-base) 裡第 k 小的值
   int query(node* a, node* b, int l, int r, int k) {
     if (l == r) return l;
     int mid = (l + r) / 2;

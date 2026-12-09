@@ -48,6 +48,10 @@
     \input{#2}
 }
 
+\newcommand{\includenote}[1]{ % 和程式碼同名的 .tex: 接在程式碼下面, 不另外開標題
+  \input{#1}
+}
+
 \newcommand{\gridpage}{ % 一頁方格紙
   \begin{center}
   \begin{tikzpicture}[scale=2]

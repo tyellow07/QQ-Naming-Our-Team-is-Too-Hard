@@ -1,4 +1,5 @@
-// count zeros on segmentTree
+// 區間加值, 查詢整個陣列有幾個 0, 位置 [0, MXN)
+// upd(l, r, x): [l, r) 加 x (左閉右開)
 struct segTree {
   #define cl (i << 1)
   #define cr ((i << 1) + 1)
@@ -49,7 +50,6 @@ struct segTree {
     pull(i, l, r);
   }
   int qry() {
-    // count zero
     push(1, 0, MXN); // 根的 tag 要先推掉
     if (seg[1].first == 0) return seg[1].second;
     return 0;

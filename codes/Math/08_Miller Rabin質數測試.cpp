@@ -1,10 +1,7 @@
-// n < 4,759,123,141        3 :  2, 7, 61
-// n < 1,122,004,669,633    4 :  2, 13, 23, 1662803
-// n < 3,474,749,660,383          6 :  primes <= 13
-// n < 2^64                       7 :
-// 2, 325, 9375, 28178, 450775, 9780504, 1795265022
-// Make sure testing integer is in range [2, n−2] if
-// you want to use magic.
+// n < 4,759,123,141      3 : 2, 7, 61
+// n < 1,122,004,669,633  4 : 2, 13, 23, 1662803
+// n < 3,474,749,660,383  6 : primes <= 13
+// n < 2^64               7 : 下面的 magic
 // mul, mypow 也給 PollardRho, DiscreteSqrt 用
 long long mul(long long a, long long b, long long m) {
   return (__int128)a * b % m;

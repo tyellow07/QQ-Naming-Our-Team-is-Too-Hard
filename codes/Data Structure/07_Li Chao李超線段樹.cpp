@@ -27,8 +27,8 @@ struct Seg { // add, qry: O(log C), C = r - l
   long long qry(long long x) {
     int mid = l + (r - l) / 2;
     long long y = f(x);
-    if (x <  mid && ls) y = max({y, ls->qry(x)});
-    if (x >= mid && rs) y = max({y, rs->qry(x)});
+    if (x <  mid && ls) y = max(y, ls->qry(x));
+    if (x >= mid && rs) y = max(y, rs->qry(x));
     return y;
   }
 };

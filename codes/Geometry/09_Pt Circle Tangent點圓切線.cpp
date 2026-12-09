@@ -2,12 +2,12 @@
 // p 在圓上回傳 1 條 (a 是 p), 在圓內回傳 0 條
 vector<Line> CircleTangent(Cir c, Pt p) {
   vector<Line> z;
-  double d = abs(p - c.o);
+  ld d = abs(p - c.o);
   if (sgn(d - c.r) == 0) {
     Pt i = rotate(p - c.o);
     z.push_back({p, p + i});
   } else if (d > c.r) {
-    double o = acos(c.r / d);
+    ld o = acos(c.r / d);
     Pt i = unit(p - c.o);
     Pt j = rotate(i, o) * c.r;
     Pt k = rotate(i, -o) * c.r;
